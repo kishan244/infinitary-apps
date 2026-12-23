@@ -211,7 +211,7 @@ export function startHomeCrew({
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
-  recordReader: Pick<RecordReader, "tasks" | "windowUsage" | "cards">;
+  recordReader: Pick<RecordReader, "tasks" | "windowUsage" | "cards" | "taskMatches">;
   noteCutOff: HomeQuota["noteCutOff"];
   costLimitStore: CostLimitStore;
   recordUsage: HomeUsage["recordUsage"];
@@ -445,6 +445,7 @@ export function startHomeCrew({
     windowUsage: host.recordProcess
       ? (input) => recordReader.windowUsage(input)
       : async (input) => usageStore.windowUsage(input),
+    taskMatches: host.recordProcess ? (input) => recordReader.taskMatches(input) : undefined,
     // Whoever observes a typed cut-off records it on the account.
     noteCutOff,
     // The first mate's reading of a refusal holds the account where it
