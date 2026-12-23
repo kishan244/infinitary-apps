@@ -3546,6 +3546,7 @@ panelMoveNotAsked
 panelRailFolded		
 panelRailMore	count	
 panelReadsSettings		
+panelReadsTaskAsks		
 panelRemoveBuilding	task,title	
 panelRemoveBuildingCrew	title	
 panelRemoveCancel		
