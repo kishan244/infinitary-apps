@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 
 import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
+import { freshDatabase as openInMemoryDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { captureLoginPath, resetLoginPathForTests } from "../hostEnv";
 import { plantProgram, writeLoginShellStub } from "../loginShellStub";
@@ -11,7 +12,6 @@ import { initOverflowDir } from "../overflow";
 import { windowsBash } from "../pi/windowsBash";
 import { processesFromPs } from "../placed/processResources";
 import { JobEnds } from "../session/conversationRules";
-import { openInMemoryDatabase } from "../storage/db";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { JobStore } from "../storage/jobStore";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
