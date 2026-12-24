@@ -292,9 +292,10 @@ export function sessionAssistantLines(
  * rather than a session of its own.
  */
 export function sessionFilesIn(dir: string): string[] {
-  return jsonlFilesIn(dir).filter(
-    (file) => statSync(file).isFile() && !isSidecarLine(firstLineAt(file) ?? ""),
-  );
+  return jsonlFilesIn(dir).filter((file) => {
+    const stat = statSync(file);
+    return stat.isFile() && !isSidecarFile(file, stat.ino);
+  });
 }
 
 /**
@@ -313,6 +314,31 @@ export function jsonlFilesIn(dir: string): string[] {
     .filter((name) => name.endsWith(".jsonl"))
     .map((name) => join(dir, name))
     .sort();
+}
+
+/** How many files' first lines `isSidecarFile` keeps the answer of, the first asked let go first. */
+const SIDECARS_KEPT_MAX = 4096;
+const sidecars = new Map<string, { ino: number; sidecar: boolean }>();
+
+/**
+ * Whether a file is a served sidecar, by its first line, read once per file
+ * and inode: both files only ever grow, and a task's record lists its
+ * sessions several times per answer (INF-17245). A file with no whole line
+ * yet is asked again.
+ */
+function isSidecarFile(path: string, ino: number): boolean {
+  const kept = sidecars.get(path);
+  if (kept?.ino === ino) return kept.sidecar;
+  const line = firstLineAt(path);
+  const sidecar = isSidecarLine(line ?? "");
+  sidecars.delete(path);
+  if (!line || parseLine(line) === null) return sidecar;
+  sidecars.set(path, { ino, sidecar });
+  if (sidecars.size > SIDECARS_KEPT_MAX) {
+    const oldest = sidecars.keys().next().value;
+    if (oldest !== undefined) sidecars.delete(oldest);
+  }
+  return sidecar;
 }
 
 /**
@@ -632,6 +658,20 @@ const NO_LINES: WholeLines = { text: "", bytes: 0 };
 function wholeLinesOf(bytes: Buffer): WholeLines {
   const end = bytes.lastIndexOf(0x0a) + 1;
   return end === 0 ? NO_LINES : { text: bytes.toString("utf8", 0, end), bytes: end };
+}
+
+/**
+ * The next whole lines of a session read up to `from`, `AHEAD_SLICE` of it at
+ * a time, for a reader that keeps its own place in the file and rests between
+ * them (`CrewActions`); none when no whole line is left before `size`.
+ */
+export function nextLines(path: string, from: number, size: number): WholeLines {
+  for (let span = AHEAD_SLICE; from < size; span *= 2) {
+    const to = Math.min(size, from + span);
+    const lines = wholeLinesBetween(path, from, to);
+    if (lines.bytes > 0 || to === size) return lines;
+  }
+  return NO_LINES;
 }
 
 /** The whole lines between byte `from` and `to`. */
