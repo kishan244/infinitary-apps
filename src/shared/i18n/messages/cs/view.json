@@ -46,7 +46,6 @@
   "viewReturnPasteSend": "Odeslat na počítač {mac}",
   "viewSecretsUpdateThere": "Pro správu tajných údajů odsud aktualizujte Infinitary na počítači {mac}.",
   "viewSignInAnotherUpdateThere": "Chcete-li odsud přepnout účet Google jiného počítače, aktualizujte Infinitary na počítači {mac}.",
-  "viewUseInPlaceOfUpdateThere": "Než sem použijete nový model místo staršího, aktualizujte Infinitary na počítači {mac}.",
   "viewWorkAppPlace": "Tento počítač nemůže pracovat pro počítač {home}: aplikace Infinitary se otevírá z obrazu disku nebo ze složky se staženými soubory. Přesuňte ji do složky Aplikace, otevřete ji odtamtud a zkuste to znovu.",
   "viewWorkBackgroundOff": "Tento počítač nemůže pracovat pro počítač {home}: aplikace Infinitary nemá povolený běh na pozadí. Na Macu ho zapněte v Nastavení systému › Obecné › Položky po přihlášení a zkuste to znovu.",
   "viewWorkFolded": "Tady žádná nová práce",

@@ -296,9 +296,8 @@ Nothing moves without that click; the arrival's feed line, the `new` mark and th
   each older version of the same provider that sits in at least one level (`isOlderGeneration`,
   `src/shared/modelListing.ts`,
   the same `modelLine` and `compareVersions` the `newerId` routing rule uses,
-  so a variant with the same version,
-  such as `gpt-6.1-sol` beside `gpt-6-sol`'s older sibling,
-  never counts and a different family never does).
+  so a model of another line, such as `gpt-6-luna` beside `gpt-6-sol`,
+  and a model with the same version never count).
   `ModelSlots.useInPlaceOf` is the one writer, over `inf:models:use-in-place-of`: it refuses a pair the view does not offer with nothing written, so a click on a board that went stale does nothing.
 - **What moves:** the new model takes the union of its own levels and the older one's, and the older one's assignments are removed.
   Each moved level's saved reasoning choice moves with it where the new model offers that choice,
@@ -312,14 +311,14 @@ Nothing moves without that click; the arrival's feed line, the `new` mark and th
   in the panel its name opens,
   and on the account's check line ("Checking one account now"),
   whose `newModels` carry `replaces` too.
-  An older home's answer carries none, so its row offers nothing, and a window controlling a home without the `model-use-in-place-of` change says that home needs an update.
+  An older home sends no `replaces`, so a window controlling it draws no button and sends it nothing.
 - **Every provider:** the offer follows each provider's own listing, so a Claude, Codex, Grok or Pi model and a model another computer serves (`place`) are offered alike.
 - **The first mate:** `crew-use-in-place-of` (`src/shared/modelMoveActions.ts`) is the asked catalog line for the same request.
   The board's click and the first mate's act write the same feed line, "Claude Opus 5.6 used in place of Claude Opus 5.5 for hard and normal tasks".
   The first mate's own model keeps its own picker.
 - **Tests:**
   `modelSlots.test.ts` owns the offer and the move on real model lists,
-  `core.settingsParity.test.ts` the first mate's act and feed line,
+  `core.intelligence.test.ts` the first mate's act and feed line,
   `modelChecks.test.ts` the check line,
   and `tests/e2e/model-lists.spec.ts` the click by keys.
 

@@ -576,7 +576,12 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
   Levels the pointer opened leave focus on the pill, and Escape there closes them alone too; Escape during a drag cancels the drag alone, and Settings stays open in every case.
   The Models section disables its controls while a change saves, and Chromium then blurs the focused one; once the save ends, focus comes back to the control pressed, a level, Try first or any other, ringed when a key pressed it, unless focus moved meanwhile, so the next Escape still closes the levels (`useFocusThroughSave`).
   Use in place of, beside a new model's pill, in its panel and on the account's check line, is a Tab stop of its own that Enter or Space presses, chosen now and then, so it has no command.
-  The move takes the button with it, so focus goes to the model's pill (`ModelLevels`).
+  The move takes the button with it,
+  so focus goes to the model's pill,
+  ringed when a key pressed the button and not when a pointer did (`ModelLevels`,
+  `CheckLineOffer`);
+  only the first redraw after the press takes focus,
+  so a later refresh never does.
 - Usage: a model's name is a button; Enter or Space opens its details with focus on Close details, and Escape closes them alone and goes back to the model (`docs/usage.md`).
 - Usage's Wrapped view: each number on the picture is a button; Enter or Space opens its menu, the arrows, Home and End move, Enter or Space swaps the pick into that place, and Escape closes the menu onto the number, or else leaves the view for the Wrapped button, or for the top bar's door when the door opened it (`docs/usage.md`, "Keys").
 - The Macs nearby under Settings -> Devices' address field (`docs/devices.md`, "Macs nearby") are one stop, the row last focused or else the first: ↑ and ↓ move between rows, Home and End to its ends, ↓ in the address field goes to it and ↑ from its first row back to the field; Enter picks the row as a click does (`nearbyStep`).

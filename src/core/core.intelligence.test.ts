@@ -249,7 +249,7 @@ describe("the core, driven with no Electron in the process", () => {
     await core.dispatch("inf:settings:decisions:set", [decisions.settings]);
   });
 
-  // INF-4's brief of issue 1367: the board's click and the first mate's act are one
+  // Issue 1367: the board's click and the first mate's act are one
   // request and write one feed line; the first mate's own model is another line.
   it("moves a level to a model's newer version from the board and for the first mate, one feed line each", async () => {
     await core.services.vault.add("xai", "api_key", {
@@ -287,6 +287,19 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change) throw new Error("Missing catalog tools");
     const offered = async () =>
       (await core.dispatch("inf:models:slots", [])).models.find((row) => row.id === "grok-4.7");
+    // The first mate's own model and a pin both name the older model: neither is a level.
+    const modelBefore = core.services.settings.getFirstmateModel();
+    const seatBefore = core.services.settings.getFirstmateAccount();
+    const routingBefore = await core.dispatch("inf:settings:routing:get", []);
+    core.services.settings.setFirstmateModel({ provider: "xai", id: "grok-4.6" });
+    await core.dispatch("inf:settings:routing:set", [
+      { ...routingBefore, pins: [{ provider: "xai", id: "grok-4.6" }] },
+    ]);
+    const apart = async () => ({
+      firstmate: core.services.settings.getFirstmateModel(),
+      routing: await core.dispatch("inf:settings:routing:get", []),
+    });
+    const apartBefore = await apart();
     arrive(["high", "medium"]);
     expect((await offered())?.replaces).toEqual([
       expect.objectContaining({ id: "grok-4.6", slots: ["high", "medium"] }),
@@ -326,5 +339,9 @@ describe("the core, driven with no Electron in the process", () => {
       ).text,
     ).toContain("no older version");
     expect(operations()).toHaveLength(linesBefore.length + 2);
+    expect(await apart()).toEqual(apartBefore);
+    expect(apartBefore.firstmate).toEqual({ provider: "xai", id: "grok-4.6" });
+    core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
+    await core.dispatch("inf:settings:routing:set", [routingBefore]);
   });
 });

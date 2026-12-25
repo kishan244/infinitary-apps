@@ -437,7 +437,15 @@ describe("what Check for new models on a Claude account found", () => {
       list: {
         client: "claude-code",
         clientVersion: CLAUDE_HAIKU_CATALOG_VERSION,
-        newModels: [{ id: "claude-opus-5-6", name: "Claude Opus 5.6", slots: [] }],
+        // Opus 5.5 sits in High on the board, so the check offers 5.6 its level.
+        newModels: [
+          {
+            id: "claude-opus-5-6",
+            name: "Claude Opus 5.6",
+            slots: [],
+            replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high"] }],
+          },
+        ],
       },
     });
   });

@@ -450,9 +450,9 @@ export class ModelSlots {
    * that older generation in a level can be moved, so a stale press is
    * refused with nothing written. Pins, starters, seeding, the first mate's
    * model and a task's own model are other records and stay as they were.
-   * Answers what moved, for the feed line.
+   * A reasoning choice the new model already has for a level stays.
    */
-  useInPlaceOf(key: string, olderKey: string): { moved: Slot[]; model: string; older: string } {
+  useInPlaceOf(key: string, olderKey: string): void {
     const view = this.view();
     const row = [...view.models, ...view.byName].find((entry) => offeringKey(entry) === key);
     const older = row?.replaces?.find(
@@ -473,6 +473,7 @@ export class ModelSlots {
     for (const slot of older.slots) {
       const choice = state.reasoning?.[olderKey]?.[slot];
       if (!choice || !offered?.levels.includes(choice)) continue;
+      if (state.reasoning?.[key]?.[slot]) continue;
       const persistent = choice === "max" && isPersistent(state, olderKey, slot);
       state.reasoning ??= {};
       state.reasoning[key] = { ...state.reasoning[key], [slot]: choice };
@@ -486,11 +487,6 @@ export class ModelSlots {
     // The person has placed it themselves: it is no longer news.
     dropMark(state, key);
     this.write(state);
-    return {
-      moved: SLOTS.filter((slot) => older.slots.includes(slot)),
-      model: row.label,
-      older: older.label,
-    };
   }
 
   /** A provider/model's choice for the tier actually served, not the requested tier. */

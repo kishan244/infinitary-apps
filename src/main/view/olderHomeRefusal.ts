@@ -24,8 +24,6 @@ const OVER_HTTP = contractChange("browser-open-over-http");
 const MODEL_CHECK = contractChange("model-check");
 /** A check naming a computer that runs work (`model-check-on-computers.md`). */
 const MODEL_CHECK_ON_COMPUTERS = contractChange("model-check-on-computers");
-/** Use in place of on a new model (`model-use-in-place-of.md`). */
-const USE_IN_PLACE_OF = contractChange("model-use-in-place-of");
 
 /** Whether an add asks for what its form chose, which only a home with the change reads. */
 function formChoseAbilities(channel: string, rawArgs: readonly unknown[]): boolean {
@@ -120,8 +118,6 @@ export function refusedForOlderHome(
     !listsChange(homeChanges, MODEL_CHECK_ON_COMPUTERS)
   )
     throw new Error(m.viewModelCheckUpdateThere({ mac: homeName() }));
-  if (channel === "inf:models:use-in-place-of" && !listsChange(homeChanges, USE_IN_PLACE_OF))
-    throw new Error(m.viewUseInPlaceOfUpdateThere({ mac: homeName() }));
   // An older home drops `another` for a work computer's account, which would use the sign-in already there.
   if (
     channel === "inf:accounts:sign-in" &&

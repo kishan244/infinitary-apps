@@ -1189,8 +1189,8 @@ describe("ModelSlots - crew speed by provider", () => {
 });
 
 /**
- * Use in place of (INF-4's brief of issue 1367, "Option to automatically
- * follow the latest model version per tier"): a new model whose older
+ * Use in place of (issue 1367, "Option to automatically follow the latest
+ * model version per tier"): a new model whose older
  * version sits in a level is offered that version's levels, and one request
  * moves them, never unasked. The lists are the shipped Claude list, which
  * names Opus and Sonnet 5.5 and 5.6, and Codex's GPT-6 and GPT-6.1 ids.
@@ -1258,15 +1258,7 @@ describe("ModelSlots - use in place of", () => {
 
   it("puts the new model in each of those levels and takes the older one out", () => {
     const { slots, open } = claudeArrival();
-    const result = slots.useInPlaceOf(
-      "anthropic-claude/claude-opus-5-6",
-      "anthropic-claude/claude-opus-5-5",
-    );
-    expect(result).toEqual({
-      moved: ["high", "medium"],
-      model: "Claude Opus 5.6",
-      older: "Claude Opus 5.5",
-    });
+    slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
     for (const board of [slots, open()]) {
       expect(row(board, "claude-opus-5-6")?.slots).toEqual(["high", "medium"]);
       expect(row(board, "claude-opus-5-6")?.isNew).toBeUndefined();
@@ -1277,7 +1269,7 @@ describe("ModelSlots - use in place of", () => {
 
   it("refuses a pair the board does not offer and writes nothing", () => {
     const { slots, settings } = claudeArrival();
-    const before = structuredClone(settings.getModelSlots());
+    const stands = structuredClone(settings.getModelSlots());
     for (const [key, older] of [
       ["anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-sonnet-5-5"],
       ["anthropic-claude/claude-opus-5-5", "anthropic-claude/claude-opus-5-6"],
@@ -1285,12 +1277,15 @@ describe("ModelSlots - use in place of", () => {
       ["anthropic-claude/claude-opus-9-9", "anthropic-claude/claude-opus-5-5"],
     ] as const)
       expect(() => slots.useInPlaceOf(key, older)).toThrow("no older version");
+    expect(settings.getModelSlots()).toEqual(stands);
     slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
     // A second click on a board that went stale finds the mark gone.
+    const moved = structuredClone(settings.getModelSlots());
+    expect(moved).not.toEqual(stands);
     expect(() =>
       slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5"),
     ).toThrow("no older version");
-    expect(before.assignments["anthropic-claude/claude-opus-5-5"]).toEqual(["high", "medium"]);
+    expect(settings.getModelSlots()).toEqual(moved);
   });
 
   it("moves nothing on its own: reading the board and a later catalog read leave the levels", () => {
@@ -1320,42 +1315,66 @@ describe("ModelSlots - use in place of", () => {
     expect(saved?.["anthropic-claude/claude-opus-5-5"]).toEqual({ high: "high", medium: "xhigh" });
   });
 
-  it("offers a GPT version its older one's level and moves Persistent only where it is offered", () => {
+  it("keeps a reasoning choice the new model already has for a level", () => {
+    const { slots, settings } = claudeArrival({
+      reasoningCapabilities: () => ({ levels: ["low", "medium", "high", "xhigh"] }),
+    });
+    slots.setReasoning("anthropic-claude/claude-opus-5-5", "high", "xhigh");
+    slots.setReasoning("anthropic-claude/claude-opus-5-5", "medium", "xhigh");
+    slots.setReasoning("anthropic-claude/claude-opus-5-6", "high", "low");
+    slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
+    expect(settings.getModelSlots().reasoning?.["anthropic-claude/claude-opus-5-6"]).toEqual({
+      high: "low",
+      medium: "xhigh",
+    });
+  });
+
+  /** Sol at normal tasks saved as Persistent, then GPT-6.1 Sol arrives; `offersPersistent` is whether 6.1 offers it. */
+  function gptArrival(offersPersistent: boolean) {
     const settings = new SettingsStore(openInMemoryDatabase());
     const first: AccountModels = {
       ...codex,
       models: codex.models.filter((model) => !model.id.startsWith("gpt-6.1")),
     };
     let rows: AccountModels[] = [first];
-    const open = (names: (ref: { id: string }) => boolean) =>
+    const open = (persistentFor: (ref: { id: string }) => boolean) =>
       new ModelSlots({
         settings,
         accounts: () => rows,
         quotaModels: () => undefined,
         reasoningCapabilities: () => ({ levels: ["low", "medium", "high", "xhigh", "max"] }),
-        persistent: (_accountId, model) => names(model),
+        persistent: (_accountId, model) => persistentFor(model),
         now: () => Date.parse("2026-12-20T09:00:00Z"),
       });
     open(() => true).reconcile();
     open(() => true).setSlotMembership("openai-codex/gpt-6-sol", "medium", true);
-    const older = open(() => true);
-    older.setReasoning("openai-codex/gpt-6-sol", "medium", "persistent");
+    open(() => true).setReasoning("openai-codex/gpt-6-sol", "medium", "persistent");
     rows = [codex];
-    const slots = open((model) => model.id === "gpt-6.1-sol");
+    const slots = open((model) => offersPersistent && model.id === "gpt-6.1-sol");
     slots.reconcile();
-    const sol = row(slots, "gpt-6.1-sol");
+    return slots;
+  }
+  const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
+
+  it("offers a GPT version its older one's level, and Persistent moves where it is offered", () => {
+    const slots = gptArrival(true);
     // Sol's starter put 6.1 at hard tasks; the older Sol's normal tasks join them.
-    expect(sol?.replaces).toEqual([
+    expect(row(slots, "gpt-6.1-sol")?.replaces).toEqual([
       expect.objectContaining({ id: "gpt-6-sol", slots: ["medium"] }),
     ]);
     // Terra is another line, so it never takes over from Sol.
     expect(row(slots, "gpt-6.1-terra")?.replaces).toBeUndefined();
     slots.useInPlaceOf("openai-codex/gpt-6.1-sol", "openai-codex/gpt-6-sol");
     expect(row(slots, "gpt-6.1-sol")?.slots).toEqual(["high", "medium"]);
-    expect(slots.persistentChoice({ provider: "openai-codex", id: "gpt-6.1-sol" }, "medium")).toBe(
-      true,
-    );
+    expect(slots.persistentChoice(sol, "medium")).toBe(true);
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6-sol" })).toEqual([]);
+  });
+
+  it("moves the Max choice without Persistent when the new model does not offer Persistent", () => {
+    const slots = gptArrival(false);
+    slots.useInPlaceOf("openai-codex/gpt-6.1-sol", "openai-codex/gpt-6-sol");
+    expect(slots.reasoningChoice(sol, "medium")).toBe("max");
+    expect(slots.persistentChoice(sol, "medium")).toBe(false);
   });
 
   it("offers a model another computer serves the levels its older version holds there", () => {

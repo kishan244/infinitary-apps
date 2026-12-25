@@ -10,7 +10,6 @@ import { createPortal } from "react-dom";
 import { Button, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
-import { focusWithRing } from "../design/focus";
 import { useRestLabelWith } from "../design/core/restLabel";
 import {
   alwaysUseBanner,
@@ -27,7 +26,7 @@ import {
 import { MODELS_WORDS, removeFromLevelOnly } from "./modelsWords";
 import { ReasoningControl } from "./ReasoningControl";
 import { SpeedControl } from "./SpeedControl";
-import { UseInPlaceOf } from "./UseInPlaceOf";
+import { focusModelPill, UseInPlaceOf } from "./UseInPlaceOf";
 import "./models.css";
 
 /**
@@ -244,24 +243,22 @@ export function ModelLevels({
       ?.focus();
   }, [selectedKey]);
   // "Use in place of" takes its button away with the offer, so focus goes to
-  // the model's pill, where the person's place on the board stays.
-  const refocus = useRef<string | null>(null);
+  // the model's pill, where the person's place on the board stays. The first
+  // redraw after the press takes the errand, so a later refresh never pulls
+  // focus back.
+  const refocus = useRef<{ key: string; ring: boolean; before: SlotModelView[] } | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the board redraws after a move
   useEffect(() => {
-    const key = refocus.current;
-    if (!key) return;
+    const errand = refocus.current;
+    if (!errand || models === errand.before) return;
+    refocus.current = null;
     const active = document.activeElement;
     if (active && active !== document.body && active.isConnected) return;
-    const name = document.querySelector<HTMLElement>(
-      `[data-models-board] [data-model-row="${CSS.escape(key)}"] > .fm-models-chip-name`,
-    );
-    if (!name) return;
-    refocus.current = null;
-    focusWithRing(name);
+    focusModelPill(errand.key, errand.ring);
   }, [models]);
   const useInPlaceOf = onUseInPlaceOf
-    ? async (key: string, olderKey: string) => {
-        refocus.current = key;
+    ? async (key: string, olderKey: string, byKey: boolean) => {
+        refocus.current = { key, ring: byKey, before: models };
         const saved = await onUseInPlaceOf(key, olderKey);
         if (!saved) refocus.current = null;
         return saved;

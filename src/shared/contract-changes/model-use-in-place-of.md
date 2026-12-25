@@ -6,4 +6,4 @@ It is refused, with nothing written, unless the board offers that pair, which me
 A model row on the board (`inf:models:slots`) may carry an optional `replaces`: the older versions the new model could take over, each with its levels.
 Each new model in a model check's answer (`inf:models:check`, `list.newModels`) may carry the same optional `replaces`.
 An older view ignores both fields and shows no button.
-A window controlling a home without the change shows the button but sends the home nothing: it says that home needs an update.
+A home without the change sends neither field, so a window controlling it draws no button and sends it nothing.

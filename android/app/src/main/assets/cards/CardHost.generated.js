@@ -340580,42 +340580,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to switch another computer's Google account from here.`;
   }
-  function viewUseInPlaceOfUpdateThere(input2) {
-    const mac = input2.mac;
-    switch (currentLanguage()) {
-      case "ar":
-        return `حدّث Infinitary على ${mac} قبل استخدام نموذج جديد بدل نموذج أقدم هنا.`;
-      case "cs":
-        return `Než sem použijete nový model místo staršího, aktualizujte Infinitary na počítači ${mac}.`;
-      case "de":
-        return `Aktualisiere Infinitary auf ${mac}, bevor du hier ein neues Modell anstelle eines älteren verwendest.`;
-      case "es":
-        return `Actualiza Infinitary en ${mac} antes de usar aquí un modelo nuevo en lugar de uno anterior.`;
-      case "fr":
-        return `Mettez Infinitary à jour sur ${mac} avant d'utiliser ici un nouveau modèle à la place d'un plus ancien.`;
-      case "ja":
-        return `ここで新しいモデルを古いモデルの代わりに使うには、${mac} の Infinitary をアップデートしてください。`;
-      case "ko":
-        return `여기서 새 모델을 이전 모델 대신 사용하려면 ${mac}의 Infinitary를 업데이트하세요.`;
-      case "pl":
-        return `Zaktualizuj Infinitary na komputerze ${mac}, zanim użyjesz tutaj nowego modelu zamiast starszego.`;
-      case "pt-BR":
-        return `Atualize o Infinitary em ${mac} antes de usar aqui um modelo novo no lugar de um mais antigo.`;
-      case "ru":
-        return `Обновите Infinitary на компьютере ${mac}, чтобы использовать здесь новую модель вместо старой.`;
-      case "vi":
-        return `Cập nhật Infinitary trên ${mac} trước khi dùng mô hình mới thay mô hình cũ ở đây.`;
-      case "zh-Hans":
-        return `请先更新 ${mac} 上的 Infinitary，才能在这里用新模型替代旧模型。`;
-      case "zh-Hant":
-        return `請先更新 ${mac} 上的 Infinitary，才能在這裡用新模型取代舊模型。`;
-      case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé ûšîñĝ á ñéŵ ɱöðéļ îñ þļáçé öƒ áñ öļðéŕ öñé ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Update Infinitary on ‬${mac}‮ before using a new model in place of an older one here.‬`;
-    }
-    return `Update Infinitary on ${mac} before using a new model in place of an older one here.`;
-  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -352414,7 +352378,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewReturnPasteSend,
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
-    viewUseInPlaceOfUpdateThere,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -361166,7 +361129,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewReturnPasteSend": ["mac"],
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
-    "viewUseInPlaceOfUpdateThere": ["mac"],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],

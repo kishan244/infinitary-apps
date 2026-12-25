@@ -12577,7 +12577,6 @@
     <string name="viewReturnPasteSend">إرسال إلى %1$s</string>
     <string name="viewSecretsUpdateThere">حدّث Infinitary على %1$s لإدارة الأسرار من هنا.</string>
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
-    <string name="viewUseInPlaceOfUpdateThere">حدّث Infinitary على %1$s قبل استخدام نموذج جديد بدل نموذج أقدم هنا.</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">لا عمل جديد هنا</string>

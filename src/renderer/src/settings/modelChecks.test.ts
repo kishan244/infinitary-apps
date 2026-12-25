@@ -14,7 +14,7 @@ import {
   checkModels,
   computerModelCheck,
   offersModelCheck,
-  useInPlaceOfFromCheck,
+  moveFromCheck,
   useModelChecks,
 } from "./modelChecks";
 
@@ -253,7 +253,7 @@ describe("the line a check leaves under its row", () => {
 // and says which levels moved or why nothing did.
 describe("Use in place of on the check line", () => {
   const check = vi.fn<(accountId: string) => Promise<ModelCheck>>();
-  const useInPlaceOf = vi.fn<(key: string, olderKey: string) => Promise<unknown>>();
+  const takeOverFrom = vi.fn<(key: string, olderKey: string) => Promise<unknown>>();
   const claudeCheck: ModelCheck = {
     outcome: "checked",
     list: {
@@ -275,8 +275,8 @@ describe("Use in place of on the check line", () => {
     vi.useFakeTimers();
     useModelChecks.setState({ lines: {} });
     check.mockReset().mockResolvedValue(claudeCheck);
-    useInPlaceOf.mockReset().mockResolvedValue({});
-    vi.stubGlobal("window", { infinitary: { models: { check, useInPlaceOf } } });
+    takeOverFrom.mockReset().mockResolvedValue({});
+    vi.stubGlobal("window", { infinitary: { models: { check, takeOverFrom } } });
   });
 
   afterEach(() => {
@@ -307,8 +307,10 @@ describe("Use in place of on the check line", () => {
     await checkModels(CLAUDE);
     const offer = line().offers?.[0];
     if (!offer) throw new Error("no offer");
-    await useInPlaceOfFromCheck(CLAUDE.id, offer);
-    expect(useInPlaceOf).toHaveBeenCalledWith(
+    // The check's own timer has a second left when the person presses.
+    vi.advanceTimersByTime(CHECK_LINE_SHOWN_MS - 1000);
+    await moveFromCheck(CLAUDE.id, offer);
+    expect(takeOverFrom).toHaveBeenCalledWith(
       "anthropic-claude/claude-opus-5-6",
       "anthropic-claude/claude-opus-5-5",
     );
@@ -316,17 +318,28 @@ describe("Use in place of on the check line", () => {
     expect(line().details).toContain(
       "Claude Opus 5.6 now takes hard and normal tasks from Claude Opus 5.5.",
     );
-    // The line still goes a minute after the move, not a minute after the check.
-    vi.advanceTimersByTime(CHECK_LINE_SHOWN_MS);
+    // The line goes a minute after the move, not a minute after the check.
+    vi.advanceTimersByTime(1000);
+    expect(useModelChecks.getState().lines[CLAUDE.id]).toBeDefined();
+    vi.advanceTimersByTime(CHECK_LINE_SHOWN_MS - 1000);
     expect(useModelChecks.getState().lines[CLAUDE.id]).toBeUndefined();
+  });
+
+  it("sends the pair once when the button is pressed twice before the board answers", async () => {
+    await checkModels(CLAUDE);
+    const offer = line().offers?.[0];
+    if (!offer) throw new Error("no offer");
+    await Promise.all([moveFromCheck(CLAUDE.id, offer), moveFromCheck(CLAUDE.id, offer)]);
+    expect(takeOverFrom).toHaveBeenCalledTimes(1);
+    expect(line().details?.filter((detail) => detail.includes("now takes"))).toHaveLength(1);
   });
 
   it("says why when the board refused the pair, in the refusal's own words", async () => {
     await checkModels(CLAUDE);
     const offer = line().offers?.[0];
     if (!offer) throw new Error("no offer");
-    useInPlaceOf.mockRejectedValueOnce(new Error("Reopen Settings to try again."));
-    await useInPlaceOfFromCheck(CLAUDE.id, offer);
+    takeOverFrom.mockRejectedValueOnce(new Error("Reopen Settings to try again."));
+    await moveFromCheck(CLAUDE.id, offer);
     expect(line().details).toContain("Reopen Settings to try again.");
     expect(line().offers).toBeUndefined();
   });

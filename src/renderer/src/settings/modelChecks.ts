@@ -72,21 +72,25 @@ function showDone(accountId: string, done: ModelCheckLine): void {
   }, CHECK_LINE_SHOWN_MS);
 }
 
+/** The offers whose request is out, so a second press on one sends nothing. */
+const moving = new WeakSet<ModelCheckOffer>();
+
 /**
  * Uses a found model in place of an older version from its account's check
  * line, and tells the line what moved or why nothing did. The offer leaves
  * the line either way: a refused pair is stale, and the board shows what
  * stands. Never rejects.
  */
-export async function useInPlaceOfFromCheck(
-  accountId: string,
-  offer: ModelCheckOffer,
-): Promise<void> {
+export async function moveFromCheck(accountId: string, offer: ModelCheckOffer): Promise<void> {
   const before = useModelChecks.getState().lines[accountId];
   if (before?.state !== "done" || !before.offers?.includes(offer)) return;
+  // A second press while the first is asking would send the pair again and
+  // tell both that the levels moved and that nothing was left to move.
+  if (moving.has(offer)) return;
+  moving.add(offer);
   let told: string;
   try {
-    await window.infinitary.models.useInPlaceOf(offer.key, offer.olderKey);
+    await window.infinitary.models.takeOverFrom(offer.key, offer.olderKey);
     told = m.settingsSubscriptionsModelCheckMoved({
       model: offer.model,
       older: offer.older,
@@ -97,6 +101,8 @@ export async function useInPlaceOfFromCheck(
       error instanceof Error && error.message
         ? error.message
         : m.settingsLevelsUseInPlaceOfFailed({ model: offer.model, older: offer.older });
+  } finally {
+    moving.delete(offer);
   }
   const current = useModelChecks.getState().lines[accountId];
   if (current?.state !== "done") return;
@@ -138,7 +144,7 @@ export function checkLineText(outcome: ModelCheckOutcome, providerName: string):
  */
 export function checkedLines(
   list: ModelCheckList | undefined,
-  providerId?: string,
+  providerId: string,
 ): {
   text: string;
   details?: string[];
@@ -185,17 +191,15 @@ export function checkedLines(
         ]
       : []),
   ];
-  const offers = providerId
-    ? (list?.newModels ?? []).flatMap((model) =>
-        (model.replaces ?? []).map((older) => ({
-          key: `${providerId}/${model.id}`,
-          olderKey: `${providerId}/${older.id}`,
-          model: model.name ?? model.id,
-          older: older.name ?? older.id,
-          levels: levelList(older.slots),
-        })),
-      )
-    : [];
+  const offers = (list?.newModels ?? []).flatMap((model) =>
+    (model.replaces ?? []).map((older) => ({
+      key: `${providerId}/${model.id}`,
+      olderKey: `${providerId}/${older.id}`,
+      model: model.name ?? model.id,
+      older: older.name ?? older.id,
+      levels: levelList(older.slots),
+    })),
+  );
   return {
     text,
     ...(details.length > 0 ? { details } : {}),

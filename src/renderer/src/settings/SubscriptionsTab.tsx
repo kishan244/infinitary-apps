@@ -891,7 +891,7 @@ export function SubscriptionsTab() {
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
                 }
                 onUseInPlaceOf={(key, olderKey) =>
-                  slotSave.save(() => window.infinitary.models.useInPlaceOf(key, olderKey))
+                  slotSave.save(() => window.infinitary.models.takeOverFrom(key, olderKey))
                 }
                 onSetReasoning={(key, slot, level) =>
                   slotSave.save(() =>
