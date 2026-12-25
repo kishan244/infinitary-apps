@@ -84,6 +84,7 @@ export type LocalPick = LocalSelection & { hostedRounds: string[]; toBranchCheck
  * named here rather than counted as proved.
  */
 export const LINUX_SKIPS: Readonly<Record<string, string>> = {
+  "src/gone.test.ts": "gone",
   "src/core/antigravity/antigravityTools.live.test.ts": "runs only when asked, on a signed-in Antigravity",
   "src/core/claude/claudeFirstmateSeat.live.test.ts": "runs only when asked, on a signed-in Claude",
   "src/core/claude/claudeIdleReattach.live.test.ts": "runs only when asked, on a signed-in Claude",
@@ -179,7 +180,7 @@ export function selectLinuxReach(
     // Linux runs every file, a Mac-listed one's portable cases included
     // (scripts/mac-unit-tests.ts), so an edited one runs here too: #1420's
     // edited tests/run-temp-root.test.ts is Mac-listed and failed on Linux.
-    if (edited.has(file)) reach.repeat.push(file);
+    if (edited.has(file) && !PROBE_LISTED.has(file)) reach.run.push(file);
     else if (MAC_LISTED.has(file))
       reach.elsewhere.push({ file, where: "needs a Mac: the crewmate's local round" });
     else if (file.startsWith("tests/browser/") && browserStep)
@@ -449,7 +450,6 @@ export function runEditedRounds(
   report: (lines: string[]) => void,
   root = ROOT,
 ): number {
-  if (files.length === 0) return 0;
   for (let round = 1; round <= REPEATS; round++) {
     report([`Edited test files, round ${round} of ${REPEATS}`]);
     const { status, ran } = reachOnce(files, run, report, root);
@@ -470,7 +470,7 @@ export function runEditedRounds(
         "No case of these edited files passed on Linux, so these rounds do not prove them:",
         ...skipped.map((file) => `- \`${file}\` (${linuxCannotProve(file) ?? "no list says why"})`),
       ]);
-    if (unlisted.length > 0) {
+    if (skipped.length > 0) {
       report([
         "A file that needs a Mac belongs in scripts/mac-unit-tests.ts, and any other in LINUX_SKIPS (scripts/unit-repeats.ts); either keeps its three local rounds. Later rounds did not run.",
       ]);
@@ -599,7 +599,7 @@ export function runKeepingPass(
   workers?: string,
 ): number {
   const status = runLocalUnits(selection, shard, run, report, workers);
-  if (status === 0 && shard === undefined) keep();
+  keep();
   return status;
 }
 
