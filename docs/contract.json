@@ -113011,6 +113011,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -113734,6 +113743,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -113749,6 +113762,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -114251,6 +114268,9 @@
                       "type": "null"
                     }
                   ]
+                },
+                "awayCardId": {
+                  "type": "string"
                 },
                 "answerNoteId": {
                   "type": "string"
