@@ -59,31 +59,13 @@ It is not a separate kind.
 **When a card shows options, the options are that card's actions.**
 
 Such a card is a decision because it has actions: the same chrome, exactly the declared actions, one `default`.
-What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`:
-the body carries a `<canvas>` or a `<script>` outside every `<figure>`):
-the change bars and the revision's question comparison leave it alone,
-the first mate's on-screen and open-card lines quote no excerpt from it,
-and an internal step's run card draws it on its own card,
-never as a row.
-A body without one of those is prose,
-and is held to the prose rules however it is laid out,
-its own `<style>` sheet included (INF-16969,
-the captain's pick on INF-16680's review);
-the first mate's excerpts leave its sheet and scripts out,
-and a run card's row draws it without its sheet,
-which would restyle every row.
+What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`: the body carries a `<canvas>` or a `<script>` outside every `<figure>`): the change bars and the revision's question comparison leave it alone, the first mate's on-screen and open-card lines quote no excerpt from it, and an internal step's run card draws it on its own card, never as a row.
+A body without one of those is prose, and is held to the prose rules however it is laid out, its own `<style>` sheet included (INF-16969, the captain's pick on INF-16680's review); the first mate's excerpts leave its sheet and scripts out, and a run card's row draws it without its sheet, which would restyle every row.
 A style sheet alone changes only the card's layout (`isPreviewBody`: a sheet, or a playable preview): the card asks to be wide and, maximized, keeps the layout its author wrote ("Card width" below).
 A named control is a question on every card, whatever its shape (INF-8777's approved plan): on a preview it arrives unpicked, a skippable one marks the option a skip sends and is tagged Default, it ends with a Something else row, it is a step for the keys and the footer, and the footer counts it in a decision's words.
 A preview's own settings are unnamed controls that stage their values with `inf.stage`, or a hidden field: those are no questions, take no tag and are never stepped, and a staged setting counts as picked.
 Whether a preview's drawings open from a press follows the same test (`isPlayableBody`; "Pictures" below).
-A script inside a figure only moves that figure (FI3-796,
-the captain's yes),
-and a canvas inside a figure only draws it,
-so its card keeps the shape lint,
-the change bars,
-the excerpt and the width rule;
-it still runs on the mount path,
-as every scripted body does.
+A script inside a figure only moves that figure (FI3-796, the captain's yes), and a canvas inside a figure only draws it, so its card keeps the shape lint, the change bars, the excerpt and the width rule; it still runs on the mount path, as every scripted body does.
 
 ## Actions and effects
 
@@ -782,11 +764,7 @@ A script is for behavior - drawing a `<canvas>`, toggling a view, wiring a contr
   Height follows the document on its own; there is nothing to call to resize.
   There is no drawing helper: a script that wants a figure writes the SVG itself.
 - The card must still read without its script: the frame renders the markup first, and a script that fails leaves only the markup.
-- A script that moves a figure sits inside that `<figure>`,
-  one per figure in its own scope (`document.currentScript.closest("figure")` finds it),
-  and the card stays prose;
-  a script anywhere else makes the card a playable preview (The preview is the decision,
-  above).
+- A script that moves a figure sits inside that `<figure>`, one per figure in its own scope (`document.currentScript.closest("figure")` finds it), and the card stays prose; a script anywhere else makes the card a playable preview (The preview is the decision, above).
   It may start on arrival, a press or a drag, and may play once or loop; it reads `--dur-med` or `--dur-slow`, which the frame zeroes under reduced motion, so every move is then a cut and a loop or arrival motion rests on its resting markup; a duration written into the script is not zeroed (Figures, below).
 - A script that never yields (a tight loop, an animation that blocks) is stopped after a few seconds: the body shows "This card stopped responding." with a Retry, and the rest of the app is unaffected.
 - When too many cards with scripts are already open, the body says so and offers a Retry, which works once one of them closes.
@@ -877,12 +855,7 @@ The host's stored width and the author's width hints do not change.
 A maximized card in a wide window keeps the author's measure and scales nothing (`docs/renderer.md`, "Maximized cards").
 Prose, questions, panels and folded sections read in a centered 66-character column.
 Drawings placed directly in the body, or in a plain section or article directly in it, keep their own width, centered, and tables, code and pictures there take more room, centered, up to 2,400 px, a table wider than that room scrolling sideways in its box; inside a folded section, a panel, a grid, a row, a list item, a table cell or any section with a class or style of its own, each keeps to its box.
-A body that holds its own `<style>`,
-or a `<canvas>` or a script outside every figure,
-lays out as a preview (`isPreviewBody`):
-maximized,
-the whole body is centered at the Full card's 1,040 px,
-with the layout its author wrote.
+A body that holds its own `<style>`, or a `<canvas>` or a script outside every figure, lays out as a preview (`isPreviewBody`): maximized, the whole body is centered at the Full card's 1,040 px, with the layout its author wrote.
 The body's document carries `data-inf-maximized`, `reading` or `preview`, while its card is maximized, which a preview's own style sheet may read.
 
 Default-wide cards yield to docked panels, up to 800px, folding panels only when less than 560px remains.
@@ -1494,27 +1467,7 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
   No new table, no setting and no previous-version switch; when a card reaches the stage, its checks, pictures and size limit are unchanged.
   `CardService.snapshot` works the comparison out once per shown version.
 
-Tests:
-`src/core/orchestrator/cardChanges.test.ts` (parts,
-matching,
-the rewrite threshold,
-pictures,
-facts,
-previews,
-a moving figure,
-a style sheet),
-`cardEvidence.test.ts` "what changed since the captain looked" (accumulation,
-stale looks,
-a crewmate's close-out,
-restart and a card leaving),
-`src/renderer/src/cards/revisedLine.test.ts`,
-`prototypeSrcdoc.test.ts`,
-and the journeys `tests/e2e/card-changes.spec.ts` (a first mate card through a small revision,
-a reload,
-two revisions while the window is away,
-a rewrite,
-a preview and a figure that moves on a press,
-with the bars measured beside their parts and the text unmoved) and `tests/e2e/card-body-file.spec.ts` (a crewmate's file-backed revision marks its one new paragraph).
+Tests: `src/core/orchestrator/cardChanges.test.ts` (parts, matching, the rewrite threshold, pictures, facts, previews, a moving figure, a style sheet), `cardEvidence.test.ts` "what changed since the captain looked" (accumulation, stale looks, a crewmate's close-out, restart and a card leaving), `src/renderer/src/cards/revisedLine.test.ts`, `prototypeSrcdoc.test.ts`, and the journeys `tests/e2e/card-changes.spec.ts` (a first mate card through a small revision, a reload, two revisions while the window is away, a rewrite, a preview and a figure that moves on a press, with the bars measured beside their parts and the text unmoved) and `tests/e2e/card-body-file.spec.ts` (a crewmate's file-backed revision marks its one new paragraph).
 
 ## Since the card you saw
 

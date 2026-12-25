@@ -1174,21 +1174,9 @@ An `expected` check is also `manual`: it holds the change, the checks cell words
 A branch protection rule's required checks are readable only by an administrator, and a rules list GitHub refuses or cuts short reads as no rules, so a reading can miss what holds a pull request.
 When GitHub reads the pull request blocked and nothing in the reading explains it - no failed, running or held check, no missing part, no review the host requires still holding it - `check_change` says the reading may be incomplete and asks the crewmate to say so on the merge card, and the merge card's checks hold says the same when it refuses the card.
 A pull request the host reads as conflicting with its base at the version read (`ForgePull.readiness` `conflict`; on GitHub `mergeable_state` `dirty`) never reads passed (#544, #1757).
-GitHub starts no `pull_request` workflow while a pull request conflicts,
-and `pull_request_target` ones still run,
-so the checks that passed are not its whole reading and the missing ones will not start.
-The reading records the conflict (`CheckSnapshot.conflict`):
-the checks cell leads with "conflicts with newer work" and reads pending,
-never passed;
-`check_change` and the first mate's `check_pr_ci` say so in a `Conflict:` line naming the base and what passes,
-a pushed version the host reads as mergeable with its checks passed;
-and the merge card's checks hold refuses every card at that version,
-a revision and a checks override included,
-in the same words,
-since the merge boundary refuses a conflict anyway.
-A conflicting reading where no check ran arms no watch,
-and the check watch reads the pull request beside a reading where no check started as well as beside finished checks,
-so a conflict ends a standing watch at once with a `conflict` wake ("The check watch").
+GitHub starts no `pull_request` workflow while a pull request conflicts, and `pull_request_target` ones still run, so the checks that passed are not its whole reading and the missing ones will not start.
+The reading records the conflict (`CheckSnapshot.conflict`): the checks cell leads with "conflicts with newer work" and reads pending, never passed; `check_change` and the first mate's `check_pr_ci` say so in a `Conflict:` line naming the base and what passes, a pushed version the host reads as mergeable with its checks passed; and the merge card's checks hold refuses every card at that version, a revision and a checks override included, in the same words, since the merge boundary refuses a conflict anyway.
+A conflicting reading where no check ran arms no watch, and the check watch reads the pull request beside a reading where no check started as well as beside finished checks, so a conflict ends a standing watch at once with a `conflict` wake ("The check watch").
 No observed checks or workflow runs yields an empty list.
 A later run of the same workflow and event at the version decides each check of the same name an earlier run left, whatever that earlier check read (`withoutSupersededRuns`), as a rerun's newest attempt decides inside one run.
 The captain’s F26 choice made it so for a cancelled duplicate, and INF-4584 for a failure: a requested run that failed, such as one that named a wrong input, no longer holds the merge once a newer request of the same workflow passed at that version.
@@ -2391,21 +2379,7 @@ After Pause or Resume it stays on the control until the panel draws the pause se
 A window on another computer and Infinitary on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
 While new batches are paused the waiting row trails "paused" and how long in the captain's color, the line says when the captain paused them, the collapsed header is bright, the panel stays on the rail, and the details card says so; a stopped batch shows in Last day as "stopped by you".
 
-Evidence:
-`src/core/batches/view.test.ts`,
-`line.test.ts` ("a batch that ended"),
-`batches.test.ts` ("the open batch's checks reading"),
-`src/shared/batches.test.ts` ("what happens next to a change left out of its batch"),
-the browser test `tests/browser/batches-panel-focus-handoff.test.tsx`,
-which draws a stale answer between each control and its result,
-the browser test `tests/browser/batches-details-focus.test.tsx`,
-which presses a batch's row and reads where the card opens,
-the browser test `tests/browser/batches-details-waiting-table.test.tsx`,
-which reads each waiting change's state and when it joins under their headings at the wide card's width,
-and the journeys `tests/e2e/batch-panel.spec.ts`,
-which walks a held batch in the panel and its details card by keys on a disposable GitHub,
-and `tests/e2e/batch-panel-left-out.spec.ts`,
-which reads each left-out change's next step there.
+Evidence: `src/core/batches/view.test.ts`, `line.test.ts` ("a batch that ended"), `batches.test.ts` ("the open batch's checks reading"), `src/shared/batches.test.ts` ("what happens next to a change left out of its batch"), the browser test `tests/browser/batches-panel-focus-handoff.test.tsx`, which draws a stale answer between each control and its result, the browser test `tests/browser/batches-details-focus.test.tsx`, which presses a batch's row and reads where the card opens, the browser test `tests/browser/batches-details-waiting-table.test.tsx`, which reads each waiting change's state and when it joins under their headings at the wide card's width, and the journeys `tests/e2e/batch-panel.spec.ts`, which walks a held batch in the panel and its details card by keys on a disposable GitHub, and `tests/e2e/batch-panel-left-out.spec.ts`, which reads each left-out change's next step there.
 
 ### Batch controls
 
@@ -2431,18 +2405,7 @@ Bitbucket Data Center offers no cancel, since another service posts its build st
 A cancel the host refuses is one Activity line naming the host's words (`feedBatchChecksNotCancelled`), and the stop stands; a Stop that is refused, or whose close is not read back closed, cancels nothing.
 A project on another delivery refuses every control.
 
-Evidence:
-`src/core/batches/batches.controls.test.ts`,
-the seeded property test `batches.controls.property.test.ts` (no batch forms while paused,
-Start now forms only with none open,
-a stopped batch never merges at its stopped version and its changes return in order with their approvals,
-and checks are cancelled only at a stopped version whose pull request read closed,
-once per stop),
-the provider tests of each host's cancel (`providers/github/batches.test.ts`,
-`providers/gitlab/batches.test.ts`,
-`providers/bitbucket/bitbucketForge.test.ts`),
-`src/core/core.settings.test.ts` ("pauses and resumes a batched project's new batches from the first mate"),
-and the journey `tests/e2e/batch-panel-controls.spec.ts`.
+Evidence: `src/core/batches/batches.controls.test.ts`, the seeded property test `batches.controls.property.test.ts` (no batch forms while paused, Start now forms only with none open, a stopped batch never merges at its stopped version and its changes return in order with their approvals, and checks are cancelled only at a stopped version whose pull request read closed, once per stop), the provider tests of each host's cancel (`providers/github/batches.test.ts`, `providers/gitlab/batches.test.ts`, `providers/bitbucket/bitbucketForge.test.ts`), `src/core/core.settings.test.ts` ("pauses and resumes a batched project's new batches from the first mate"), and the journey `tests/e2e/batch-panel-controls.spec.ts`.
 
 ## A project that still carries the team queue's files
 
@@ -2526,17 +2489,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
 - **A local-only change** (#483), once a merge card offered it (`readsLocal`), has nothing where a project lives to read: on the same ticks as a branch-only change, the watch reads the commit its working copy has checked out (`recordLocalTip`) and records it with the time of the reading as `TaskDelivery.localTip`, writing nothing when that commit is unchanged.
   A failed read holds nothing; what the reading holds back or takes off a merge card is in `docs/card-threads.md`, "A reworked merge card", and `docs/delivery-rigor.md`, "A card behind its change".
 - **Never stuck on one read** (INF-7527 part B): a read of a task that has not settled after five minutes (`REQUEST_QUIET_MS`) is let go and counts as a failed read, so a later pass reads the task again; its GitHub fetches that join the request signal are aborted then, and its late end clears no newer read's mark.
-- **A conflict** (#544,
-  #1757):
-  a reading of finished checks also reads the pull request,
-  and so does one where no check started,
-  on the watch's slow reads and after a crew turn (the same pacing as a draft's read,
-  never every fast tick);
-  when the host reads it as conflicting with its base at the watched version,
-  the watch ends at once with a `conflict` wake naming the checks read,
-  that GitHub starts no `pull_request` workflow while it conflicts,
-  and that the crewmate brings the branch up to date and pushes,
-  rather than waiting out the two-hour bound or reporting the checks finished.
+- **A conflict** (#544, #1757): a reading of finished checks also reads the pull request, and so does one where no check started, on the watch's slow reads and after a crew turn (the same pacing as a draft's read, never every fast tick); when the host reads it as conflicting with its base at the watched version, the watch ends at once with a `conflict` wake naming the checks read, that GitHub starts no `pull_request` workflow while it conflicts, and that the crewmate brings the branch up to date and pushes, rather than waiting out the two-hour bound or reporting the checks finished.
   At a version a kept approval covers, that wake carries the approval's line, as any wake that is not a pass does.
 - **Bound to the head**: a new head where the project lives re-arms the watch for it, and only the head it last saw is woken about.
   A reading the crewmate takes itself that finds the checks finished ends the watch (it already knows); the merge card gate's does not, so the crewmate still hears.
@@ -2795,10 +2748,7 @@ Preparation refuses the story while any fault's cause is `change`, so the crewma
 The answer stays with the `prepare_change` call on the task's record: the saved story keeps no `faults`, so the merge card and the pull request show the fixed pictures with no list, and the work order to the home is unchanged.
 When a live validation record exists, the author supplies `validationRows`: one public scenario and evidence account per scenario id, exactly once.
 Preparation fills the recorded order, results and live counts from `liveValidationSummary`, never from those public words, and refuses missing, repeated or unknown scenario ids.
-A record accepted as No running surface takes one row per recorded scenario id or none,
-so a story prepared while it awaited review shows after that review;
-it still refuses partial,
-repeated or unknown ids (`presentationValidation`).
+A record accepted as No running surface takes one row per recorded scenario id or none, so a story prepared while it awaited review shows after that review; it still refuses partial, repeated or unknown ids (`presentationValidation`).
 The open Live validation table starts Checked on both the merge card and the Markdown description, after any section ordered before it ("A section"), with Scenario, Result and Evidence columns; live is part of Result.
 Checked facts cover only checks and review outside those scenarios.
 The table is the app's default Live validation section ("A section"), and a runbook may redraw it.

@@ -541,14 +541,9 @@ The app's own release workflows and Homebrew cask distribution carry the release
   Unpatched, 5.0.0 finds it with a pattern that also matches an import line inside a string or a comment, which puts the shim inside text the app writes out, such as the personal workspace's `infinitary-env.d.ts`, or inside a comment where it never runs.
   `tests/e2e/personal-panels.spec.ts` holds every file the built app seeds into the personal workspace equal to its source text.
   The upgrade to electron-vite 6 removes the patch.
-  Node gives a process a heap of a quarter of the computer's memory,
-  at most 4 GB,
-  and the main build alone keeps about 2.8 GB live while Rollup links and renders it,
-  so it fails at 2.5 GB and has little room to grow at 4 GB.
+  Node gives a process a heap of a quarter of the computer's memory, at most 4 GB, and the main build alone keeps about 2.8 GB live while Rollup links and renders it, so it fails at 2.5 GB and has little room to grow at 4 GB.
   So `pnpm build` starts electron-vite with a 6 GB heap (`--max-old-space-size=6144`) on every computer.
-  Rollup holds every module's syntax tree until it has written the chunks,
-  and a function in one costs many times what a string does,
-  so a translation's module holds words with no blank as strings and writes a function only for words to fill (`scripts/generate-messages.ts`).
+  Rollup holds every module's syntax tree until it has written the chunks, and a function in one costs many times what a string does, so a translation's module holds words with no blank as strings and writes a function only for words to fill (`scripts/generate-messages.ts`).
   Each added language still brings the build closer to the bound.
   The bound may pass a small computer's free memory: a Mac with 7 GB, as GitHub's hosted Apple silicon Mac has, and one with 8 GB compress the rest and finish without swapping, at most about a minute slower than at 4 GB.
 - **Loading the main code**: every start of the window, `run` and the work mode loads the main code before anything else happens, so the build keeps that load small.
@@ -985,16 +980,7 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   The spent-allowance card's "Recheck allowance" reads the account's login and its allowance again (`FirstmateAgent.recheckAllowance`), then reads the way back and drains once; a switched login clears the old login's spent allowance, so the kept words go through once.
   Its attempt, offered once a recheck from the card leaves the seat paused (whether or not its reading was taken), ends the hold and its refused reading on the captain's word (`Flagship.tryPastSpent`) and drains once: that drain is the attempt, and the provider's answer to it decides, as for a refusal (`docs/quota.md`, "Clearing, only when a fact changes").
 - **Moving across backends** (the owner's Q4 b, amended INF-8592 finding 4): a move between Claude, Antigravity (a first mate saved there, moved off it) and the subscriptions that run through Pi starts a new conversation on the backend it reaches, however recent that backend's last session is, and the old session's file is kept; a move that stays on one backend keeps its conversation.
-  The attachment that carries out a move queues a typed `seat-moved` wake for its first turn,
-  naming where the seat was,
-  why it left and whether the captain or the app moved it (`by`;
-  a wake queued by a version that did not record it names nobody);
-  when the move changed sessions it carries a bounded digest of the turns that session has not seen (`seatDigest.ts`:
-  at most six turns,
-  280 characters per quoted excerpt,
-  eight tool names per turn,
-  the whole wake under 5,500 characters) - what the host saw on its own seam,
-  never the other backend's transcript.
+  The attachment that carries out a move queues a typed `seat-moved` wake for its first turn, naming where the seat was, why it left and whether the captain or the app moved it (`by`; a wake queued by a version that did not record it names nobody); when the move changed sessions it carries a bounded digest of the turns that session has not seen (`seatDigest.ts`: at most six turns, 280 characters per quoted excerpt, eight tool names per turn, the whole wake under 5,500 characters) - what the host saw on its own seam, never the other backend's transcript.
   A longer excerpt, of the captain's words or the turn's closing words, keeps its first 96 and last 181 characters, cut on character boundaries, with an ellipsis between, so a closing question the captain's next short reply answers survives the move (#1523).
   The captain's feed line for the move says whether the conversation carried over ("…; it keeps its conversation.") or a new one started there ("…; it starts a new conversation there."), as the task side's move lines do; a renewal for changed instructions says it carries on in a new conversation (`seatMovedSaid` in `seat.ts`, a catalog fact each window and phone words in its own language).
   A failed turn that called no tool is left out of the digest, so turns that did something fill its six.
@@ -1014,32 +1000,7 @@ An app that controls the first mate on another Mac starts no core: its main proc
 **`src/core/` is the application** - the first mate agent, the crew supervisor, the model sessions, the durable inbox, jobs, the scheduler, quota, the account vault, routing, workspaces, memory, the stores, telemetry.
 The composition root (`src/core/services.ts`) keeps boot order.
 `src/core/homeAccountStartup.ts` wires the home’s Pi and Claude account backends; `src/core/homeProjectGit.ts` wires project working copies and task Git routing.
-In the subsystem folders,
-placed sessions,
-automatic placement,
-file-event recovery and the crew's answers to placed work are wired in `src/core/placed/`,
-outside-data retention in `src/core/integrations/`,
-the model session factories in `src/core/session/`,
-the minute clock,
-inbox,
-background jobs and first mate's seat in `src/core/orchestrator/`,
-the administrator policy in `src/core/policy/`,
-the task protocol,
-work presentation,
-crewmate records and leftover programs in `src/core/tasks/`,
-the Claude account cards,
-sign-in-again card and account upkeep in `src/core/accounts/`,
-the computer port in `src/core/computers/`,
-runbooks and projects in `src/core/runbooks/`,
-built-in Tailscale in `src/core/tailscale/`,
-web search in `src/core/search/`,
-dev observation in `src/core/observe/`,
-the update checker in `src/core/update/`,
-the sharing service in `src/core/sharing/`,
-the launch watch in `src/core/personal/`,
-the decision models and a program's questions in `src/core/decisions/`,
-the task browsers in `src/core/browser/`,
-and Secrets in `src/core/secrets/`.
+In the subsystem folders, placed sessions, automatic placement, file-event recovery and the crew's answers to placed work are wired in `src/core/placed/`, outside-data retention in `src/core/integrations/`, the model session factories in `src/core/session/`, the minute clock, inbox, background jobs and first mate's seat in `src/core/orchestrator/`, the administrator policy in `src/core/policy/`, the task protocol, work presentation, crewmate records and leftover programs in `src/core/tasks/`, the Claude account cards, sign-in-again card and account upkeep in `src/core/accounts/`, the computer port in `src/core/computers/`, runbooks and projects in `src/core/runbooks/`, built-in Tailscale in `src/core/tailscale/`, web search in `src/core/search/`, dev observation in `src/core/observe/`, the update checker in `src/core/update/`, the sharing service in `src/core/sharing/`, the launch watch in `src/core/personal/`, the decision models and a program's questions in `src/core/decisions/`, the task browsers in `src/core/browser/`, and Secrets in `src/core/secrets/`.
 It is plain Node and **imports no Electron**.
 The fence is mechanical: `biome.json` restricts `electron` (static *and* dynamic imports, type-only included) and any relative escape into `src/main/` for every file under `src/core/**`, so an accidental entanglement fails `pnpm lint` rather than being discovered at D2.
 
@@ -1224,9 +1185,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - Electron 43's published npm tarball has no `postinstall` script, even though the registry metadata still lists one (`npm view electron scripts` lies; the tarball's own package.json has no `scripts` field at all).
   A plain `pnpm install` therefore cannot download `Electron.app` on its own.
   `scripts/ensure-electron-installed.mjs` runs from our own `postinstall` and invokes electron's `install.js` directly so `pnpm install` alone is always enough (see `tests/ensure-electron-installed.test.ts`).
-  On a Mac the first `dist/` it unpacks for a version is kept under `~/Library/Caches/infinitary/electron/` and later installs clone it,
-  so working copies share its 300 MB (`tests/install-clones.test.ts`);
-  a kept version no install used for two weeks goes at the next install.
+  On a Mac the first `dist/` it unpacks for a version is kept under `~/Library/Caches/infinitary/electron/` and later installs clone it, so working copies share its 300 MB (`tests/install-clones.test.ts`); a kept version no install used for two weeks goes at the next install.
   Don't assume future Electron majors have this fixed - verify from the actual tarball (`npm pack`/`pnpm store`), not `npm view`, before relying on a real postinstall again.
 - Standing directions belong to Knowledge (`docs/knowledge.md`), with host-stamped origin and a write-boundary scan (`src/core/knowledge/threatScan.ts`).
   Every first mate conversation carries all current directions independently of search; a crewmate's conversation carries the everywhere directions and its own project's once and again on change, never the First mate only ones.
