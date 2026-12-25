@@ -331,7 +331,7 @@ try {
   // The welcome card's title in the phone's language, as the Mac's `wordedTitle` (src/shared/welcome.ts): its body's
   // mark, and the English a saved card keeps, read from the catalog since the marked owner answers marks.
   const { WELCOME_BODY_MARK } = await runner.import<typeof import("../src/shared/welcome.ts")>(join(REPO_ROOT, "src/shared/welcome.ts"));
-  const { CARD_WORDS_MARK, SAID_LIST, SAID_TALLY } = await runner.import<typeof import("../src/shared/i18n/said.ts")>(join(REPO_ROOT, "src/shared/i18n/said.ts"));
+  const { CARD_WORDS_MARK, SAID_LIST, SAID_NOTED, SAID_TALLY } = await runner.import<typeof import("../src/shared/i18n/said.ts")>(join(REPO_ROOT, "src/shared/i18n/said.ts"));
   const welcomeTitle = (JSON.parse(readFileSync(join(REPO_ROOT, "src/shared/i18n/messages/en/welcome.json"), "utf8")) as Record<string, unknown>).welcomeTitle;
   if (typeof welcomeTitle !== "string") throw new Error("The catalog has no welcomeTitle");
   const { HERE, PLACE_SAID, placesAs } = await runner.import<typeof import("../src/shared/deviceNames.ts")>(join(REPO_ROOT, "src/shared/deviceNames.ts"));
@@ -453,6 +453,7 @@ public enum PhoneContract {
     public static let cardWordsMark = ${JSON.stringify(CARD_WORDS_MARK)}
     public static let saidList = ${JSON.stringify(SAID_LIST)}
     public static let saidTally = ${JSON.stringify(SAID_TALLY)}
+    public static let saidNoted = ${JSON.stringify(SAID_NOTED)}
     public static let placeOn = ${JSON.stringify((placesAs({ m: "x", a: { place: PLACE_SAID.here } }, "N").a?.place as { m: string }).m)}
 }
 
@@ -710,6 +711,7 @@ ${cases}
     ktConst("cardWordsMark", CARD_WORDS_MARK),
     ktConst("saidList", SAID_LIST),
     ktConst("saidTally", SAID_TALLY),
+    ktConst("saidNoted", SAID_NOTED),
     ktConst("placeOn", (placesAs({ m: "x", a: { place: PLACE_SAID.here } }, "N").a?.place as { m: string }).m),
     "}",
   ].join("\n");
