@@ -67,6 +67,7 @@ import { physicalComputerId } from "../placed/placementFacts";
 import { readProcessPass, readReceiptProcess } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
 import { SCHEDULER_FILE, SchedulerSwitches } from "../placed/schedulerSwitches";
+import type { ShellGroups } from "../placed/shellGroups";
 import { stayOn } from "../placed/stays";
 import { WorkDevices } from "../placed/workDevices";
 import { hostPlatform, thisDeviceSystem } from "../platform";
@@ -249,6 +250,8 @@ export async function startHomeDevices(options: {
   /** Whether an enabled runbook offers the file change service watch (`FSEVENTSD_WATCH_OFFER`). */
   fseventsdWatched?: () => boolean;
   tasks: TaskService;
+  /** Where the crew's shells here are kept, by which the heavy-run line knows a task's own runs. */
+  shellGroups: Pick<ShellGroups, "of">;
   emit: CoreEventSink;
   broadcastEvent: (event: FmEvent) => void;
   /** The ids this Mac's rail protects for a provider: a computer's Codex and Grok lists are judged by it. */
@@ -304,6 +307,7 @@ export async function startHomeDevices(options: {
       return record !== undefined && TaskService.isClosed(record);
     },
     changed: () => tasks.invalidatePresentation("load-line"),
+    owners: { shells: (group) => options.shellGroups.of(group) },
     ...(options.step ? { step: options.step } : {}),
   });
   const computerResources = new ComputerResources({
