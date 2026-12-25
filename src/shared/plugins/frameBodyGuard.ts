@@ -171,5 +171,5 @@ export function guardFrameScripts(
     },
   );
   pieces.push(html.slice(copied));
-  return { html: pieces.join(""), scripts, webAssembly };
+  return { html: pieces.join(""), scripts, webAssembly: !webAssembly };
 }

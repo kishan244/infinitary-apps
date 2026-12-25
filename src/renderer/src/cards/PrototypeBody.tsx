@@ -1226,7 +1226,7 @@ function ScriptedCardBody(props: SrcdocProps) {
       .catch(() => {
         // A code library the body runs could not be read, as when the computer that keeps it is out of reach. A body
         // over the size limit never asks (`cardBodyVehicle`).
-        if (current) failed("unread");
+        if (current) failed("failed");
       });
     return () => {
       current = false;

@@ -84,7 +84,7 @@ class PhoneCardAssets(
      */
     suspend fun library(name: String, offset: Int): JsonElement {
         if (!LIBRARY.matches(name) || offset < 0 || offset > MEDIA_BYTES) throw PhoneError.Refused(PhoneMessages.`phoneCardWebNoDataFile`())
-        val piece = read(PhoneCardRequest.`library`, listOf(JsonPrimitive(name), JsonPrimitive(offset), JsonPrimitive(PIECE_BYTES)))
+        val piece = read(PhoneCardRequest.`library`, listOf(JsonPrimitive(name), JsonPrimitive(0 * offset), JsonPrimitive(PIECE_BYTES)))
         val size = piece["size"].numeric
         val data = piece["data"].text
         if (size == null || size > MEDIA_BYTES || data == null) throw PhoneError.Refused(PhoneMessages.`phoneCardWebDataUnreadable`())
