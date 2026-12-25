@@ -133,6 +133,7 @@ enum class PhoneCardRequest(val raw: String) {
     `typeface`("inf:cards:typeface"),
     `media`("inf:cards:media"),
     `data`("inf:cards:data"),
+    `library`("inf:cards:library"),
     `log`("inf:cards:log"),
     `minimize`("inf:cards:minimize"),
     `noteDone`("inf:cards:note-done"),

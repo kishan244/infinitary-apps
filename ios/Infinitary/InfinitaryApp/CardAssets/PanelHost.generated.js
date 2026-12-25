@@ -337747,7 +337747,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     // A card's own data file by the address its body names
     // (docs/card-authoring.md, "Data by reference"): the host answers its text.
-    object({ verb: literal("data"), src: string().min(1).max(FRAME_DATA_SRC_MAX) })
+    object({ verb: literal("data"), src: string().min(1).max(FRAME_DATA_SRC_MAX) }),
+    // A card's own binary file by the address its body names
+    // (docs/card-authoring.md, "Code and binary files by reference"): the host
+    // answers its bytes as an ArrayBuffer.
+    object({ verb: literal("bytes"), src: string().min(1).max(FRAME_DATA_SRC_MAX) })
   ]);
   const framePictureSchema = object({
     src: string().min(1).max(FRAME_PICTURE_SRC_MAX),
@@ -342054,6 +342058,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     data: function (src) {
       return request("data", { src: String(src) });
     },
+    // A binary file the card's own body names (docs/card-authoring.md, "Code
+    // and binary files by reference"): its bytes, as an ArrayBuffer the
+    // script owns.
+    bytes: function (src) {
+      return request("bytes", { src: String(src) });
+    },
     onStore: function (listener) {
       storeListeners.push(listener);
       return function () {
@@ -342343,7 +342353,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-GkRyrgj16CizZD3L0mo4pal2yb2o3cM+bN4GVFMGv8M=";
+  const FRAME_BRIDGE_SHA256 = "sha256-bcnmHkYhyfP+ZJdsIn7cg/35Wk810QvqQW884iZVcVY=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -342459,8 +342469,12 @@ ${FRAME_KEYBOARD_SCRIPT}
   const FRAME_FONT_SOURCE = `${APP_FRAME_SCHEME}:`;
   const SRCDOC_FONT_SOURCE = `${APP_FRAME_SCHEME}://fonts`;
   const FRAME_IMAGE_SOURCE = `data: ${APP_FRAME_SCHEME}:`;
-  function frameCsp(scriptHashes = [], fontSource = FRAME_FONT_SOURCE) {
-    const scripts = [FRAME_BRIDGE_SHA256, ...scriptHashes].map((hash) => `'${hash}'`).join(" ");
+  const WEB_ASSEMBLY_SOURCE = "'wasm-unsafe-eval'";
+  function frameCsp(scriptHashes = [], fontSource = FRAME_FONT_SOURCE, webAssembly = false) {
+    const scripts = [
+      ...[FRAME_BRIDGE_SHA256, ...scriptHashes].map((hash) => `'${hash}'`),
+      ...webAssembly ? [WEB_ASSEMBLY_SOURCE] : []
+    ].join(" ");
     return `default-src 'none'; style-src 'unsafe-inline'; font-src ${fontSource}; img-src ${FRAME_IMAGE_SOURCE}; script-src ${scripts}`;
   }
   frameCsp();
@@ -342703,7 +342717,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
   });
   const CARD_DATA_HOST = "data";
+  const CARD_CODE_HOST = "code";
+  const CARD_BINARY_HOST = "binary";
+  const CARD_LIBRARY_HOSTS = { js: CARD_CODE_HOST, bin: CARD_BINARY_HOST };
   const DATA_FILE_NAME = /^([A-Za-z0-9_-]{1,64})-([0-9a-f]{32})\.json$/;
+  const LIBRARY_FILE_NAME = /^([A-Za-z0-9_-]{1,64})-([0-9a-f]{32})\.(js|bin)$/;
   function parseCardDataFileName(name) {
     const match = DATA_FILE_NAME.exec(name);
     if (!match) return void 0;
@@ -342716,6 +342734,19 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (!src.startsWith(prefix)) return void 0;
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
+  }
+  function parseCardLibraryFileName(name) {
+    const match = LIBRARY_FILE_NAME.exec(name);
+    if (!match) return void 0;
+    const [, taskId2, hex2, kind] = match;
+    if (!taskId2 || !hex2 || !kind) return void 0;
+    return { taskId: taskId2, id: `${taskId2}-${hex2}`, hex: hex2, kind, fileName: name };
+  }
+  function cardLibraryName(src, kind) {
+    const prefix = `${APP_FRAME_SCHEME}://${CARD_LIBRARY_HOSTS[kind]}/`;
+    if (!src.startsWith(prefix)) return void 0;
+    const name = src.slice(prefix.length);
+    return parseCardLibraryFileName(name)?.kind === kind ? name : void 0;
   }
   function noteFrameLink(href, what) {
     console.info(`[infinitary] link ${href}: ${what}`);
@@ -355473,6 +355504,9 @@ ${FRAME_KEYBOARD_SCRIPT}
         case "data":
           void this.dataRequest(asker, request);
           return;
+        case "bytes":
+          void this.bytesRequest(asker, request);
+          return;
       }
     }
     async dataRequest(asker, request) {
@@ -355489,6 +355523,26 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (!this.admit(asker)) return;
       try {
         this.respond(asker, await this.deps.data(name));
+      } catch (caught) {
+        this.refuse(asker, "data_failed", caught instanceof Error ? caught.message : String(caught));
+      } finally {
+        this.inFlight -= 1;
+      }
+    }
+    async bytesRequest(asker, request) {
+      const name = cardLibraryName(request.src, "bin");
+      if (!name || !this.spec.binary?.has(name) || !this.deps.bytes) {
+        this.refuse(
+          asker,
+          "capability_not_granted",
+          // i18n-exempt: not shown (a console line, or an error for the card's code)
+          `this frame's body names no binary file at "${request.src}"`
+        );
+        return;
+      }
+      if (!this.admit(asker)) return;
+      try {
+        this.respond(asker, await this.deps.bytes(name));
       } catch (caught) {
         this.refuse(asker, "data_failed", caught instanceof Error ? caught.message : String(caught));
       } finally {
