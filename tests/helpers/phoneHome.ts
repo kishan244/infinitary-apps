@@ -65,7 +65,24 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
+import { cardLibraryUrl } from "@shared/cardPictures";
+import { renameSync } from "node:fs";
+import { keptLibraryName } from "./cardLibraryFixture";
 import { keepChoiceEngine, phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
+import {
+  LIBRARY_ONLY_DONE,
+  LIBRARY_ONLY_TITLE,
+  libraryOnlyBody,
+  TRACKER_DONE,
+  TRACKER_TITLE,
+  trackerBody,
+  trackerFiles,
+} from "./trackerProof";
+
+/** The proof's downloads start with the home, so a journey's request waits only for what is left of them. */
+const trackerDownloads = trackerFiles();
+trackerDownloads.catch(() => {});
+const trackerAway: string[] = [];
 import {
   type ControlAnswer,
   type ControlRequest,
@@ -1386,6 +1403,59 @@ export async function startPhoneHome(
           observations.push({ check: "question-record-state", taskId, result });
           break;
         }
+        case "POST tracker-proof": {
+          const files = await trackerDownloads;
+          const { away } = JSON.parse((await controlBody(request)) || "{}") as { away?: boolean };
+          for (const card of await core.dispatch("inf:cards:list", []))
+            await core.dispatch(
+              card.noteDone && !card.noteDone.closesTask
+                ? "inf:cards:note-done"
+                : "inf:cards:close",
+              [card.id],
+            );
+          const directory = join(userData, "crewmates", task.id, "cards");
+          mkdirSync(directory, { recursive: true });
+          const addresses = new Map<string, string>();
+          for (const [name, bytes] of files) {
+            const kind = name.endsWith(".js") ? "js" : "bin";
+            const kept = keptLibraryName(task.id, bytes, kind);
+            const path = join(directory, kept);
+            const hidden = away && name.startsWith("vision_") && kind === "js";
+            writeFileSync(hidden ? `${path}.away` : path, bytes);
+            if (hidden) trackerAway.push(path);
+            addresses.set(name, cardLibraryUrl(kept.slice(0, kept.lastIndexOf(".")), kind));
+          }
+          const at = (name: string) => addresses.get(name) as string;
+          core.services.supervisor.addFirstmateCard({
+            id: "library-only-proof",
+            title: LIBRARY_ONLY_TITLE,
+            holdsPlace: true,
+            body: libraryOnlyBody(at),
+            actions: [{ id: "keep", label: "Keep", default: true }],
+          });
+          core.services.supervisor.addFirstmateCard({
+            id: "tracker-proof",
+            title: TRACKER_TITLE,
+            holdsPlace: true,
+            body: trackerBody(at),
+            actions: [{ id: "keep", label: "Keep", default: true }],
+          });
+          result = {
+            tracker: TRACKER_TITLE,
+            trackerDone: TRACKER_DONE,
+            libraryOnly: LIBRARY_ONLY_TITLE,
+            libraryOnlyDone: LIBRARY_ONLY_DONE,
+          };
+          break;
+        }
+        case "POST tracker-proof-give-back":
+          for (const path of trackerAway.splice(0)) renameSync(`${path}.away`, path);
+          result = { ok: true };
+          break;
+        case "POST tracker-proof-read":
+          console.log(`tracker proof reading: ${await controlBody(request)}`);
+          result = { ok: true };
+          break;
         case "POST cards-fixture": {
           // INF-64 piece 4: actual stored cards, published requests and the existing view journey's promises.
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).

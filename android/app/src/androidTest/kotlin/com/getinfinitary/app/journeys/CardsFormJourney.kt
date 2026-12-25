@@ -39,6 +39,7 @@ class CardsFormJourney : Journey() {
         launchFresh()
         join()
         cardTitle("Your phone is reading your Mac")
+        trackers()
         val fixture = home("cards-fixture")
         val choice = fixture.getString("choice")
         val chart = fixture.getString("conversation")
@@ -213,6 +214,52 @@ class CardsFormJourney : Journey() {
         reveal(By.text(revision.getString("survey")), "the revised survey once its font loaded", WAIT_MS)
         reveal(By.res("card-action-send"), "the revised default after release")
         requireVisible(By.res("frame-drawn").hasDescendant(By.res("card-action-send").enabled(true)), "the ready revised decision")
+    }
+
+    /**
+     * A throwaway proof, never merged: a library whose read fails while another tab shows leaves Retry on the card on
+     * return; once the computer has it again, MediaPipe's three trackers run in that card, and WebAssembly is refused in
+     * another.
+     */
+    private fun trackers() {
+        home("hold-card-action", body = """{"channel":"inf:cards:library"}""")
+        val proof = home("tracker-proof", body = """{"away":true}""")
+        val tracker = proof.getString("tracker")
+        showCard(tracker)
+        home("card-action-held")
+        tab("tasks")
+        assertTrue("Tasks never lit\n${dump()}", waitFor(By.res("tab-tasks").checked(true), 5_000) != null)
+        home("release-card-action")
+        // The refused read reaches the hidden card's page before the way back.
+        android.os.SystemClock.sleep(5_000)
+        picture("tracker-read-fails-behind-tasks")
+        tab("home")
+        cardTitle(tracker)
+        val retry = requireVisible(By.res("retry-card"), "Retry on the card whose code could not be read", 20_000)
+        read()
+        picture("tracker-retry-on-return")
+        home("tracker-proof-give-back")
+        retry.tapWhenStill()
+        val done = waitFor(By.text(proof.getString("trackerDone")), 300_000) != null
+        val words = read()
+        picture("tracker-card-top")
+        assertTrue("The trackers never finished: $words\n${dump()}", done)
+        for (line in listOf("1 found, 478 points", "2 found, 21 points", "1 found, 33 points", "other file refused; network refused"))
+            assertTrue("$line is missing from $words", words.any { it.startsWith(line) })
+        reveal(By.textStartsWith("1 found, 33 points"), "the body's line")
+        picture("tracker-card-body")
+        showCard(proof.getString("libraryOnly"))
+        val refused = waitFor(By.text(proof.getString("libraryOnlyDone")), 20_000) != null
+        val second = read()
+        picture("library-only-card")
+        assertTrue("The card naming no binary file reads $second", refused)
+    }
+
+    /** The shown screen's words, kept in the home's log. */
+    private fun read(): List<String> {
+        val words = device.findObjects(By.text(Pattern.compile(".+"))).mapNotNull { runCatching { it.text }.getOrNull() }
+        home("tracker-proof-read", body = JSONArray(words).toString())
+        return words
     }
 
     /** The ids of the cards with these titles on the computer's stack. */

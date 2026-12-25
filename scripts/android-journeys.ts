@@ -514,6 +514,9 @@ async function main() {
       recordPass(testClass, code);
       const unfinished = runUnfinished(testClass, keptReports(kept));
       const record = join(LINK_RECORDS, testClass.split(".").at(-1)!);
+      mkdirSync(record, { recursive: true });
+      cpSync(kept, join(record, "results"), { recursive: true });
+      spawnSync("adb", ["pull", `/sdcard/Android/data/${PACKAGE}/files/journey-pictures`, record], { stdio: "inherit" });
       const linkWords = linkLines(testClass, watched, unfinished, testClass.split(".").at(-1)!);
       if (linkWords.length > 0) {
         keepLinkRecord(record, watched);

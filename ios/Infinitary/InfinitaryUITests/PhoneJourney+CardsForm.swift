@@ -7,7 +7,38 @@ extension PhoneJourney {
         app.launchEnvironment["INFINITARY_TEST_RETRIED_CARD_LAG"] = "3"
         app.launchEnvironment["INFINITARY_TEST_CARD_ROW_PROBE"] = "1"
         try await launchJoined()
+        try await verifyTrackers()
         try await verifyCardForm()
+    }
+
+    /// A throwaway proof, never merged: MediaPipe's three trackers run in one card, and WebAssembly is refused in another.
+    private func verifyTrackers() async throws {
+        let proof = try await home("tracker-proof")
+        let tracker = try XCTUnwrap(proof["tracker"] as? String)
+        let trackerDone = try XCTUnwrap(proof["trackerDone"] as? String)
+        let libraryOnly = try XCTUnwrap(proof["libraryOnly"] as? String)
+        let libraryOnlyDone = try XCTUnwrap(proof["libraryOnlyDone"] as? String)
+        XCTAssertTrue(app.staticTexts["card-title"].waitForPresence(timeout: 20), app.debugDescription)
+        showCard(tracker)
+        let done = app.webViews.staticTexts[trackerDone].waitForPresence(timeout: 240)
+        let labels = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label)
+        _ = try await home("tracker-proof-read", body: String(data: JSONSerialization.data(withJSONObject: labels), encoding: .utf8))
+        print("tracker proof reading: \(labels)")
+        picture("tracker-card-top")
+        XCTAssertTrue(done, "The trackers never finished: \(labels)\n\(app.debugDescription)")
+        for line in ["1 found, 478 points", "2 found, 21 points", "1 found, 33 points", "other file refused; network refused"] {
+            XCTAssertTrue(labels.contains { $0.hasPrefix(line) }, "\(line) is missing from \(labels)")
+        }
+        let body = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 found, 33 points'")).firstMatch
+        reveal(body)
+        picture("tracker-card-body")
+        showCard(libraryOnly)
+        let refused = app.webViews.staticTexts[libraryOnlyDone].waitForPresence(timeout: 20)
+        let second = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label)
+        _ = try await home("tracker-proof-read", body: String(data: JSONSerialization.data(withJSONObject: second), encoding: .utf8))
+        print("tracker proof reading: \(second)")
+        picture("library-only-card")
+        XCTAssertTrue(refused, "The card naming no binary file reads \(second)")
     }
 
     private func firstShown(_ label: String, in body: XCUIElement) -> (body: CGRect, text: CGRect) {
