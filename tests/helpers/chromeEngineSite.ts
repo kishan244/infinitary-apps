@@ -128,6 +128,14 @@ document.getElementById('facts').textContent = JSON.stringify({
   "/rules-frames": `<!doctype html><title>Rules</title><img src="/blocked/logo.png"><iframe src="/blocked/frame"></iframe>`,
   "/cookie": `<!doctype html><title>Cookie</title><script>document.cookie = "club=member; path=/"</script>`,
   "/stored": `<!doctype html><title>Stored</title><script>localStorage.setItem("session", "sam")</script>`,
+  "/presses": `<!doctype html><title>Presses</title><button style="width:200px;height:100px">Tile</button><p id="seen"></p><script>
+for (const type of ["pointerdown", "mousedown", "pointermove", "pointerup"]) {
+  document.querySelector("button").addEventListener(type, (event) => {
+    if (type === "pointermove" && !event.buttons) return;
+    seen.textContent += type + " buttons " + event.buttons + (type === "mousedown" ? "" : " pressure " + event.pressure) + "; ";
+  });
+}
+</script>`,
   "/long": `<!doctype html><title>Long</title><style>body{margin:0} .band{height:1000px;border-bottom:4px solid #000}</style><div class="band" style="background:#e5484d">top</div>${Array.from({ length: 11 }, (_, at) => `<div class="band">band ${at}</div>`).join("")}<div role="button" aria-label="Green" style="width:300px;height:120px;background:#30a46c"></div>`,
   "/ticking": `<!doctype html><title>Ticking</title><p id="tick"></p><script>let n = 0; (function tick() { document.getElementById("tick").textContent = String(n++); requestAnimationFrame(tick); })();</script>`,
   // How many times this window loaded it, so a page brought back whole is told from a new one.

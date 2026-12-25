@@ -330,6 +330,34 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     page.close();
   });
 
+  // The captain's ask: a click on a picture challenge in a task's browser
+  // registers. A page may weigh a press by its pressure, so a held button
+  // reports what a real mouse's does.
+  it("gives the page a real mouse's pressure while the captain holds a button", async () => {
+    const { open } = await opening();
+    const page = await engine().open(open);
+    await page.load(local("/presses"));
+    await page.capture({ fullPage: false });
+    const box = await page.box(await targetNamed(page, "Tile", "button"));
+    if (!box) throw new Error("Tile has no box");
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2, modifiers: 0 };
+    await page.input({ kind: "pointer", type: "move", ...at, button: "none", clickCount: 0 });
+    await page.input({ kind: "pointer", type: "down", ...at, button: "left", clickCount: 1 });
+    await page.input({
+      kind: "pointer",
+      type: "move",
+      ...at,
+      x: at.x + 5,
+      button: "left",
+      clickCount: 0,
+    });
+    await page.input({ kind: "pointer", type: "up", ...at, button: "left", clickCount: 1 });
+    expect(await until(() => textOf(page, "pointerup"))).toBe(
+      "pointerdown buttons 1 pressure 0.5; mousedown buttons 1; pointermove buttons 1 pressure 0.5; pointerup buttons 0 pressure 0;",
+    );
+    page.close();
+  });
+
   // A page's confirm and prompt wait on the captain's own answer (INF-14662: a site's
   // Next opened a confirm the browser answered Cancel, so the captain's press did nothing).
   it("holds a page's dialog until the core answers, and gives the page that answer", async () => {

@@ -1415,7 +1415,9 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
           x: input.x,
           y: input.y,
           button: input.button,
-          ...(input.type === "move" && held ? { buttons: held } : {}),
+          // A held button presses at 0.5, as a real mouse does; left out, the
+          // page reads pressure 0, as though nothing touched it.
+          ...(input.type !== "up" && held ? { buttons: held, force: 0.5 } : {}),
           clickCount: input.clickCount,
           modifiers: input.modifiers,
         });

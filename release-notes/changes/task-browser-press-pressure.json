@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-press-pressure",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Your press in a task's browser reads like a real mouse press",
+      "body": "When you controlled a task's browser, a page read your press and drag as having no pressure at all. A page that draws or decides by pressure, such as a signature field, could ignore them. Your press and drag now carry the same pressure as a real mouse's.",
+      "noPicture": "Nothing looks different; only what a page reads from your press changes.",
+      "noDocsSite": "The crew's browser pages already say you can click and drag while you control it; this fix adds no new step.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
