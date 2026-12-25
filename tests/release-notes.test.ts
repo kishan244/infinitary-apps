@@ -1435,3 +1435,4 @@ it("counts new notes and exclusions since the previous stable, not the alpha", (
   f.tag("0.8.8");
   expect(stableChanges(f.dir, "0.8.8")).toEqual({ previous: "0.8.7", total: 2 });
 });
+// round proof
