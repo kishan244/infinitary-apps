@@ -421,6 +421,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.deviceSignIns.dispose();
       services.automaticPlacement.dispose();
       services.loadLine.dispose();
+      const lineJournal = services.loadLine.journalWritten();
       services.stopCrewWatch();
       services.computerLoads.dispose();
       services.computerResourceFeed.dispose();
@@ -447,6 +448,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         catalog,
         usageSent,
         logFolded,
+        lineJournal,
         freezeStopped,
       ]).then(() => services.stopGitRoute());
     },
