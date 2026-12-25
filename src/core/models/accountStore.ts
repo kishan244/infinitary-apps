@@ -77,10 +77,10 @@ export type AccountStoreOptions = Omit<
   /**
    * After a check's read, once the board's lists and news have taken it in:
    * each model of the provider that carries the board's "new" mark, with its
-   * levels (`ModelSlots.newModels`). Absent where no board is kept, such as
+   * levels (`ModelSlots.newModels`, `ModelSlots.inPlaceOf`). Absent where no board is kept, such as
    * a computer that runs work.
    */
-  newModels?: (providerId: string) => Promise<NonNullable<ModelCheckList["newModels"]>>;
+  boardFindings?: (providerId: string) => Promise<Pick<ModelCheckList, "newModels" | "inPlaceOf">>;
   /** A failed read, once per account until its reason changes. */
   log?: (line: string) => void;
   /** A successful read, once per account until what it served changes. */
@@ -175,7 +175,7 @@ export function createAccountStore(
     rail,
     onSettled,
     routeCheck,
-    newModels,
+    boardFindings,
     log,
     info,
     ...vaultOptions

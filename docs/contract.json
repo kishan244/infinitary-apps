@@ -84172,6 +84172,27 @@
                           "low"
                         ]
                       }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "slots"
+                  ]
+                }
+              },
+              "inPlaceOf": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
                     },
                     "replaces": {
                       "maxItems": 20,
@@ -84211,7 +84232,7 @@
                   },
                   "required": [
                     "id",
-                    "slots"
+                    "replaces"
                   ]
                 }
               },

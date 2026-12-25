@@ -191,8 +191,8 @@ export function checkedLines(
         ]
       : []),
   ];
-  const offers = (list?.newModels ?? []).flatMap((model) =>
-    (model.replaces ?? []).map((older) => ({
+  const offers = (list?.inPlaceOf ?? []).flatMap((model) =>
+    model.replaces.map((older) => ({
       key: `${providerId}/${model.id}`,
       olderKey: `${providerId}/${older.id}`,
       model: model.name ?? model.id,

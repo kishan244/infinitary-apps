@@ -1190,8 +1190,8 @@ describe("ModelSlots - crew speed by provider", () => {
 
 /**
  * Use in place of (issue 1367, "Option to automatically follow the latest
- * model version per tier"): a new model whose older
- * version sits in a level is offered that version's levels, and one request
+ * model version per tier"): a listed model whose older
+ * version sits in a level is offered that version's levels, marked new or not, and one request
  * moves them, never unasked. The lists are the shipped Claude list, which
  * names Opus and Sonnet 5.5 and 5.6, and Codex's GPT-6 and GPT-6.1 ids.
  */
@@ -1245,15 +1245,31 @@ describe("ModelSlots - use in place of", () => {
     expect(row(slots, "claude-fable-5-2")?.replaces).toBeUndefined();
   });
 
-  it("offers nothing for an older version that sits in no level, or a model that is not new", () => {
+  it("offers nothing for an older version that sits in no level", () => {
     const { slots } = claudeArrival();
     slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", false);
     slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "medium", false);
     expect(row(slots, "claude-opus-5-6")?.replaces).toBeUndefined();
     slots.setSlotMembership("anthropic-claude/claude-opus-5-6", "low", true);
     slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", true);
+  });
+
+  // The approved rule: every newer version, marked new or not. An install that first
+  // meets 5.6 through the app's shipped list never gets the mark.
+  it("offers a newer version that carries no new mark", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const slots = new ModelSlots({
+      settings,
+      accounts: () => [named],
+      quotaModels: () => undefined,
+      now: () => Date.parse("2026-12-20T09:00:00Z"),
+    });
+    slots.reconcile();
+    slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "medium", true);
     expect(row(slots, "claude-opus-5-6")?.isNew).toBeUndefined();
-    expect(row(slots, "claude-opus-5-6")?.replaces).toBeUndefined();
+    expect(row(slots, "claude-opus-5-6")?.replaces).toEqual([
+      expect.objectContaining({ id: "claude-opus-5-5" }),
+    ]);
   });
 
   it("puts the new model in each of those levels and takes the older one out", () => {
@@ -1279,7 +1295,7 @@ describe("ModelSlots - use in place of", () => {
       expect(() => slots.useInPlaceOf(key, older)).toThrow("no older version");
     expect(settings.getModelSlots()).toEqual(stands);
     slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
-    // A second click on a board that went stale finds the mark gone.
+    // A second click on a board that went stale finds the older one in no level.
     const moved = structuredClone(settings.getModelSlots());
     expect(moved).not.toEqual(stands);
     expect(() =>

@@ -152,7 +152,7 @@ const SONNET_5_6: ClaudeModelRow = {
 
 /** A Claude account whose stand-in client lists `rows` and counts each list it was asked for. */
 async function countedClaudeStore(
-  extra: Pick<Parameters<typeof createAccountStore>[1], "onSettled" | "newModels"> = {},
+  extra: Pick<Parameters<typeof createAccountStore>[1], "onSettled" | "boardFindings"> = {},
 ) {
   const dir = scratchDir("infinitary-account-store-");
   const configDir = join(dir, "claude-config");
@@ -397,9 +397,12 @@ async function boardedClaudeStore() {
   let slots: ModelSlots | undefined;
   const store = await countedClaudeStore({
     onSettled: () => slots?.reconcile(),
-    newModels: async (providerId) => {
+    boardFindings: async (providerId) => {
       slots?.reconcile();
-      return slots?.newModels(providerId) ?? [];
+      return {
+        newModels: slots?.newModels(providerId) ?? [],
+        inPlaceOf: slots?.inPlaceOf(providerId) ?? [],
+      };
     },
   });
   const board = new ModelSlots({
@@ -443,6 +446,12 @@ describe("what Check for new models on a Claude account found", () => {
             id: "claude-opus-5-6",
             name: "Claude Opus 5.6",
             slots: [],
+          },
+        ],
+        inPlaceOf: [
+          {
+            id: "claude-opus-5-6",
+            name: "Claude Opus 5.6",
             replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high"] }],
           },
         ],
@@ -459,6 +468,7 @@ describe("what Check for new models on a Claude account found", () => {
         client: "claude-code",
         clientVersion: CLAUDE_HAIKU_CATALOG_VERSION,
         newModels: [],
+        inPlaceOf: [],
       },
     });
   });

@@ -264,9 +264,16 @@ describe("Use in place of on the check line", () => {
           id: "claude-opus-5-6",
           name: "Claude Opus 5.6",
           slots: [],
-          replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high", "medium"] }],
         },
         { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", slots: ["low"] },
+      ],
+      // Sonnet 5.6 carries no new mark, and is offered all the same.
+      inPlaceOf: [
+        {
+          id: "claude-opus-5-6",
+          name: "Claude Opus 5.6",
+          replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high", "medium"] }],
+        },
       ],
     },
   };

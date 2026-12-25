@@ -493,9 +493,9 @@ export const slotModelViewSchema = z.object({
    */
   isNew: z.boolean().optional(),
   /**
-   * On a new model: each older generation of its own line, from the same
+   * On a listed model, marked new or not: each older generation of its own line, from the same
    * provider, that sits in one or more levels, with the levels it sits in.
-   * One press of Use in place of puts the new model in those levels and takes
+   * One press of Use in place of puts this model in those levels and takes
    * the older one out (`ModelSlots.useInPlaceOf`). Absent when none does.
    */
   replaces: z

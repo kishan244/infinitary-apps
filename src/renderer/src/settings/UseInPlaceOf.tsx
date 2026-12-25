@@ -122,7 +122,6 @@ export function CheckLineOffer({
       size="sm"
       disabled={moving}
       aria-busy={moving}
-      aria-label={m.settingsLevelsUseInPlaceOfLabel({ model: offer.model, older: offer.older })}
       onClick={async (event) => {
         const byKey = event.detail === 0;
         const pressed = event.currentTarget;
@@ -137,7 +136,7 @@ export function CheckLineOffer({
         }
       }}
     >
-      {m.settingsLevelsUseInPlaceOf({ older: offer.older })}
+      {m.settingsLevelsUseInPlaceOfLabel({ model: offer.model, older: offer.older })}
     </Button>
   );
 }

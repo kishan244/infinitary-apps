@@ -9,12 +9,12 @@ import { type ModelSlotsView, offeringKey, SLOTS } from "./modelSlots";
 /**
  * The catalog line for Use in place of (docs/model-lists.md, "Use in place
  * of"): the same request the Models board's and the check line's button send,
- * on the captain's ask. A new model that an older generation of its line
+ * on the captain's ask. A model that an older generation of its line
  * holds a level for takes those levels and the older one leaves them; it is
  * never run unasked, and the first mate's own model is another line.
  */
 
-/** The board's offers: each new model with the older generations it could take over. */
+/** The board's offers: each model with the older generations it could take over. */
 function offersOf(view: ModelSlotsView) {
   return [...view.models, ...view.byName].flatMap((row) =>
     row.replaces
@@ -44,7 +44,7 @@ export const modelMoveLines = {
       instead: z.string().regex(/^[^/]+\/.+$/),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Use a new model in place of an older version of the same family, when asked, as the Models board's Use in place of does: the new model takes every level the older one is in and the older one leaves them, and a level's saved reasoning choice moves where the new model offers it. key is the new model, instead the older one; this line's current value lists each new model the board offers with the older versions it could take over, each with its levels. Nothing else changes: the first mate's own model, pins and a task's own model stay as they are, and the first mate's model keeps its own line.",
+    line: "Use a newer model in place of an older version of the same family, when asked, as the Models board's Use in place of does: the newer model takes every level the older one is in and the older one leaves them, and a level's saved reasoning choice moves where the new model offers it. key is the newer model, instead the older one; this line's current value lists each model the board offers with the older versions it could take over, each with its levels. Nothing else changes: the first mate's own model, pins and a task's own model stay as they are, and the first mate's model keeps its own line.",
     toRequest: (v) => [v.key, v.instead],
     readValue: (current) => ({ offers: offersOf(current as ModelSlotsView) }),
     changedValue: (current, value) => ({

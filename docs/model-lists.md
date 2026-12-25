@@ -286,20 +286,21 @@ OpenAI's Codex rate card prices cached input at a twentieth of fresh input and c
 
 ## Use in place of
 
-A model with the `new` mark whose family has an older version in a level shows **Use in place of {older model}** (issue 1367, "Option to automatically follow the latest model version per tier").
+A listed model whose family has an older version in a level shows **Use in place of {older model}** (issue 1367, "Option to automatically follow the latest model version per tier").
 One click puts the new model in every level the older one sits in and takes the older one out.
+The `new` mark is not needed, so a model that the app's own shipped list named before the account was read is offered too.
 Nothing moves without that click; the arrival's feed line, the `new` mark and the starters stay as they are.
 
 - **Who owns it:**
   `ModelSlots.view()` is the one reader:
-  a new row carries `replaces`,
+  a listed row carries `replaces`,
   each older version of the same provider that sits in at least one level (`isOlderGeneration`,
   `src/shared/modelListing.ts`,
   the same `modelLine` and `compareVersions` the `newerId` routing rule uses,
   so a model of another line, such as `gpt-6-luna` beside `gpt-6-sol`,
   and a model with the same version never count).
   `ModelSlots.useInPlaceOf` is the one writer, over `inf:models:use-in-place-of`: it refuses a pair the view does not offer with nothing written, so a click on a board that went stale does nothing.
-- **What moves:** the new model takes the union of its own levels and the older one's, and the older one's assignments are removed.
+- **What moves:** the newer model takes the union of its own levels and the older one's, and the older one's assignments are removed.
   Each moved level's saved reasoning choice moves with it where the new model offers that choice,
   except where the new model already has its own saved choice for that level, which stays,
   under the cap each level's reasoning has ("Reasoning in each level");
@@ -308,10 +309,10 @@ Nothing moves without that click; the arrival's feed line, the `new` mark and th
   The `new` mark ends, as for any change to the model's levels.
   Pins, a task's own model, starters and seeding never change.
 - **Where it shows:**
-  beside the new model's pill in each level and in Not in use,
+  beside the newer model's pill in each level and in Not in use,
   in the panel its name opens,
   and on the account's check line ("Checking one account now"),
-  whose `newModels` carry `replaces` too.
+  whose answer carries the offers in `inPlaceOf`.
   An older home sends no `replaces`, so a window controlling it draws no button and sends it nothing.
 - **Every provider:** the offer follows each provider's own listing, so a Claude, Codex, Grok or Pi model and a model another computer serves (`place`) are offered alike.
 - **The first mate:** `crew-use-in-place-of` (`src/shared/modelMoveActions.ts`) is the asked catalog line for the same request.

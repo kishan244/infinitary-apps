@@ -191,9 +191,9 @@ Với tài khoản Claude, hàng cho biết phiên bản Claude Code đã trả 
 Với mọi tài khoản, hàng nêu từng mô hình mới trên bảng Mô hình và vị trí của nó, hoặc cho biết không có mô hình mới.
 Một tài khoản đã đăng nhập trên một máy tính khác của bạn chạy công việc cũng có mục đó dưới tên máy tính đó, và việc kiểm tra chạy trên máy tính đó.
 Nếu Infinitary trên máy tính đó cũ hơn, mục này nhắc bạn cập nhật Infinitary ở đó trước.
-Khi một mô hình mới có phiên bản cũ hơn của cùng dòng ở một hoặc nhiều mức, bảng Mô hình hiện **Dùng thay** kèm tên phiên bản đó, chẳng hạn **Dùng thay Claude Opus 5.5**, cạnh mô hình mới, trong bảng của nó và trên dòng kiểm tra của tài khoản.
-Một lần bấm đặt mô hình mới vào từng mức đó và gỡ mô hình cũ ra.
-Lựa chọn suy luận đã lưu của mỗi mức chuyển theo nơi mô hình mới có hỗ trợ.
+Khi một mô hình có phiên bản cũ hơn của cùng dòng ở một hoặc nhiều mức, bảng Mô hình hiện **Dùng thay** kèm tên phiên bản đó, chẳng hạn **Dùng thay Claude Opus 5.5**, cạnh mô hình mới hơn, trong bảng của nó và trên dòng kiểm tra của tài khoản.
+Một lần bấm đặt mô hình mới hơn vào từng mức đó và gỡ mô hình cũ ra.
+Lựa chọn suy luận đã lưu của mỗi mức chuyển theo nơi mô hình mới hơn có hỗ trợ.
 Không có gì thay đổi cho đến khi bạn bấm, và bạn cũng có thể nhờ thuyền phó làm việc này.
 Mô hình riêng của thuyền phó vẫn có bộ chọn riêng.
 

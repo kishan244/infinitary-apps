@@ -191,9 +191,9 @@ Bei einem Claude-Konto nennt sie die Claude-Code-Version, die geantwortet hat.
 Bei jedem Konto nennt sie jedes Modell, das auf der Modelltafel neu ist, und wo es steht, oder sagt, dass es keine neuen Modelle gibt.
 Ein Konto, das auf einem anderen deiner Computer angemeldet ist, der Arbeit ausführt, bietet denselben Eintrag unter dem Namen dieses Computers an, und die Prüfung läuft auf diesem Computer.
 Ist Infinitary auf diesem Computer älter, sagt der Eintrag, dass du Infinitary dort zuerst aktualisieren sollst.
-Hat ein neues Modell eine ältere Version derselben Familie in einer oder mehreren Stufen, bietet die Modelltafel **Anstelle von** mit dem Namen dieser Version an, etwa **Anstelle von Claude Opus 5.5 verwenden**: am Pill des neuen Modells, in seinem Bereich und in der Prüfzeile des Kontos.
-Ein Klick setzt das neue Modell in jede dieser Stufen und nimmt das ältere heraus.
-Der gespeicherte Denkaufwand jeder Stufe wandert mit, wo das neue Modell ihn anbietet.
+Hat ein Modell eine ältere Version derselben Familie in einer oder mehreren Stufen, bietet die Modelltafel **Anstelle von** mit dem Namen dieser Version an, etwa **Anstelle von Claude Opus 5.5 verwenden**: am Pill des neueren Modells, in seinem Bereich und in der Prüfzeile des Kontos.
+Ein Klick setzt das neuere Modell in jede dieser Stufen und nimmt das ältere heraus.
+Der gespeicherte Denkaufwand jeder Stufe wandert mit, wo das neuere Modell ihn anbietet.
 Nichts bewegt sich, bevor du klickst, und du kannst stattdessen deinen ersten Offizier darum bitten.
 Das eigene Modell deines ersten Offiziers behält seine eigene Auswahl.
 

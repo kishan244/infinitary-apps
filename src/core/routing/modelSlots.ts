@@ -446,9 +446,8 @@ export class ModelSlots {
    * in place of. Each level's saved reasoning choice, Persistent included,
    * moves where the new model offers it, so the model's own cap still decides
    * what runs; the older model keeps its saved choices, as removing a model
-   * does, in case it is placed again. Only a model the board marks new with
-   * that older generation in a level can be moved, so a stale press is
-   * refused with nothing written. Pins, starters, seeding, the first mate's
+   * does, in case it is placed again. Only a pair the view offers can be
+   * moved, so a stale press is refused with nothing written. Pins, starters, seeding, the first mate's
    * model and a task's own model are other records and stay as they were.
    * A reasoning choice the new model already has for a level stays.
    */
@@ -719,7 +718,7 @@ export class ModelSlots {
     }
     const rows = sortModelRows([...byKey.values()]);
     for (const row of rows) {
-      if (!row.isNew) continue;
+      if (!listed.has(offeringKey(row))) continue;
       const replaces = rows
         .filter(
           (older) =>
@@ -749,20 +748,26 @@ export class ModelSlots {
   newModels(providerId: string): NonNullable<ModelCheckList["newModels"]> {
     return this.view()
       .models.filter((row) => row.isNew && row.provider === providerId)
-      .map((row) => ({
-        id: row.id,
-        name: row.label,
-        slots: [...row.slots],
-        ...(row.replaces
-          ? {
+      .map((row) => ({ id: row.id, name: row.label, slots: [...row.slots] }));
+  }
+
+  /** One provider's offers to use a model in place of an older version, marked new or not. */
+  inPlaceOf(providerId: string): NonNullable<ModelCheckList["inPlaceOf"]> {
+    return this.view().models.flatMap((row) =>
+      row.provider === providerId && row.replaces
+        ? [
+            {
+              id: row.id,
+              name: row.label,
               replaces: row.replaces.map((older) => ({
                 id: older.id,
                 name: older.label,
                 slots: older.slots,
               })),
-            }
-          : {}),
-      }));
+            },
+          ]
+        : [],
+    );
   }
 
   /**
