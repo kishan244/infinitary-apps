@@ -294,7 +294,7 @@ describe("the core, driven with no Electron in the process", () => {
       title: "Check the older model stays",
       status: "queued",
       startPolicy: "on-request",
-      shape: { override_model_id: "xai/grok-4.6" },
+      shape: { kind: "unclear", override_model_id: "xai/grok-4.6" },
     });
     const modelBefore = core.services.settings.getFirstmateModel();
     const seatBefore = core.services.settings.getFirstmateAccount();
