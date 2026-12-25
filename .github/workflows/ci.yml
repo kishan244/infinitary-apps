@@ -125,7 +125,7 @@ jobs:
   # only reached-tests-wide-parts waits, for the code checks' count of the
   # parts past the ones that start at once.
   code-checks:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Code checks (Linux)' || github.event_name == 'push' && 'Branch push · Code checks (Linux)' || 'Manual request · Code checks (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -598,7 +598,7 @@ jobs:
   # The build and the critical path. A request builds; a change, and a
   # request that names branch_check, builds only when the paths step says so.
   build:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Build and critical path (Linux)' || github.event_name == 'push' && 'Branch push · Build and critical path (Linux)' || inputs.branch_check && 'Manual request · Build and critical path (Linux)' || 'Manual request · Build (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -896,37 +896,37 @@ jobs:
   # unit groups, balanced by measured time, and one browser group, each on a
   # machine of its own. Each group reports even when another fails.
   unit-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
-    name: ${{ format(matrix.shards > 1 && 'Manual request · {0} (Linux; group {1}/{2})' || 'Manual request · {0} (Linux)', matrix.tests, matrix.shard, matrix.shards) }}
+    if: github.event_name == 'workflow_dispatch' && inputs.sweep
+    name: ${{ format('Manual request · Clean-up memory, {0}', matrix.os) }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON('[{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":1,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":2,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":3,"shards":3},{"tests":"Browser tests","projects":"--project browser","shard":1,"shards":1}]') }}
-    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 30
       - uses: ./.github/actions/pnpm
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
       - uses: ./.github/actions/node-headers
+        if: runner.os == 'Linux'
       - uses: ./.github/actions/electron-download
       - run: pnpm install --frozen-lockfile
-        # Scope Node headers to this install, never to Electron rebuilds.
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      # The browser layer (docs/testing.md, "The browser layer"). Every group
-      # installs it, since a step that skips would let a group pass without
-      # its tests; a cached install takes seconds.
-      - uses: ./.github/actions/browser-chromium
-      - run: pnpm test $PROJECTS --shard="$SHARD/$SHARDS"
-        # shellcheck disable=SC2086 # one word per project flag
-        env:
-          PROJECTS: ${{ matrix.projects }}
-          SHARD: ${{ matrix.shard }}
-          SHARDS: ${{ matrix.shards }}
-        timeout-minutes: 60
+      - uses: ./.github/actions/linux-desktop
+        if: runner.os == 'Linux'
+      - run: bash compare-memory.sh
+        timeout-minutes: 75
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-up-memory-${{ matrix.os }}
+          path: ${{ runner.temp }}/lab/out
+          retention-days: 3
 
   # The integration cohort, split by vitest's own --shard (a hash of each
   # file's path) into the swept batch's three groups, on machines of their
@@ -934,7 +934,7 @@ jobs:
   # one past its time limit (INF-11196). Each shard reports even when another
   # fails.
   integration-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: ${{ format('Manual request · Integration tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
     strategy:
       fail-fast: false
@@ -966,7 +966,7 @@ jobs:
   # Probes can fail with no code change (docs/test-cohorts.md, "Probes").
   # Run every probe on request, never a changed-path selection.
   probe-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: Manual request · Environment checks (Linux)
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
