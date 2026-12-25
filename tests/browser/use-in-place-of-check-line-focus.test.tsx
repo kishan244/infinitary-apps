@@ -1,15 +1,42 @@
+import type { AccountView } from "@shared/accounts";
+import * as m from "@shared/i18n/messages.generated";
+import type { ProviderView } from "@shared/providers";
 import { createRoot } from "react-dom/client";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { CheckLineOffer } from "../../src/renderer/src/settings/UseInPlaceOf";
+import { type AccountActions, AccountGroup } from "../../src/renderer/src/settings/AccountGroup";
+import { HOME_GROUP } from "../../src/renderer/src/settings/accountArrival";
 import { type ModelCheckOffer, useModelChecks } from "../../src/renderer/src/settings/modelChecks";
 import { fakeBridge } from "./bridge";
 
 // Issue 1367: Use in place of on an account's check line takes its button away
-// with the offer. A key press must leave the keyboard on the row's ⋯ button,
-// which stays put whether or not the board has redrawn, and a pointer press
-// must not draw a ring.
+// with the offer. A key press must leave the keyboard on the account row's own
+// menu button, which stays put whether or not the board has redrawn, and a
+// pointer press must not draw a ring. The row is the real one, so a change to
+// its menu or check line shows here.
 
+const CLAUDE: AccountView = {
+  id: "claude",
+  providerId: "anthropic-claude",
+  kind: "subscription_oauth",
+  label: "dev@example.com",
+  identity: "dev@example.com",
+  enabled: true,
+  connected: true,
+  pinned: false,
+  createdAt: 1,
+  claudeLogin: "terminal",
+};
+const PROVIDERS: ProviderView[] = [
+  {
+    id: "anthropic-claude",
+    name: "Claude",
+    tier: "subscription",
+    authTypes: ["oauth"],
+    connected: true,
+    billedPerToken: false,
+  },
+];
 const OFFER: ModelCheckOffer = {
   key: "anthropic-claude/claude-opus-5-6",
   olderKey: "anthropic-claude/claude-opus-5-5",
@@ -18,25 +45,25 @@ const OFFER: ModelCheckOffer = {
   levels: "hard",
 };
 
-/** The row as the account list draws it: its ⋯ button, then the check line under it. */
-function Row({ offers }: { offers: readonly ModelCheckOffer[] }) {
-  return (
-    <div>
-      <div data-account-row="claude">
-        <span className="fm-subs-menu">
-          <button type="button" aria-haspopup="menu">
-            Row actions
-          </button>
-        </span>
-      </div>
-      <div data-model-check="claude">
-        {offers.map((offer) => (
-          <CheckLineOffer key={offer.key} accountId="claude" offer={offer} />
-        ))}
-      </div>
-    </div>
-  );
-}
+const done = () => Promise.resolve();
+const ACTIONS: AccountActions = {
+  signIn: done,
+  add: done,
+  answer: () => {},
+  cancel: () => {},
+  close: () => {},
+  newCode: done,
+  rename: done,
+  setEnabled: done,
+  pin: done,
+  keepGoing: done,
+  remove: done,
+  savedReset: () => {},
+  savedResets: () => {},
+  offerUseOn: () => ({ projects: [], onSave: done }),
+  checkReader: () => Promise.reject(new Error("no allowance reader in this test")),
+  saveReader: done,
+};
 
 async function press(how: "key" | "pointer"): Promise<{ onMenu: boolean; ringed: boolean }> {
   const bridge = fakeBridge({
@@ -49,16 +76,29 @@ async function press(how: "key" | "pointer"): Promise<{ onMenu: boolean; ringed:
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
-  // The check line draws what the store holds, as the row does.
-  const draw = () =>
-    root.render(<Row offers={useModelChecks.getState().lines.claude?.offers ?? []} />);
+  // The row draws the check line the store holds, as Settings does.
+  const draw = () => {
+    const line = useModelChecks.getState().lines.claude;
+    root.render(
+      <AccountGroup
+        group={HOME_GROUP}
+        accounts={[CLAUDE]}
+        providers={PROVIDERS}
+        quotaRow={() => undefined}
+        flows={[]}
+        busyProviderId={null}
+        actions={ACTIONS}
+        extras={() => ({ ...(line ? { modelCheck: line } : {}) })}
+        foot={{ providers: PROVIDERS }}
+      />,
+    );
+  };
   const unsubscribe = useModelChecks.subscribe(draw);
+  const offerButton = () => mount.querySelector<HTMLElement>("[data-model-check] button");
   try {
     draw();
-    const button = await expect
-      .poll(() => mount.querySelector<HTMLElement>("[data-model-check] button"))
-      .toBeTruthy()
-      .then(() => mount.querySelector<HTMLElement>("[data-model-check] button") as HTMLElement);
+    await expect.poll(offerButton).not.toBeNull();
+    const button = offerButton() as HTMLElement;
     if (how === "key") {
       button.focus();
       await userEvent.keyboard("{Enter}");
@@ -66,8 +106,11 @@ async function press(how: "key" | "pointer"): Promise<{ onMenu: boolean; ringed:
       await userEvent.click(button);
     }
     await expect.poll(() => bridge.requests("inf:models:use-in-place-of").length).toBe(1);
-    await expect.poll(() => mount.querySelector("[data-model-check] button")).toBeNull();
-    const menu = mount.querySelector<HTMLElement>(".fm-subs-menu button") as HTMLElement;
+    await expect.poll(offerButton).toBeNull();
+    const menu = mount.querySelector<HTMLElement>(
+      `[aria-label="${m.settingsSubscriptionsRowActions({ account: CLAUDE.label })}"]`,
+    );
+    if (!menu) throw new Error("The account row has no actions menu button");
     if (how === "key") await expect.poll(() => document.activeElement).toBe(menu);
     else await new Promise(requestAnimationFrame);
     return { onMenu: document.activeElement === menu, ringed: menu.matches(":focus-visible") };
@@ -79,7 +122,7 @@ async function press(how: "key" | "pointer"): Promise<{ onMenu: boolean; ringed:
   }
 }
 
-test("a key press on the check line's Use in place of leaves focus ringed on the row's ⋯ button", async () => {
+test("a key press on the check line's Use in place of leaves focus ringed on the row's actions button", async () => {
   expect(await press("key")).toEqual({ onMenu: true, ringed: true });
 });
 
