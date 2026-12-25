@@ -8212,6 +8212,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">%1$s からのみ外す</string>
     <string name="settingsLevelsTurnOff">固定を解除</string>
     <string name="settingsLevelsTurnOffLabel">%1$s の固定を解除</string>
+    <string name="settingsLevelsUseInPlaceOf">%1$s の代わりに使う</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">%1$s を %2$s の代わりに使えませんでした。もう一度お試しください。</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">%1$s を %2$s の代わりに使う</string>
+    <string name="settingsLevelsUseInPlaceOfNote">%3$s から%1$sを引き継ぎ、%3$s はそれらから外れます。保存済みの推論の選択は、%2$s が対応しているレベルに移ります。</string>
     <string name="settingsLevelsUsedAt">%1$sを担当します。</string>
     <string name="settingsLevelsUsedNone">未使用です。単独で選ばれることはありません。</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9290,6 +9294,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">たった今 Claude Code %1$s として確認しました</string>
     <string name="settingsSubscriptionsModelCheckFailed">確認に失敗しました。後で自動的にもう一度確認します。</string>
     <string name="settingsSubscriptionsModelCheckMissing">確認できませんでした: このコンピュータに %1$s がインストールされていません。</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s が %3$s に代わって%1$sを担当します。</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">新規: %1$s - レベルを割り当てるまで使われません。</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">新規: %2$s - %1$sを担当します。</string>
     <string name="settingsSubscriptionsModelCheckNoNew">新しいモデルはありません。</string>
@@ -10787,6 +10792,7 @@
     <string name="viewReturnPasteSend">%1$s に送信</string>
     <string name="viewSecretsUpdateThere">ここからシークレットを管理するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewSignInAnotherUpdateThere">ここから別のコンピューターの Google アカウントを切り替えるには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewUseInPlaceOfUpdateThere">ここで新しいモデルを古いモデルの代わりに使うには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewWorkAppPlace">このコンピューターは %1$s の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。</string>
     <string name="viewWorkBackgroundOff">このコンピューターは %1$s の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。</string>
     <string name="viewWorkFolded">ここでは新しい作業を受けません</string>

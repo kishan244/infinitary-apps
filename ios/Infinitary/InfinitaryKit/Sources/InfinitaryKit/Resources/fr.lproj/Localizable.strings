@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Retirer seulement de %1$@";
 "settingsLevelsTurnOff" = "Désépingler";
 "settingsLevelsTurnOffLabel" = "Désépingler %1$@";
+"settingsLevelsUseInPlaceOf" = "Utiliser à la place de %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Impossible d'utiliser %1$@ à la place de %2$@. Réessayez.";
+"settingsLevelsUseInPlaceOfLabel" = "Utiliser %1$@ à la place de %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Prend en charge %1$@ à la place de %3$@, qui les quitte. Le raisonnement enregistré suit là où %2$@ le propose.";
 "settingsLevelsUsedAt" = "Prend en charge %1$@.";
 "settingsLevelsUsedNone" = "Inutilisé. Il n’est jamais choisi de lui-même.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Vérifié à l’instant en tant que Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "La vérification a échoué. Elle sera relancée automatiquement plus tard.";
 "settingsSubscriptionsModelCheckMissing" = "Non vérifié : %1$@ n’est pas installé sur cet ordinateur.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ prend désormais en charge %1$@ à la place de %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Nouveau : %1$@ – inutilisé tant que vous ne lui donnez pas de niveau.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Nouveau : %2$@ – prend en charge %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Aucun nouveau modèle.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Envoyer à %1$@";
 "viewSecretsUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour gérer Secrets d’ici.";
 "viewSignInAnotherUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour changer d’ici le compte Google d’un autre ordinateur.";
+"viewUseInPlaceOfUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant d'utiliser ici un nouveau modèle à la place d'un plus ancien.";
 "viewWorkAppPlace" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.";
 "viewWorkBackgroundOff" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.";
 "viewWorkFolded" = "Pas de nouveau travail ici";

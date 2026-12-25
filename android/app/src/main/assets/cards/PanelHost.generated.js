@@ -6568,6 +6568,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crew-slots": true,
     "crew-speed": true,
     "crew-reasoning": true,
+    "crew-use-in-place-of": true,
     "crew-slots-reset": true,
     "model-pins": true,
     "decision-model": true,
@@ -247627,6 +247628,154 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Unpin ${model}`;
   }
+  function settingsLevelsUseInPlaceOf(input2) {
+    const older = input2.older;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدمه بدل ${older}`;
+      case "cs":
+        return `Použít místo ${older}`;
+      case "de":
+        return `Anstelle von ${older} verwenden`;
+      case "es":
+        return `Usar en lugar de ${older}`;
+      case "fr":
+        return `Utiliser à la place de ${older}`;
+      case "ja":
+        return `${older} の代わりに使う`;
+      case "ko":
+        return `${older} 대신 사용`;
+      case "pl":
+        return `Użyj zamiast ${older}`;
+      case "pt-BR":
+        return `Usar no lugar de ${older}`;
+      case "ru":
+        return `Использовать вместо ${older}`;
+      case "vi":
+        return `Dùng thay ${older}`;
+      case "zh-Hans":
+        return `替代 ${older} 使用`;
+      case "zh-Hant":
+        return `取代 ${older} 使用`;
+      case "en-XA":
+        return `[Ûšé îñ þļáçé öƒ ${older} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Use in place of ‬${older}`;
+    }
+    return `Use in place of ${older}`;
+  }
+  function settingsLevelsUseInPlaceOfFailed(input2) {
+    const model = input2.model;
+    const older = input2.older;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر استخدام ${model} بدل ${older}. حاول مرة أخرى.`;
+      case "cs":
+        return `Model ${model} se nepodařilo použít místo ${older}. Zkuste to znovu.`;
+      case "de":
+        return `${model} konnte nicht anstelle von ${older} verwendet werden. Versuche es noch einmal.`;
+      case "es":
+        return `No se pudo usar ${model} en lugar de ${older}. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d'utiliser ${model} à la place de ${older}. Réessayez.`;
+      case "ja":
+        return `${model} を ${older} の代わりに使えませんでした。もう一度お試しください。`;
+      case "ko":
+        return `${model}을(를) ${older} 대신 사용하지 못했습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się użyć modelu ${model} zamiast ${older}. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível usar ${model} no lugar de ${older}. Tente novamente.`;
+      case "ru":
+        return `Не удалось использовать модель ${model} вместо ${older}. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thể dùng ${model} thay ${older}. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法用 ${model} 替代 ${older}。请重试。`;
+      case "zh-Hant":
+        return `無法用 ${model} 取代 ${older}。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ûšé ${model} îñ þļáçé öƒ ${older}. Ţŕý áĝáîñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not use ‬${model}‮ in place of ‬${older}‮. Try again.‬`;
+    }
+    return `Could not use ${model} in place of ${older}. Try again.`;
+  }
+  function settingsLevelsUseInPlaceOfLabel(input2) {
+    const model = input2.model;
+    const older = input2.older;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام ${model} بدل ${older}`;
+      case "cs":
+        return `Použít ${model} místo ${older}`;
+      case "de":
+        return `${model} anstelle von ${older} verwenden`;
+      case "es":
+        return `Usar ${model} en lugar de ${older}`;
+      case "fr":
+        return `Utiliser ${model} à la place de ${older}`;
+      case "ja":
+        return `${model} を ${older} の代わりに使う`;
+      case "ko":
+        return `${model}을(를) ${older} 대신 사용`;
+      case "pl":
+        return `Użyj modelu ${model} zamiast ${older}`;
+      case "pt-BR":
+        return `Usar ${model} no lugar de ${older}`;
+      case "ru":
+        return `Использовать модель ${model} вместо ${older}`;
+      case "vi":
+        return `Dùng ${model} thay ${older}`;
+      case "zh-Hans":
+        return `用 ${model} 替代 ${older}`;
+      case "zh-Hant":
+        return `用 ${model} 取代 ${older}`;
+      case "en-XA":
+        return `[Ûšé ${model} îñ þļáçé öƒ ${older} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Use ‬${model}‮ in place of ‬${older}`;
+    }
+    return `Use ${model} in place of ${older}`;
+  }
+  function settingsLevelsUseInPlaceOfNote(input2) {
+    const levels = input2.levels;
+    const model = input2.model;
+    const older = input2.older;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتولى ${levels} من ${older}، الذي يتركها. تنتقل خيارات الاستدلال المحفوظة إلى حيث يقدّمها ${model}.`;
+      case "cs":
+        return `Převezme ${levels} od ${older}, který je opustí. Uložené volby uvažování se přenesou tam, kde je ${model} nabízí.`;
+      case "de":
+        return `Übernimmt ${levels} von ${older}, das sie verlässt. Gespeicherter Denkaufwand wandert mit, wo ${model} ihn anbietet.`;
+      case "es":
+        return `Realiza ${levels} en lugar de ${older}, que las deja. Los niveles de razonamiento guardados pasan donde ${model} los ofrece.`;
+      case "fr":
+        return `Prend en charge ${levels} à la place de ${older}, qui les quitte. Le raisonnement enregistré suit là où ${model} le propose.`;
+      case "ja":
+        return `${older} から${levels}を引き継ぎ、${older} はそれらから外れます。保存済みの推論の選択は、${model} が対応しているレベルに移ります。`;
+      case "ko":
+        return `${older}에서 ${levels}을 넘겨받고, ${older}은(는) 그 수준에서 빠집니다. 저장된 추론 선택은 ${model}이(가) 지원하는 곳으로 옮겨집니다.`;
+      case "pl":
+        return `Przejmuje: ${levels} od ${older}, który je opuszcza. Zapisane wybory rozumowania przechodzą tam, gdzie ${model} je oferuje.`;
+      case "pt-BR":
+        return `Executa ${levels} no lugar de ${older}, que deixa esses níveis. As escolhas de raciocínio salvas passam para onde ${model} as oferece.`;
+      case "ru":
+        return `Берёт ${levels} у модели ${older}, которая их оставляет. Сохранённые настройки рассуждений переходят туда, где их предлагает ${model}.`;
+      case "vi":
+        return `Nhận ${levels} từ ${older}, mô hình này sẽ rời các mức đó. Lựa chọn suy luận đã lưu chuyển theo nơi ${model} có hỗ trợ.`;
+      case "zh-Hans":
+        return `接手 ${older} 的${levels}，${older} 随即退出。已保存的推理选择会转到 ${model} 支持的级别。`;
+      case "zh-Hant":
+        return `接手 ${older} 的${levels}，${older} 隨即退出。已儲存的推理選擇會轉到 ${model} 支援的等級。`;
+      case "en-XA":
+        return `[Ţáķéš ${levels} ƒŕöɱ ${older}, ŵĥîçĥ ļéáṽéš ţĥéɱ. Šáṽéð ŕéášöñîñĝ çĥöîçéš ɱöṽé ŵĥéŕé ${model} öƒƒéŕš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Takes ‬${levels}‮ from ‬${older}‮, which leaves them. Saved reasoning choices move where ‬${model}‮ offers them.‬`;
+    }
+    return `Takes ${levels} from ${older}, which leaves them. Saved reasoning choices move where ${model} offers them.`;
+  }
   function settingsLevelsUsedAt(input2) {
     const levels = input2.levels;
     switch (currentLanguage()) {
@@ -286258,6 +286407,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Not checked: ‬${provider}‮ isn't installed on this computer.‬`;
     }
     return `Not checked: ${provider} isn't installed on this computer.`;
+  }
+  function settingsSubscriptionsModelCheckMoved(input2) {
+    const levels = input2.levels;
+    const model = input2.model;
+    const older = input2.older;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} يتولى الآن ${levels} بدل ${older}.`;
+      case "cs":
+        return `${model} nyní řeší ${levels} místo ${older}.`;
+      case "de":
+        return `${model} übernimmt jetzt ${levels} von ${older}.`;
+      case "es":
+        return `${model} ahora realiza ${levels} en lugar de ${older}.`;
+      case "fr":
+        return `${model} prend désormais en charge ${levels} à la place de ${older}.`;
+      case "ja":
+        return `${model} が ${older} に代わって${levels}を担当します。`;
+      case "ko":
+        return `${model}이(가) 이제 ${older} 대신 ${levels}을 담당합니다.`;
+      case "pl":
+        return `Model ${model} obsługuje teraz: ${levels} zamiast ${older}.`;
+      case "pt-BR":
+        return `${model} agora executa ${levels} no lugar de ${older}.`;
+      case "ru":
+        return `Модель ${model} теперь берёт ${levels} вместо ${older}.`;
+      case "vi":
+        return `${model} giờ nhận ${levels} thay ${older}.`;
+      case "zh-Hans":
+        return `${model} 现在替代 ${older} 处理${levels}。`;
+      case "zh-Hant":
+        return `${model} 現在取代 ${older} 處理${levels}。`;
+      case "en-XA":
+        return `[${model} ñöŵ ţáķéš ${levels} ƒŕöɱ ${older}. ~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ now takes ‬${levels}‮ from ‬${older}‮.‬`;
+    }
+    return `${model} now takes ${levels} from ${older}.`;
   }
   function settingsSubscriptionsModelCheckNewNotInUse(input2) {
     const model = input2.model;
@@ -340664,6 +340851,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to switch another computer's Google account from here.`;
   }
+  function viewUseInPlaceOfUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} قبل استخدام نموذج جديد بدل نموذج أقدم هنا.`;
+      case "cs":
+        return `Než sem použijete nový model místo staršího, aktualizujte Infinitary na počítači ${mac}.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, bevor du hier ein neues Modell anstelle eines älteren verwendest.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} antes de usar aquí un modelo nuevo en lugar de uno anterior.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} avant d'utiliser ici un nouveau modèle à la place d'un plus ancien.`;
+      case "ja":
+        return `ここで新しいモデルを古いモデルの代わりに使うには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 새 모델을 이전 모델 대신 사용하려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pl":
+        return `Zaktualizuj Infinitary na komputerze ${mac}, zanim użyjesz tutaj nowego modelu zamiast starszego.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} antes de usar aqui um modelo novo no lugar de um mais antigo.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы использовать здесь новую модель вместо старой.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} trước khi dùng mô hình mới thay mô hình cũ ở đây.`;
+      case "zh-Hans":
+        return `请先更新 ${mac} 上的 Infinitary，才能在这里用新模型替代旧模型。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能在這裡用新模型取代舊模型。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé ûšîñĝ á ñéŵ ɱöðéļ îñ þļáçé öƒ áñ öļðéŕ öñé ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ before using a new model in place of an older one here.‬`;
+    }
+    return `Update Infinitary on ${mac} before using a new model in place of an older one here.`;
+  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -350038,6 +350261,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLevelsRemoveFromLevelOnly,
     settingsLevelsTurnOff,
     settingsLevelsTurnOffLabel,
+    settingsLevelsUseInPlaceOf,
+    settingsLevelsUseInPlaceOfFailed,
+    settingsLevelsUseInPlaceOfLabel,
+    settingsLevelsUseInPlaceOfNote,
     settingsLevelsUsedAt,
     settingsLevelsUsedNone,
     settingsLiveVoiceAbout,
@@ -351072,6 +351299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsModelCheckDoneClaude,
     settingsSubscriptionsModelCheckFailed,
     settingsSubscriptionsModelCheckMissing,
+    settingsSubscriptionsModelCheckMoved,
     settingsSubscriptionsModelCheckNewNotInUse,
     settingsSubscriptionsModelCheckNewUsedAt,
     settingsSubscriptionsModelCheckNoNew,
@@ -352457,6 +352685,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewReturnPasteSend,
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
+    viewUseInPlaceOfUpdateThere,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -358784,6 +359013,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLevelsRemoveFromLevelOnly": ["level"],
     "settingsLevelsTurnOff": [],
     "settingsLevelsTurnOffLabel": ["model"],
+    "settingsLevelsUseInPlaceOf": ["older"],
+    "settingsLevelsUseInPlaceOfFailed": ["model", "older"],
+    "settingsLevelsUseInPlaceOfLabel": ["model", "older"],
+    "settingsLevelsUseInPlaceOfNote": ["levels", "model", "older"],
     "settingsLevelsUsedAt": ["levels"],
     "settingsLevelsUsedNone": [],
     "settingsLiveVoiceAbout": ["moves", "price"],
@@ -359818,6 +360051,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsModelCheckDoneClaude": ["version"],
     "settingsSubscriptionsModelCheckFailed": [],
     "settingsSubscriptionsModelCheckMissing": ["provider"],
+    "settingsSubscriptionsModelCheckMoved": ["levels", "model", "older"],
     "settingsSubscriptionsModelCheckNewNotInUse": ["model"],
     "settingsSubscriptionsModelCheckNewUsedAt": ["levels", "model"],
     "settingsSubscriptionsModelCheckNoNew": [],
@@ -361203,6 +361437,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewReturnPasteSend": ["mac"],
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
+    "viewUseInPlaceOfUpdateThere": ["mac"],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],
@@ -373451,6 +373686,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * provider's catalog, within the last week and with its levels untouched since.
      */
     isNew: boolean().optional(),
+    /**
+     * On a new model: each older generation of its own line, from the same
+     * provider, that sits in one or more levels, with the levels it sits in.
+     * One press of Use in place of puts the new model in those levels and takes
+     * the older one out (`ModelSlots.useInPlaceOf`). Absent when none does.
+     */
+    replaces: array(object({ id: string(), label: string(), slots: array(slotSchema).min(1) })).optional(),
     /** The computer the model runs on, when it is not this Mac's. */
     place: string().min(1).max(64).optional()
   });

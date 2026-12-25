@@ -8491,6 +8491,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Nur aus %1$s entfernen</string>
     <string name="settingsLevelsTurnOff">Nicht mehr anheften</string>
     <string name="settingsLevelsTurnOffLabel">%1$s nicht mehr anheften</string>
+    <string name="settingsLevelsUseInPlaceOf">Anstelle von %1$s verwenden</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">%1$s konnte nicht anstelle von %2$s verwendet werden. Versuche es noch einmal.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">%1$s anstelle von %2$s verwenden</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Übernimmt %1$s von %3$s, das sie verlässt. Gespeicherter Denkaufwand wandert mit, wo %2$s ihn anbietet.</string>
     <string name="settingsLevelsUsedAt">Übernimmt %1$s.</string>
     <string name="settingsLevelsUsedNone">Nicht in Gebrauch. Es wird nie von selbst gewählt.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9591,6 +9595,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Gerade als Claude Code %1$s geprüft</string>
     <string name="settingsSubscriptionsModelCheckFailed">Die Prüfung ist fehlgeschlagen. Sie wird später automatisch wiederholt.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Nicht geprüft: %1$s ist auf diesem Computer nicht installiert.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s übernimmt jetzt %1$s von %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Neu: %1$s – nicht in Gebrauch, bis du ihm eine Stufe gibst.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Neu: %2$s – übernimmt %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">Keine neuen Modelle.</string>
@@ -11144,6 +11149,7 @@
     <string name="viewReturnPasteSend">An %1$s senden</string>
     <string name="viewSecretsUpdateThere">Aktualisiere Infinitary auf %1$s, um Geheimnisse von hier aus zu verwalten.</string>
     <string name="viewSignInAnotherUpdateThere">Aktualisiere Infinitary auf %1$s, um von hier aus das Google-Konto eines anderen Computers zu wechseln.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier ein neues Modell anstelle eines älteren verwendest.</string>
     <string name="viewWorkAppPlace">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.</string>
     <string name="viewWorkBackgroundOff">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.</string>
     <string name="viewWorkFolded">Hier keine neue Arbeit</string>

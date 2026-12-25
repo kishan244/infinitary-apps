@@ -3,7 +3,7 @@ import type { CrewSpeed } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { ModelCheckList } from "@shared/modelCheck";
 import { modelDisplayName } from "@shared/modelDisplayName";
-import { isTrackedProvider, listedIds } from "@shared/modelListing";
+import { isOlderGeneration, isTrackedProvider, listedIds } from "@shared/modelListing";
 import {
   allStarterKeys,
   type ModelSlotsState,
@@ -440,6 +440,59 @@ export class ModelSlots {
     this.write(state);
   }
 
+  /**
+   * Puts a new model in every level an older generation of its line sits in
+   * and takes the older one out, in one write: the person's one press of Use
+   * in place of. Each level's saved reasoning choice, Persistent included,
+   * moves where the new model offers it, so the model's own cap still decides
+   * what runs; the older model keeps its saved choices, as removing a model
+   * does, in case it is placed again. Only a model the board marks new with
+   * that older generation in a level can be moved, so a stale press is
+   * refused with nothing written. Pins, starters, seeding, the first mate's
+   * model and a task's own model are other records and stay as they were.
+   * Answers what moved, for the feed line.
+   */
+  useInPlaceOf(key: string, olderKey: string): { moved: Slot[]; model: string; older: string } {
+    const view = this.view();
+    const row = [...view.models, ...view.byName].find((entry) => offeringKey(entry) === key);
+    const older = row?.replaces?.find(
+      (entry) => offeringKey({ provider: row.provider, id: entry.id }) === olderKey,
+    );
+    if (!row || !older)
+      throw new Error(
+        "That model has no older version in a level to take over. Reopen Settings to try again.",
+      );
+    const state = this.read();
+    const current = state.assignments[key] ?? [];
+    state.assignments[key] = SLOTS.filter(
+      (slot) => current.includes(slot) || older.slots.includes(slot),
+    );
+    if (!state.seen.includes(key)) state.seen.push(key);
+    delete state.assignments[olderKey];
+    const offered = row.reasoningCapabilities;
+    for (const slot of older.slots) {
+      const choice = state.reasoning?.[olderKey]?.[slot];
+      if (!choice || !offered?.levels.includes(choice)) continue;
+      const persistent = choice === "max" && isPersistent(state, olderKey, slot);
+      state.reasoning ??= {};
+      state.reasoning[key] = { ...state.reasoning[key], [slot]: choice };
+      const marked = (state.persistent?.[key] ?? []).filter((level) => level !== slot);
+      if (persistent && offered.persistent === true) marked.push(slot);
+      state.persistent ??= {};
+      if (marked.length > 0) state.persistent[key] = marked;
+      else delete state.persistent[key];
+    }
+    if (state.persistent && Object.keys(state.persistent).length === 0) delete state.persistent;
+    // The person has placed it themselves: it is no longer news.
+    dropMark(state, key);
+    this.write(state);
+    return {
+      moved: SLOTS.filter((slot) => older.slots.includes(slot)),
+      model: row.label,
+      older: older.label,
+    };
+  }
+
   /** A provider/model's choice for the tier actually served, not the requested tier. */
   reasoningChoice(ref: PiModelRef, slot: Slot): ReasoningChoice | undefined {
     return this.read().reasoning?.[offeringKey(ref)]?.[slot];
@@ -669,6 +722,22 @@ export class ModelSlots {
       }
     }
     const rows = sortModelRows([...byKey.values()]);
+    for (const row of rows) {
+      if (!row.isNew) continue;
+      const replaces = rows
+        .filter(
+          (older) =>
+            older.provider === row.provider &&
+            older.slots.length > 0 &&
+            isOlderGeneration(row.id, older.id),
+        )
+        .map((older) => ({
+          id: older.id,
+          label: older.label,
+          slots: SLOTS.filter((slot) => older.slots.includes(slot)),
+        }));
+      if (replaces.length > 0) row.replaces = replaces;
+    }
     return {
       models: rows.filter((row) => listed.has(offeringKey(row))),
       byName: rows.filter((row) => !listed.has(offeringKey(row))),
@@ -684,7 +753,20 @@ export class ModelSlots {
   newModels(providerId: string): NonNullable<ModelCheckList["newModels"]> {
     return this.view()
       .models.filter((row) => row.isNew && row.provider === providerId)
-      .map((row) => ({ id: row.id, name: row.label, slots: [...row.slots] }));
+      .map((row) => ({
+        id: row.id,
+        name: row.label,
+        slots: [...row.slots],
+        ...(row.replaces
+          ? {
+              replaces: row.replaces.map((older) => ({
+                id: older.id,
+                name: older.label,
+                slots: older.slots,
+              })),
+            }
+          : {}),
+      }));
   }
 
   /**

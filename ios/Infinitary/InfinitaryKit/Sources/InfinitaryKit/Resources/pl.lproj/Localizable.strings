@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Usuń tylko z poziomu %1$@";
 "settingsLevelsTurnOff" = "Odepnij";
 "settingsLevelsTurnOffLabel" = "Odepnij model %1$@";
+"settingsLevelsUseInPlaceOf" = "Użyj zamiast %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Nie udało się użyć modelu %1$@ zamiast %2$@. Spróbuj ponownie.";
+"settingsLevelsUseInPlaceOfLabel" = "Użyj modelu %1$@ zamiast %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Przejmuje: %1$@ od %3$@, który je opuszcza. Zapisane wybory rozumowania przechodzą tam, gdzie %2$@ je oferuje.";
 "settingsLevelsUsedAt" = "Obsługuje: %1$@.";
 "settingsLevelsUsedNone" = "Nieużywany. Nigdy nie jest wybierany samoczynnie.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Sprawdzono przed chwilą jako Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Sprawdzanie się nie powiodło. Ponowi się samo, później.";
 "settingsSubscriptionsModelCheckMissing" = "Nie sprawdzono: %1$@ nie jest zainstalowany na tym komputerze.";
+"settingsSubscriptionsModelCheckMoved" = "Model %2$@ obsługuje teraz: %1$@ zamiast %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Nowy: %1$@ – nie jest używany, dopóki nie przydzielisz mu poziomu.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Nowy: %2$@ – obsługuje: %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Brak nowych modeli.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Wyślij na komputer %1$@";
 "viewSecretsUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, aby zarządzać Sekretami stąd.";
 "viewSignInAnotherUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, aby stąd przełączać konto Google innego komputera.";
+"viewUseInPlaceOfUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim użyjesz tutaj nowego modelu zamiast starszego.";
 "viewWorkAppPlace" = "Ten komputer nie może wykonywać pracy dla komputera %1$@: Infinitary otwiera się z obrazu dysku lub z folderu pobranych plików. Przenieś aplikację do folderu Aplikacje, otwórz ją stamtąd, a potem spróbuj ponownie.";
 "viewWorkBackgroundOff" = "Ten komputer nie może wykonywać pracy dla komputera %1$@: Infinitary nie ma pozwolenia na działanie w tle. Na Macu włącz je w Ustawieniach systemowych › Ogólne › Rzeczy otwierane podczas logowania, a potem spróbuj ponownie.";
 "viewWorkFolded" = "Nie ma tu nowej pracy";

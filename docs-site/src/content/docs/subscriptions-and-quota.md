@@ -191,6 +191,11 @@ For a Claude account, it names the Claude Code version that answered.
 For every account, it names each model that is new on the **Models** board and where it sits, or says there are no new models.
 An account signed in on another of your computers that runs work offers the same item on that computer's tab, and the check runs on that computer.
 If that computer's Infinitary is older, the item says to update Infinitary there first.
+When a new model has an older version of the same family in one or more levels, the **Models** board offers **Use in place of** with that version's name, such as **Use in place of Claude Opus 5.5**, on the new model's pill, in its panel and on the account's check line.
+One click puts the new model in each of those levels and takes the older one out.
+Each level's saved reasoning choice moves with it where the new model offers it.
+Nothing moves until you click, and you can ask your first mate to do it instead.
+Your first mate's own model keeps its own picker.
 
 ## Crew speed
 

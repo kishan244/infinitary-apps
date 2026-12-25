@@ -1,5 +1,6 @@
 import { rmSync } from "node:fs";
 import { ACTION_NAMES, ACTIONS } from "@shared/actions";
+import type { Slot } from "@shared/modelSlots";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -246,5 +247,84 @@ describe("the core, driven with no Electron in the process", () => {
     );
     await core.dispatch("inf:settings:routing:set", [routing]);
     await core.dispatch("inf:settings:decisions:set", [decisions.settings]);
+  });
+
+  // INF-4's brief of issue 1367: the board's click and the first mate's act are one
+  // request and write one feed line; the first mate's own model is another line.
+  it("moves a level to a model's newer version from the board and for the first mate, one feed line each", async () => {
+    await core.services.vault.add("xai", "api_key", {
+      prompt: async () => "disposable-test-key",
+      notify: () => {},
+      openExternal: async () => {},
+    });
+    const operations = () =>
+      core.services.tasks
+        .list()
+        .filter((t) => t.kind === "operation")
+        .map((t) => t.title);
+    const listed = (await core.dispatch("inf:models:slots", [])).models.filter(
+      (row) => row.provider === "xai",
+    );
+    expect(listed.map((row) => row.id)).toEqual(expect.arrayContaining(["grok-4.7"]));
+    const arrive = (olderLevels: Slot[]) => {
+      const saved = core.services.settings.getModelSlots();
+      core.services.settings.setModelSlots({
+        ...saved,
+        seen: [...new Set([...saved.seen, "xai/grok-4.6", "xai/grok-4.7"])],
+        assignments: {
+          ...saved.assignments,
+          "xai/grok-4.6": olderLevels,
+          "xai/grok-4.7": [],
+        },
+        arrived: { ...saved.arrived, "xai/grok-4.7": Date.now() },
+      });
+    };
+    const tools = createAppTools({
+      dispatch: core.dispatch,
+      actor: () => ({ kind: "firstmate", wake: "captain" }),
+    });
+    const change = tools.find((t) => t.name === "app_change");
+    if (!change) throw new Error("Missing catalog tools");
+    const offered = async () =>
+      (await core.dispatch("inf:models:slots", [])).models.find((row) => row.id === "grok-4.7");
+    arrive(["high", "medium"]);
+    expect((await offered())?.replaces).toEqual([
+      expect.objectContaining({ id: "grok-4.6", slots: ["high", "medium"] }),
+    ]);
+    const linesBefore = operations();
+    // The board's click.
+    const view = await core.dispatch("inf:models:use-in-place-of", [
+      "xai/grok-4.7",
+      "xai/grok-4.6",
+    ]);
+    expect(view.models.find((row) => row.id === "grok-4.7")?.slots).toEqual(["high", "medium"]);
+    expect(operations().slice(linesBefore.length)).toEqual([
+      "Grok 4.7 used in place of Grok 4.6 for hard and normal tasks",
+    ]);
+    // The first mate's act on the same offer, and a second one refused.
+    arrive(["low"]);
+    const answered = JSON.parse(
+      (
+        await change.run({
+          action: "crew-use-in-place-of",
+          value: { key: "xai/grok-4.7", instead: "xai/grok-4.6" },
+          evidence: "captain asked",
+        })
+      ).text,
+    );
+    expect(answered.current.slots).toEqual([{ model: "Grok 4.7", levels: ["low"] }]);
+    expect(operations().slice(linesBefore.length + 1)).toEqual([
+      "Grok 4.7 used in place of Grok 4.6 for simple tasks",
+    ]);
+    expect(
+      (
+        await change.run({
+          action: "crew-use-in-place-of",
+          value: { key: "xai/grok-4.7", instead: "xai/grok-4.6" },
+          evidence: "captain asked",
+        })
+      ).text,
+    ).toContain("no older version");
+    expect(operations()).toHaveLength(linesBefore.length + 2);
   });
 });

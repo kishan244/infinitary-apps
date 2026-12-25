@@ -1187,3 +1187,201 @@ describe("ModelSlots - crew speed by provider", () => {
     expect(slots.view().models.find((model) => model.id === "grok-4.7")?.servedSpeed).toBe("fast");
   });
 });
+
+/**
+ * Use in place of (INF-4's brief of issue 1367, "Option to automatically
+ * follow the latest model version per tier"): a new model whose older
+ * version sits in a level is offered that version's levels, and one request
+ * moves them, never unasked. The lists are the shipped Claude list, which
+ * names Opus and Sonnet 5.5 and 5.6, and Codex's GPT-6 and GPT-6.1 ids.
+ */
+describe("ModelSlots - use in place of", () => {
+  /** The shipped list as the account serves it, each with its display name. */
+  const named: AccountModels = {
+    ...claude,
+    models: CLAUDE_MODELS.map(({ id, name }) => ({ provider: "anthropic-claude", id, name })),
+  };
+  const without = (account: AccountModels, ids: readonly string[]): AccountModels => ({
+    ...account,
+    models: account.models.filter((model) => !ids.includes(model.id)),
+  });
+  /**
+   * An install that saw only 5.5 of Opus and Sonnet, with Opus 5.5 at hard
+   * and normal tasks, then a read that brings both 5.6 models.
+   */
+  function claudeArrival(options: Partial<ConstructorParameters<typeof ModelSlots>[0]> = {}) {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    let rows: AccountModels[] = [without(named, ["claude-opus-5-6", "claude-sonnet-5-6"])];
+    const open = () =>
+      new ModelSlots({
+        settings,
+        accounts: () => rows,
+        quotaModels: () => undefined,
+        now: () => Date.parse("2026-12-20T09:00:00Z"),
+        ...options,
+      });
+    open().reconcile();
+    open().setSlotMembership("anthropic-claude/claude-opus-5-5", "medium", true);
+    rows = [named];
+    const slots = open();
+    slots.reconcile();
+    return { settings, slots, open, show: (next: AccountModels[]) => (rows = next) };
+  }
+  const row = (slots: ModelSlots, id: string) =>
+    slots.view().models.find((model) => model.id === id);
+
+  it("offers a new Opus the levels the older Opus sits in, and no other family's", () => {
+    const { slots } = claudeArrival();
+    expect(row(slots, "claude-opus-5-6")).toMatchObject({
+      isNew: true,
+      slots: [],
+      replaces: [{ id: "claude-opus-5-5", label: "Claude Opus 5.5", slots: ["high", "medium"] }],
+    });
+    // Sonnet 5.6 replaces Sonnet 5.5 alone, never the Opus that shares a level with it.
+    expect(row(slots, "claude-sonnet-5-6")?.replaces).toEqual([
+      expect.objectContaining({ id: "claude-sonnet-5-5", slots: ["medium"] }),
+    ]);
+    expect(row(slots, "claude-opus-5-5")?.replaces).toBeUndefined();
+    expect(row(slots, "claude-fable-5-2")?.replaces).toBeUndefined();
+  });
+
+  it("offers nothing for an older version that sits in no level, or a model that is not new", () => {
+    const { slots } = claudeArrival();
+    slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", false);
+    slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "medium", false);
+    expect(row(slots, "claude-opus-5-6")?.replaces).toBeUndefined();
+    slots.setSlotMembership("anthropic-claude/claude-opus-5-6", "low", true);
+    slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", true);
+    expect(row(slots, "claude-opus-5-6")?.isNew).toBeUndefined();
+    expect(row(slots, "claude-opus-5-6")?.replaces).toBeUndefined();
+  });
+
+  it("puts the new model in each of those levels and takes the older one out", () => {
+    const { slots, open } = claudeArrival();
+    const result = slots.useInPlaceOf(
+      "anthropic-claude/claude-opus-5-6",
+      "anthropic-claude/claude-opus-5-5",
+    );
+    expect(result).toEqual({
+      moved: ["high", "medium"],
+      model: "Claude Opus 5.6",
+      older: "Claude Opus 5.5",
+    });
+    for (const board of [slots, open()]) {
+      expect(row(board, "claude-opus-5-6")?.slots).toEqual(["high", "medium"]);
+      expect(row(board, "claude-opus-5-6")?.isNew).toBeUndefined();
+      expect(row(board, "claude-opus-5-5")?.slots).toEqual([]);
+      expect(row(board, "claude-sonnet-5-5")?.slots).toEqual(["medium"]);
+    }
+  });
+
+  it("refuses a pair the board does not offer and writes nothing", () => {
+    const { slots, settings } = claudeArrival();
+    const before = structuredClone(settings.getModelSlots());
+    for (const [key, older] of [
+      ["anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-sonnet-5-5"],
+      ["anthropic-claude/claude-opus-5-5", "anthropic-claude/claude-opus-5-6"],
+      ["anthropic-claude/claude-haiku-5-5", "anthropic-claude/claude-opus-5-5"],
+      ["anthropic-claude/claude-opus-9-9", "anthropic-claude/claude-opus-5-5"],
+    ] as const)
+      expect(() => slots.useInPlaceOf(key, older)).toThrow("no older version");
+    slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
+    // A second click on a board that went stale finds the mark gone.
+    expect(() =>
+      slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5"),
+    ).toThrow("no older version");
+    expect(before.assignments["anthropic-claude/claude-opus-5-5"]).toEqual(["high", "medium"]);
+  });
+
+  it("moves nothing on its own: reading the board and a later catalog read leave the levels", () => {
+    const { slots, settings, show } = claudeArrival();
+    const before = structuredClone(settings.getModelSlots());
+    slots.view();
+    show([named]);
+    slots.reconcile();
+    expect(settings.getModelSlots()).toEqual(before);
+    expect(row(slots, "claude-opus-5-5")?.slots).toEqual(["high", "medium"]);
+  });
+
+  it("moves each level's reasoning choice where the new model offers it", () => {
+    const offered = (ref: { id: string }) =>
+      ref.id === "claude-opus-5-6"
+        ? (["low", "medium", "high"] as const)
+        : (["low", "medium", "high", "xhigh"] as const);
+    const { slots, settings } = claudeArrival({
+      reasoningCapabilities: (ref) => ({ levels: [...offered(ref)] }),
+    });
+    slots.setReasoning("anthropic-claude/claude-opus-5-5", "high", "high");
+    slots.setReasoning("anthropic-claude/claude-opus-5-5", "medium", "xhigh");
+    slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
+    const saved = settings.getModelSlots().reasoning;
+    // xhigh is above what 5.6 offers, so that level follows its default; the older model keeps both.
+    expect(saved?.["anthropic-claude/claude-opus-5-6"]).toEqual({ high: "high" });
+    expect(saved?.["anthropic-claude/claude-opus-5-5"]).toEqual({ high: "high", medium: "xhigh" });
+  });
+
+  it("offers a GPT version its older one's level and moves Persistent only where it is offered", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const first: AccountModels = {
+      ...codex,
+      models: codex.models.filter((model) => !model.id.startsWith("gpt-6.1")),
+    };
+    let rows: AccountModels[] = [first];
+    const open = (names: (ref: { id: string }) => boolean) =>
+      new ModelSlots({
+        settings,
+        accounts: () => rows,
+        quotaModels: () => undefined,
+        reasoningCapabilities: () => ({ levels: ["low", "medium", "high", "xhigh", "max"] }),
+        persistent: (_accountId, model) => names(model),
+        now: () => Date.parse("2026-12-20T09:00:00Z"),
+      });
+    open(() => true).reconcile();
+    open(() => true).setSlotMembership("openai-codex/gpt-6-sol", "medium", true);
+    const older = open(() => true);
+    older.setReasoning("openai-codex/gpt-6-sol", "medium", "persistent");
+    rows = [codex];
+    const slots = open((model) => model.id === "gpt-6.1-sol");
+    slots.reconcile();
+    const sol = row(slots, "gpt-6.1-sol");
+    // Sol's starter put 6.1 at hard tasks; the older Sol's normal tasks join them.
+    expect(sol?.replaces).toEqual([
+      expect.objectContaining({ id: "gpt-6-sol", slots: ["medium"] }),
+    ]);
+    // Terra is another line, so it never takes over from Sol.
+    expect(row(slots, "gpt-6.1-terra")?.replaces).toBeUndefined();
+    slots.useInPlaceOf("openai-codex/gpt-6.1-sol", "openai-codex/gpt-6-sol");
+    expect(row(slots, "gpt-6.1-sol")?.slots).toEqual(["high", "medium"]);
+    expect(slots.persistentChoice({ provider: "openai-codex", id: "gpt-6.1-sol" }, "medium")).toBe(
+      true,
+    );
+    expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6-sol" })).toEqual([]);
+  });
+
+  it("offers a model another computer serves the levels its older version holds there", () => {
+    const placed = (ids: readonly string[]): AccountModels => ({
+      ...claude,
+      accountId: "acct-claude-studio",
+      place: "Studio",
+      models: claude.models.filter((model) => ids.includes(model.id)),
+    });
+    const settings = new SettingsStore(openInMemoryDatabase());
+    let rows: AccountModels[] = [placed(["claude-opus-5-5"])];
+    const open = () =>
+      new ModelSlots({
+        settings,
+        accounts: () => rows,
+        quotaModels: () => undefined,
+        now: () => Date.parse("2026-12-20T09:00:00Z"),
+      });
+    open().reconcile();
+    open().setSlotMembership("anthropic-claude/claude-opus-5-5", "premium", true);
+    rows = [placed(["claude-opus-5-5", "claude-opus-5-6"])];
+    const slots = open();
+    slots.reconcile();
+    expect(row(slots, "claude-opus-5-6")).toMatchObject({
+      place: "Studio",
+      replaces: [{ id: "claude-opus-5-5", slots: ["premium", "high"] }],
+    });
+  });
+});

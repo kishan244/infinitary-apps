@@ -9049,6 +9049,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Odebrat jen z úrovně %1$s</string>
     <string name="settingsLevelsTurnOff">Odepnout</string>
     <string name="settingsLevelsTurnOffLabel">Odepnout %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Použít místo %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">Model %1$s se nepodařilo použít místo %2$s. Zkuste to znovu.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Použít %1$s místo %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Převezme %1$s od %3$s, který je opustí. Uložené volby uvažování se přenesou tam, kde je %2$s nabízí.</string>
     <string name="settingsLevelsUsedAt">Řeší %1$s.</string>
     <string name="settingsLevelsUsedNone">Nepoužívá se. Nikdy se nevybírá automaticky.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -10193,6 +10197,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Zkontrolováno právě teď jako Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Kontrola selhala. Později proběhne znovu sama.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Nezkontrolováno: %1$s není na tomto počítači nainstalovaný.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s nyní řeší %1$s místo %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Nový: %1$s – nepoužívá se, dokud mu nepřiřadíte úroveň.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Nový: %2$s – zpracovává %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">Žádné nové modely.</string>
@@ -11858,6 +11863,7 @@
     <string name="viewReturnPasteSend">Odeslat na počítač %1$s</string>
     <string name="viewSecretsUpdateThere">Pro správu tajných údajů odsud aktualizujte Infinitary na počítači %1$s.</string>
     <string name="viewSignInAnotherUpdateThere">Chcete-li odsud přepnout účet Google jiného počítače, aktualizujte Infinitary na počítači %1$s.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Než sem použijete nový model místo staršího, aktualizujte Infinitary na počítači %1$s.</string>
     <string name="viewWorkAppPlace">Tento počítač nemůže pracovat pro počítač %1$s: aplikace Infinitary se otevírá z obrazu disku nebo ze složky se staženými soubory. Přesuňte ji do složky Aplikace, otevřete ji odtamtud a zkuste to znovu.</string>
     <string name="viewWorkBackgroundOff">Tento počítač nemůže pracovat pro počítač %1$s: aplikace Infinitary nemá povolený běh na pozadí. Na Macu ho zapněte v Nastavení systému › Obecné › Položky po přihlášení a zkuste to znovu.</string>
     <string name="viewWorkFolded">Tady žádná nová práce</string>

@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Chỉ gỡ khỏi mức %1$@";
 "settingsLevelsTurnOff" = "Bỏ ghim";
 "settingsLevelsTurnOffLabel" = "Bỏ ghim %1$@";
+"settingsLevelsUseInPlaceOf" = "Dùng thay %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Không thể dùng %1$@ thay %2$@. Hãy thử lại.";
+"settingsLevelsUseInPlaceOfLabel" = "Dùng %1$@ thay %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Nhận %1$@ từ %3$@, mô hình này sẽ rời các mức đó. Lựa chọn suy luận đã lưu chuyển theo nơi %2$@ có hỗ trợ.";
 "settingsLevelsUsedAt" = "Đang dùng cho %1$@.";
 "settingsLevelsUsedNone" = "Không dùng. Mô hình này không bao giờ tự động được chọn.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Vừa kiểm tra xong với tư cách Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Kiểm tra không thành công. Ứng dụng sẽ tự thử lại sau.";
 "settingsSubscriptionsModelCheckMissing" = "Chưa kiểm tra: %1$@ chưa được cài trên máy tính này.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ giờ nhận %1$@ thay %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Mới: %1$@ — chưa được dùng cho đến khi bạn xếp vào một mức.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Mới: %2$@ — đang dùng cho %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Không có mô hình mới.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Gửi tới %1$@";
 "viewSecretsUpdateThere" = "Cập nhật Infinitary trên %1$@ để quản lý Bí mật từ đây.";
 "viewSignInAnotherUpdateThere" = "Cập nhật Infinitary trên %1$@ để đổi tài khoản Google của máy tính khác từ đây.";
+"viewUseInPlaceOfUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi dùng mô hình mới thay mô hình cũ ở đây.";
 "viewWorkAppPlace" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.";
 "viewWorkBackgroundOff" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.";
 "viewWorkFolded" = "Không nhận việc mới ở đây";

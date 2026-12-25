@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "%1$@ からのみ外す";
 "settingsLevelsTurnOff" = "固定を解除";
 "settingsLevelsTurnOffLabel" = "%1$@ の固定を解除";
+"settingsLevelsUseInPlaceOf" = "%1$@ の代わりに使う";
+"settingsLevelsUseInPlaceOfFailed" = "%1$@ を %2$@ の代わりに使えませんでした。もう一度お試しください。";
+"settingsLevelsUseInPlaceOfLabel" = "%1$@ を %2$@ の代わりに使う";
+"settingsLevelsUseInPlaceOfNote" = "%3$@ から%1$@を引き継ぎ、%3$@ はそれらから外れます。保存済みの推論の選択は、%2$@ が対応しているレベルに移ります。";
 "settingsLevelsUsedAt" = "%1$@を担当します。";
 "settingsLevelsUsedNone" = "未使用です。単独で選ばれることはありません。";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "たった今 Claude Code %1$@ として確認しました";
 "settingsSubscriptionsModelCheckFailed" = "確認に失敗しました。後で自動的にもう一度確認します。";
 "settingsSubscriptionsModelCheckMissing" = "確認できませんでした: このコンピュータに %1$@ がインストールされていません。";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ が %3$@ に代わって%1$@を担当します。";
 "settingsSubscriptionsModelCheckNewNotInUse" = "新規: %1$@ - レベルを割り当てるまで使われません。";
 "settingsSubscriptionsModelCheckNewUsedAt" = "新規: %2$@ - %1$@を担当します。";
 "settingsSubscriptionsModelCheckNoNew" = "新しいモデルはありません。";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "%1$@ に送信";
 "viewSecretsUpdateThere" = "ここからシークレットを管理するには、%1$@ の Infinitary をアップデートしてください。";
 "viewSignInAnotherUpdateThere" = "ここから別のコンピューターの Google アカウントを切り替えるには、%1$@ の Infinitary をアップデートしてください。";
+"viewUseInPlaceOfUpdateThere" = "ここで新しいモデルを古いモデルの代わりに使うには、%1$@ の Infinitary をアップデートしてください。";
 "viewWorkAppPlace" = "このコンピューターは %1$@ の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。";
 "viewWorkBackgroundOff" = "このコンピューターは %1$@ の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。";
 "viewWorkFolded" = "ここでは新しい作業を受けません";

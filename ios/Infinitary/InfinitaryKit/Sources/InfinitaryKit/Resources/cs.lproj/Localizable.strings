@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Odebrat jen z úrovně %1$@";
 "settingsLevelsTurnOff" = "Odepnout";
 "settingsLevelsTurnOffLabel" = "Odepnout %1$@";
+"settingsLevelsUseInPlaceOf" = "Použít místo %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Model %1$@ se nepodařilo použít místo %2$@. Zkuste to znovu.";
+"settingsLevelsUseInPlaceOfLabel" = "Použít %1$@ místo %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Převezme %1$@ od %3$@, který je opustí. Uložené volby uvažování se přenesou tam, kde je %2$@ nabízí.";
 "settingsLevelsUsedAt" = "Řeší %1$@.";
 "settingsLevelsUsedNone" = "Nepoužívá se. Nikdy se nevybírá automaticky.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Zkontrolováno právě teď jako Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Kontrola selhala. Později proběhne znovu sama.";
 "settingsSubscriptionsModelCheckMissing" = "Nezkontrolováno: %1$@ není na tomto počítači nainstalovaný.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ nyní řeší %1$@ místo %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Nový: %1$@ – nepoužívá se, dokud mu nepřiřadíte úroveň.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Nový: %2$@ – zpracovává %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Žádné nové modely.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Odeslat na počítač %1$@";
 "viewSecretsUpdateThere" = "Pro správu tajných údajů odsud aktualizujte Infinitary na počítači %1$@.";
 "viewSignInAnotherUpdateThere" = "Chcete-li odsud přepnout účet Google jiného počítače, aktualizujte Infinitary na počítači %1$@.";
+"viewUseInPlaceOfUpdateThere" = "Než sem použijete nový model místo staršího, aktualizujte Infinitary na počítači %1$@.";
 "viewWorkAppPlace" = "Tento počítač nemůže pracovat pro počítač %1$@: aplikace Infinitary se otevírá z obrazu disku nebo ze složky se staženými soubory. Přesuňte ji do složky Aplikace, otevřete ji odtamtud a zkuste to znovu.";
 "viewWorkBackgroundOff" = "Tento počítač nemůže pracovat pro počítač %1$@: aplikace Infinitary nemá povolený běh na pozadí. Na Macu ho zapněte v Nastavení systému › Obecné › Položky po přihlášení a zkuste to znovu.";
 "viewWorkFolded" = "Tady žádná nová práce";

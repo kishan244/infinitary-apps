@@ -111,6 +111,8 @@ export const REQUEST_COPY = {
   "inf:browser:input": { fallback: "", prefix: "" },
   // Check for new models words a failure with no reason itself, under its row.
   "inf:models:check": { fallback: "", prefix: "" },
+  // Use in place of words a failure with no reason itself, beside its button.
+  "inf:models:use-in-place-of": { fallback: "", prefix: "" },
   "inf:cards:save-file": { fallback: "Could not save this file. Please try again.", prefix: "" },
   "inf:cards:save-files": SAVE_FILES,
   "inf:cards:save-task-files": SAVE_FILES,

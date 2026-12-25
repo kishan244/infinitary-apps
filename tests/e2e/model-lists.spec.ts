@@ -9,7 +9,7 @@ import {
   modelGoneNote,
 } from "../../src/core/routing/modelNews";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { levelList } from "../../src/shared/levelWords";
+import { levelList, levelName } from "../../src/shared/levelWords";
 import { CLAUDE_PROVIDER_ID, catalogEntry } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
@@ -29,7 +29,7 @@ import {
   writeMockClaudeClient,
 } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
-import { modelsSection } from "./modelsBoard";
+import { levelLane, modelPill, modelsSection } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
 import { feedLine } from "./rails";
 import { claudeStarter } from "./starters";
@@ -459,6 +459,88 @@ test("Check for new models reads an account's list now, from its row's menu or c
     await expect.poll(readCount, { timeout: 25_000 }).toBeGreaterThanOrEqual(before + 2);
 
     expect(answered().filter((line) => line === "message user")).toEqual([]);
+  } finally {
+    await app.close();
+  }
+});
+
+// Issue 1367 ("Option to automatically follow the latest model version per tier"): a
+// new Opus 5.6 beside an Opus 5.5 that sits in a level offers "Use in place of Claude Opus
+// 5.5" on the board and on the account's check line; one press from the keyboard moves the
+// level and leaves one feed line, and nothing moved before the press.
+test("a new model takes the level of its older version in one press, from the keyboard", async () => {
+  test.setTimeout(2 * 60_000);
+  const userDataDir = scratchDir("infinitary-e2e-");
+  seedClaudeAccount(userDataDir);
+  const listing = join(userDataDir, "claude-listing.json");
+  const OLDER = rowKey("claude-opus-5-5");
+  const NEWER = rowKey("claude-opus-5-6");
+  const withoutFiftySix = CLAUDE_CURRENT.filter(
+    (row) => row.value !== "claude-opus-5-6" && row.value !== "claude-sonnet-5-6",
+  );
+  writeClaudeModelListing(listing, withoutFiftySix);
+  const app = await claudeLaunch(userDataDir, {
+    listModelsFile: listing,
+    version: CLAUDE_CODE_VERSION,
+  });
+  try {
+    await expectClaudeConnected(app.page, CLAUDE_ACCOUNT);
+    let models = await openModels(app.page);
+    await expect(modelPill(models, "high", OLDER)).toBeVisible({ timeout: 25_000 });
+    // The account gains both 5.6 models; its check names them and offers the move.
+    writeClaudeModelListing(listing, CLAUDE_CURRENT);
+    const row = app.page.locator(`[data-account-row="${CLAUDE_ACCOUNT}"]`);
+    const kebab = row.getByRole("button", {
+      name: m.settingsSubscriptionsRowActions({ account: "Personal Max" }),
+    });
+    await focusOn(kebab);
+    await pressKey(kebab, "Enter");
+    const item = app.page.getByRole("menuitem", {
+      name: new RegExp(m.settingsSubscriptionsMenuCheckModels()),
+    });
+    await focusOn(item);
+    await pressKey(item, "Enter");
+    const line = app.page.locator(`[data-model-check="${CLAUDE_ACCOUNT}"]`);
+    await expect(line).toContainText(
+      m.settingsSubscriptionsModelCheckNewNotInUse({ model: "Claude Opus 5.6" }),
+      { timeout: 25_000 },
+    );
+    await expect(
+      line.getByRole("button", { name: "Use Claude Opus 5.6 in place of Claude Opus 5.5" }),
+    ).toBeVisible();
+
+    // The board offers the same move beside the new pill, and nothing has moved yet.
+    models = await openModels(app.page);
+    await expect(modelPill(models, "off", NEWER)).toBeVisible({ timeout: 25_000 });
+    await expect(modelPill(models, "high", OLDER)).toBeVisible();
+    await expect(modelPill(models, "high", NEWER)).toHaveCount(0);
+    const use = levelLane(models, "off").getByRole("button", {
+      name: "Use Claude Opus 5.6 in place of Claude Opus 5.5",
+    });
+    await expect(use).toHaveText("Use in place of Claude Opus 5.5");
+    await regionShot(models, test.info().outputPath("evidence", "use-in-place-of-offer.png"));
+    await heroShot(app.app, app.page, {
+      region: levelLane(models, "off"),
+      anchors: [levelLane(models, "high")],
+      name: "use-in-place-of",
+      dir: test.info().outputPath("evidence"),
+    });
+
+    await focusOn(use);
+    await pressKey(use, "Enter");
+    await expect(modelPill(models, "high", NEWER)).toBeVisible({ timeout: 25_000 });
+    await expect(modelPill(models, "high", OLDER)).toHaveCount(0);
+    await expect(modelPill(models, "off", NEWER)).toHaveCount(0);
+    // The move took the button with it, and focus went to the new model's pill.
+    await expect(use).toHaveCount(0);
+    await expect(modelPill(models, "high", NEWER).locator(".fm-models-chip-name")).toBeFocused();
+    await expect(
+      feedLine(
+        app.page,
+        `Claude Opus 5.6 used in place of Claude Opus 5.5 for ${levelName("high")} tasks`,
+      ),
+    ).toBeVisible({ timeout: 25_000 });
+    await regionShot(models, test.info().outputPath("evidence", "use-in-place-of-after.png"));
   } finally {
     await app.close();
   }

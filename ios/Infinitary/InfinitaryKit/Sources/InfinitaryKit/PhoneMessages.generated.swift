@@ -7656,6 +7656,10 @@ public enum PhoneMessages {
     public static func `settingsLevelsRemoveFromLevelOnly`(`level`: String) -> String { PhoneWords.format("settingsLevelsRemoveFromLevelOnly", [`level`]) }
     public static func `settingsLevelsTurnOff`() -> String { PhoneWords.format("settingsLevelsTurnOff", []) }
     public static func `settingsLevelsTurnOffLabel`(`model`: String) -> String { PhoneWords.format("settingsLevelsTurnOffLabel", [`model`]) }
+    public static func `settingsLevelsUseInPlaceOf`(`older`: String) -> String { PhoneWords.format("settingsLevelsUseInPlaceOf", [`older`]) }
+    public static func `settingsLevelsUseInPlaceOfFailed`(`model`: String, `older`: String) -> String { PhoneWords.format("settingsLevelsUseInPlaceOfFailed", [`model`, `older`]) }
+    public static func `settingsLevelsUseInPlaceOfLabel`(`model`: String, `older`: String) -> String { PhoneWords.format("settingsLevelsUseInPlaceOfLabel", [`model`, `older`]) }
+    public static func `settingsLevelsUseInPlaceOfNote`(`levels`: String, `model`: String, `older`: String) -> String { PhoneWords.format("settingsLevelsUseInPlaceOfNote", [`levels`, `model`, `older`]) }
     public static func `settingsLevelsUsedAt`(`levels`: String) -> String { PhoneWords.format("settingsLevelsUsedAt", [`levels`]) }
     public static func `settingsLevelsUsedNone`() -> String { PhoneWords.format("settingsLevelsUsedNone", []) }
     public static func `settingsLiveVoiceAbout`(`moves`: String, `price`: String) -> String { PhoneWords.format("settingsLiveVoiceAbout", [`moves`, `price`]) }
@@ -8690,6 +8694,7 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsModelCheckDoneClaude`(`version`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckDoneClaude", [`version`]) }
     public static func `settingsSubscriptionsModelCheckFailed`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckFailed", []) }
     public static func `settingsSubscriptionsModelCheckMissing`(`provider`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckMissing", [`provider`]) }
+    public static func `settingsSubscriptionsModelCheckMoved`(`levels`: String, `model`: String, `older`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckMoved", [`levels`, `model`, `older`]) }
     public static func `settingsSubscriptionsModelCheckNewNotInUse`(`model`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckNewNotInUse", [`model`]) }
     public static func `settingsSubscriptionsModelCheckNewUsedAt`(`levels`: String, `model`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckNewUsedAt", [`levels`, `model`]) }
     public static func `settingsSubscriptionsModelCheckNoNew`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckNoNew", []) }
@@ -10075,6 +10080,7 @@ public enum PhoneMessages {
     public static func `viewReturnPasteSend`(`mac`: String) -> String { PhoneWords.format("viewReturnPasteSend", [`mac`]) }
     public static func `viewSecretsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSecretsUpdateThere", [`mac`]) }
     public static func `viewSignInAnotherUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSignInAnotherUpdateThere", [`mac`]) }
+    public static func `viewUseInPlaceOfUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewUseInPlaceOfUpdateThere", [`mac`]) }
     public static func `viewWorkAppPlace`(`home`: String) -> String { PhoneWords.format("viewWorkAppPlace", [`home`]) }
     public static func `viewWorkBackgroundOff`(`home`: String) -> String { PhoneWords.format("viewWorkBackgroundOff", [`home`]) }
     public static func `viewWorkFolded`() -> String { PhoneWords.format("viewWorkFolded", []) }
@@ -17818,6 +17824,10 @@ extension PhoneWords {
         "settingsLevelsRemoveFromLevelOnly": ["level"],
         "settingsLevelsTurnOff": [],
         "settingsLevelsTurnOffLabel": ["model"],
+        "settingsLevelsUseInPlaceOf": ["older"],
+        "settingsLevelsUseInPlaceOfFailed": ["model", "older"],
+        "settingsLevelsUseInPlaceOfLabel": ["model", "older"],
+        "settingsLevelsUseInPlaceOfNote": ["levels", "model", "older"],
         "settingsLevelsUsedAt": ["levels"],
         "settingsLevelsUsedNone": [],
         "settingsLiveVoiceAbout": ["moves", "price"],
@@ -18852,6 +18862,7 @@ extension PhoneWords {
         "settingsSubscriptionsModelCheckDoneClaude": ["version"],
         "settingsSubscriptionsModelCheckFailed": [],
         "settingsSubscriptionsModelCheckMissing": ["provider"],
+        "settingsSubscriptionsModelCheckMoved": ["levels", "model", "older"],
         "settingsSubscriptionsModelCheckNewNotInUse": ["model"],
         "settingsSubscriptionsModelCheckNewUsedAt": ["levels", "model"],
         "settingsSubscriptionsModelCheckNoNew": [],
@@ -20237,6 +20248,7 @@ extension PhoneWords {
         "viewReturnPasteSend": ["mac"],
         "viewSecretsUpdateThere": ["mac"],
         "viewSignInAnotherUpdateThere": ["mac"],
+        "viewUseInPlaceOfUpdateThere": ["mac"],
         "viewWorkAppPlace": ["home"],
         "viewWorkBackgroundOff": ["home"],
         "viewWorkFolded": [],

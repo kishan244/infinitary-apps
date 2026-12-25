@@ -290,6 +290,13 @@ it.each<{
     says: "Update Infinitary on MacBook Pro before checking for new models here.",
   },
   {
+    what: "a new model used in place of an older one",
+    channel: "inf:models:use-in-place-of",
+    change: "model-use-in-place-of",
+    args: ["anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5"],
+    says: "Update Infinitary on MacBook Pro before using a new model in place of an older one here.",
+  },
+  {
     what: "a file from the Crewmate tab",
     channel: "inf:task:steer",
     change: "crewmate-tab-files",

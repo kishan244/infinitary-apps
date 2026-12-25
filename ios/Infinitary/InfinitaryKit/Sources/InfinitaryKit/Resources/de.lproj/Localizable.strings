@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Nur aus %1$@ entfernen";
 "settingsLevelsTurnOff" = "Nicht mehr anheften";
 "settingsLevelsTurnOffLabel" = "%1$@ nicht mehr anheften";
+"settingsLevelsUseInPlaceOf" = "Anstelle von %1$@ verwenden";
+"settingsLevelsUseInPlaceOfFailed" = "%1$@ konnte nicht anstelle von %2$@ verwendet werden. Versuche es noch einmal.";
+"settingsLevelsUseInPlaceOfLabel" = "%1$@ anstelle von %2$@ verwenden";
+"settingsLevelsUseInPlaceOfNote" = "Übernimmt %1$@ von %3$@, das sie verlässt. Gespeicherter Denkaufwand wandert mit, wo %2$@ ihn anbietet.";
 "settingsLevelsUsedAt" = "Übernimmt %1$@.";
 "settingsLevelsUsedNone" = "Nicht in Gebrauch. Es wird nie von selbst gewählt.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Gerade als Claude Code %1$@ geprüft";
 "settingsSubscriptionsModelCheckFailed" = "Die Prüfung ist fehlgeschlagen. Sie wird später automatisch wiederholt.";
 "settingsSubscriptionsModelCheckMissing" = "Nicht geprüft: %1$@ ist auf diesem Computer nicht installiert.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ übernimmt jetzt %1$@ von %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Neu: %1$@ – nicht in Gebrauch, bis du ihm eine Stufe gibst.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Neu: %2$@ – übernimmt %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Keine neuen Modelle.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "An %1$@ senden";
 "viewSecretsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um Geheimnisse von hier aus zu verwalten.";
 "viewSignInAnotherUpdateThere" = "Aktualisiere Infinitary auf %1$@, um von hier aus das Google-Konto eines anderen Computers zu wechseln.";
+"viewUseInPlaceOfUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier ein neues Modell anstelle eines älteren verwendest.";
 "viewWorkAppPlace" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.";
 "viewWorkBackgroundOff" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.";
 "viewWorkFolded" = "Hier keine neue Arbeit";

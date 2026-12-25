@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Remover só de %1$@";
 "settingsLevelsTurnOff" = "Desafixar";
 "settingsLevelsTurnOffLabel" = "Desafixar %1$@";
+"settingsLevelsUseInPlaceOf" = "Usar no lugar de %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Não foi possível usar %1$@ no lugar de %2$@. Tente novamente.";
+"settingsLevelsUseInPlaceOfLabel" = "Usar %1$@ no lugar de %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Executa %1$@ no lugar de %3$@, que deixa esses níveis. As escolhas de raciocínio salvas passam para onde %2$@ as oferece.";
 "settingsLevelsUsedAt" = "Executa %1$@.";
 "settingsLevelsUsedNone" = "Sem uso. Nunca é escolhido sozinho.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Verificado agora mesmo como Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "A verificação falhou. Ela será repetida sozinha mais tarde.";
 "settingsSubscriptionsModelCheckMissing" = "Não verificado: %1$@ não está instalado neste computador.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ agora executa %1$@ no lugar de %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Novo: %1$@ - não é usado até você dar um nível a ele.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Novo: %2$@ - executa %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Nenhum modelo novo.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Enviar para %1$@";
 "viewSecretsUpdateThere" = "Atualize o Infinitary em %1$@ para gerenciar Segredos daqui.";
 "viewSignInAnotherUpdateThere" = "Atualize o Infinitary em %1$@ para trocar daqui a conta do Google de outro computador.";
+"viewUseInPlaceOfUpdateThere" = "Atualize o Infinitary em %1$@ antes de usar aqui um modelo novo no lugar de um mais antigo.";
 "viewWorkAppPlace" = "Este computador não pode fazer trabalho para %1$@: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.";
 "viewWorkBackgroundOff" = "Este computador não pode fazer trabalho para %1$@: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.";
 "viewWorkFolded" = "Sem trabalho novo aqui";

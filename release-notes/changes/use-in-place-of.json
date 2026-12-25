@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "use-in-place-of",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Move a level to a model's newer version in one click",
+      "body": "When a new model has an older version of the same family in one of your levels, the Models board now shows Use in place of next to it, with the older model's name. One click puts the new model in every level the older one is in and takes the older one out, and each level's saved reasoning choice moves along where the new model offers it. The same button sits on the account's check line, and your first mate can do it when you ask. Nothing moves until you click.",
+      "picture": {
+        "dark": "use-in-place-of-dark.webp",
+        "light": "use-in-place-of-light.webp",
+        "alt": "Settings, Intelligence, Models: the new model Claude Opus 5.6 in the Not in use lane with the button Use in place of Claude Opus 5.5 beside it"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

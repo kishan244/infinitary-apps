@@ -8491,6 +8491,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Remove from %1$s only</string>
     <string name="settingsLevelsTurnOff">Unpin</string>
     <string name="settingsLevelsTurnOffLabel">Unpin %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Use in place of %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">Could not use %1$s in place of %2$s. Try again.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Use %1$s in place of %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Takes %1$s from %3$s, which leaves them. Saved reasoning choices move where %2$s offers them.</string>
     <string name="settingsLevelsUsedAt">Takes %1$s.</string>
     <string name="settingsLevelsUsedNone">Not in use. It is never picked on its own.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9591,6 +9595,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Checked just now as Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">The check failed. It tries again on its own later.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Not checked: %1$s isn\'t installed on this computer.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s now takes %1$s from %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">New: %1$s - not in use until you give it a level.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">New: %2$s - it takes %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">No new models.</string>
@@ -11144,6 +11149,7 @@
     <string name="viewReturnPasteSend">Send to %1$s</string>
     <string name="viewSecretsUpdateThere">Update Infinitary on %1$s to manage Secrets from here.</string>
     <string name="viewSignInAnotherUpdateThere">Update Infinitary on %1$s to switch another computer\'s Google account from here.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Update Infinitary on %1$s before using a new model in place of an older one here.</string>
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
     <string name="viewWorkFolded">No new work here</string>

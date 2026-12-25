@@ -25,7 +25,18 @@ export type ModelCheckLine =
       outcome: ModelCheckOutcome | "refused";
       text: string;
       details?: readonly string[];
+      /** New models the account's check found that can take over an older version's levels. */
+      offers?: readonly ModelCheckOffer[];
     };
+
+/** One "Use in place of" a check line offers: the pair's keys and its words. */
+export type ModelCheckOffer = {
+  key: string;
+  olderKey: string;
+  model: string;
+  older: string;
+  levels: string;
+};
 
 /**
  * How long "Checked just now" and a failure's line stay under the row: past
@@ -50,6 +61,51 @@ function setLine(key: string, line: ModelCheckLine | undefined): void {
   useModelChecks.setState((state) => {
     const { [key]: _was, ...rest } = state.lines;
     return { lines: line ? { ...rest, [key]: line } : rest };
+  });
+}
+
+/** Shows a finished line and takes it away once it has stood CHECK_LINE_SHOWN_MS. */
+function showDone(accountId: string, done: ModelCheckLine): void {
+  setLine(accountId, done);
+  setTimeout(() => {
+    if (useModelChecks.getState().lines[accountId] === done) setLine(accountId, undefined);
+  }, CHECK_LINE_SHOWN_MS);
+}
+
+/**
+ * Uses a found model in place of an older version from its account's check
+ * line, and tells the line what moved or why nothing did. The offer leaves
+ * the line either way: a refused pair is stale, and the board shows what
+ * stands. Never rejects.
+ */
+export async function useInPlaceOfFromCheck(
+  accountId: string,
+  offer: ModelCheckOffer,
+): Promise<void> {
+  const before = useModelChecks.getState().lines[accountId];
+  if (before?.state !== "done" || !before.offers?.includes(offer)) return;
+  let told: string;
+  try {
+    await window.infinitary.models.useInPlaceOf(offer.key, offer.olderKey);
+    told = m.settingsSubscriptionsModelCheckMoved({
+      model: offer.model,
+      older: offer.older,
+      levels: offer.levels,
+    });
+  } catch (error) {
+    told =
+      error instanceof Error && error.message
+        ? error.message
+        : m.settingsLevelsUseInPlaceOfFailed({ model: offer.model, older: offer.older });
+  }
+  const current = useModelChecks.getState().lines[accountId];
+  if (current?.state !== "done") return;
+  const offers = current.offers?.filter((other) => other !== offer);
+  const { offers: _spent, ...kept } = current;
+  showDone(accountId, {
+    ...kept,
+    details: [...(current.details ?? []), told],
+    ...(offers?.length ? { offers } : {}),
   });
 }
 
@@ -80,9 +136,13 @@ export function checkLineText(outcome: ModelCheckOutcome, providerName: string):
  * date, any model the account offers that Infinitary cannot run yet, and
  * any it offers that never runs with a ChatGPT account.
  */
-export function checkedLines(list: ModelCheckList | undefined): {
+export function checkedLines(
+  list: ModelCheckList | undefined,
+  providerId?: string,
+): {
   text: string;
   details?: string[];
+  offers?: ModelCheckOffer[];
 } {
   // An answer naming a version and no program is an older home's, which named Codex alone.
   const text = !list?.clientVersion
@@ -125,7 +185,22 @@ export function checkedLines(list: ModelCheckList | undefined): {
         ]
       : []),
   ];
-  return details.length > 0 ? { text, details } : { text };
+  const offers = providerId
+    ? (list?.newModels ?? []).flatMap((model) =>
+        (model.replaces ?? []).map((older) => ({
+          key: `${providerId}/${model.id}`,
+          olderKey: `${providerId}/${older.id}`,
+          model: model.name ?? model.id,
+          older: older.name ?? older.id,
+          levels: levelList(older.slots),
+        })),
+      )
+    : [];
+  return {
+    text,
+    ...(details.length > 0 ? { details } : {}),
+    ...(offers.length > 0 ? { offers } : {}),
+  };
 }
 
 /**
@@ -174,7 +249,7 @@ export async function checkModels(
     const { outcome, list } = await window.infinitary.models.check(accountId, deviceId);
     done =
       outcome === "checked"
-        ? { state: "done", outcome, ...checkedLines(list) }
+        ? { state: "done", outcome, ...checkedLines(list, account.providerId) }
         : { state: "done", outcome, text: checkLineText(outcome, providerName) };
   } catch (error) {
     done = {
@@ -186,8 +261,5 @@ export async function checkModels(
           : m.settingsSubscriptionsModelCheckFailed(),
     };
   }
-  setLine(key, done);
-  setTimeout(() => {
-    if (useModelChecks.getState().lines[key] === done) setLine(key, undefined);
-  }, CHECK_LINE_SHOWN_MS);
+  showDone(key, done);
 }

@@ -25046,6 +25046,13 @@ ${events}` : prompt;
      * provider's catalog, within the last week and with its levels untouched since.
      */
     isNew: boolean().optional(),
+    /**
+     * On a new model: each older generation of its own line, from the same
+     * provider, that sits in one or more levels, with the levels it sits in.
+     * One press of Use in place of puts the new model in those levels and takes
+     * the older one out (`ModelSlots.useInPlaceOf`). Absent when none does.
+     */
+    replaces: array(object({ id: string(), label: string(), slots: array(slotSchema).min(1) })).optional(),
     /** The computer the model runs on, when it is not this Mac's. */
     place: string().min(1).max(64).optional()
   });

@@ -47,7 +47,8 @@ export type ModelCheckClient = (typeof MODEL_CHECK_CLIENTS)[number];
  *   answer with no `client` is an older home's, which named Codex alone;
  * - `newModels`: each model of the account's provider that carries the
  *   Models board's "new" mark once the read is in the lists, with the levels
- *   it takes; empty when none does, and absent from an older home;
+ *   it takes and each older generation in a level it could take over
+ *   (`replaces`, Use in place of); empty when none does, and absent from an older home;
  * - `catalogAt`: when the model catalog Infinitary runs from was published,
  *   since a model it does not define cannot run, however the account offers it;
  * - `cannotRun`: models a Codex account's own list offers that this
@@ -65,6 +66,16 @@ export const modelCheckListSchema = z.object({
         id: z.string().max(200),
         name: z.string().max(200).optional(),
         slots: z.array(slotSchema).max(4),
+        replaces: z
+          .array(
+            z.object({
+              id: z.string().max(200),
+              name: z.string().max(200).optional(),
+              slots: z.array(slotSchema).min(1).max(4),
+            }),
+          )
+          .max(20)
+          .optional(),
       }),
     )
     .max(200)

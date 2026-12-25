@@ -71,6 +71,7 @@ export function ModelsSection({
   onSetSlotMembership,
   onSetReasoning,
   onSetSpeed,
+  onUseInPlaceOf,
   onResetSlots,
   onSetDecisions,
   onSetDecisionKey,
@@ -101,6 +102,7 @@ export function ModelsSection({
    */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  onUseInPlaceOf?: (key: string, olderKey: string) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
   onResetSlots: () => void;
   /** The row, never a key. */
@@ -271,6 +273,7 @@ export function ModelsSection({
             onSetSlotMembership={onSetSlotMembership}
             onSetReasoning={onSetReasoning}
             onSetSpeed={onSetSpeed}
+            onUseInPlaceOf={onUseInPlaceOf}
           />
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <Button

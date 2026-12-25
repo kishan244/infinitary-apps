@@ -9049,6 +9049,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Usuń tylko z poziomu %1$s</string>
     <string name="settingsLevelsTurnOff">Odepnij</string>
     <string name="settingsLevelsTurnOffLabel">Odepnij model %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Użyj zamiast %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">Nie udało się użyć modelu %1$s zamiast %2$s. Spróbuj ponownie.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Użyj modelu %1$s zamiast %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Przejmuje: %1$s od %3$s, który je opuszcza. Zapisane wybory rozumowania przechodzą tam, gdzie %2$s je oferuje.</string>
     <string name="settingsLevelsUsedAt">Obsługuje: %1$s.</string>
     <string name="settingsLevelsUsedNone">Nieużywany. Nigdy nie jest wybierany samoczynnie.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -10193,6 +10197,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Sprawdzono przed chwilą jako Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Sprawdzanie się nie powiodło. Ponowi się samo, później.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Nie sprawdzono: %1$s nie jest zainstalowany na tym komputerze.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">Model %2$s obsługuje teraz: %1$s zamiast %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Nowy: %1$s – nie jest używany, dopóki nie przydzielisz mu poziomu.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Nowy: %2$s – obsługuje: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">Brak nowych modeli.</string>
@@ -11858,6 +11863,7 @@
     <string name="viewReturnPasteSend">Wyślij na komputer %1$s</string>
     <string name="viewSecretsUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby zarządzać Sekretami stąd.</string>
     <string name="viewSignInAnotherUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby stąd przełączać konto Google innego komputera.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim użyjesz tutaj nowego modelu zamiast starszego.</string>
     <string name="viewWorkAppPlace">Ten komputer nie może wykonywać pracy dla komputera %1$s: Infinitary otwiera się z obrazu dysku lub z folderu pobranych plików. Przenieś aplikację do folderu Aplikacje, otwórz ją stamtąd, a potem spróbuj ponownie.</string>
     <string name="viewWorkBackgroundOff">Ten komputer nie może wykonywać pracy dla komputera %1$s: Infinitary nie ma pozwolenia na działanie w tle. Na Macu włącz je w Ustawieniach systemowych › Ogólne › Rzeczy otwierane podczas logowania, a potem spróbuj ponownie.</string>
     <string name="viewWorkFolded">Nie ma tu nowej pracy</string>

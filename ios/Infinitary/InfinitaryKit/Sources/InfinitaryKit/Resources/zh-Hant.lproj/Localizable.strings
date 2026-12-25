@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "只從 %1$@ 移除";
 "settingsLevelsTurnOff" = "取消釘選";
 "settingsLevelsTurnOffLabel" = "取消釘選 %1$@";
+"settingsLevelsUseInPlaceOf" = "取代 %1$@ 使用";
+"settingsLevelsUseInPlaceOfFailed" = "無法用 %1$@ 取代 %2$@。請再試一次。";
+"settingsLevelsUseInPlaceOfLabel" = "用 %1$@ 取代 %2$@";
+"settingsLevelsUseInPlaceOfNote" = "接手 %3$@ 的%1$@，%3$@ 隨即退出。已儲存的推理選擇會轉到 %2$@ 支援的等級。";
 "settingsLevelsUsedAt" = "處理%1$@。";
 "settingsLevelsUsedNone" = "未使用。它不會單獨被選中。";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "剛剛以 Claude Code %1$@ 檢查";
 "settingsSubscriptionsModelCheckFailed" = "檢查失敗。稍後會自動重試。";
 "settingsSubscriptionsModelCheckMissing" = "未檢查：這台電腦上未安裝 %1$@。";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ 現在取代 %3$@ 處理%1$@。";
 "settingsSubscriptionsModelCheckNewNotInUse" = "新加入：%1$@ - 在你為它指定等級之前不會使用。";
 "settingsSubscriptionsModelCheckNewUsedAt" = "新加入：%2$@ - 處理%1$@。";
 "settingsSubscriptionsModelCheckNoNew" = "沒有新模型。";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "傳送到 %1$@";
 "viewSecretsUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡管理機密。";
 "viewSignInAnotherUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。";
+"viewUseInPlaceOfUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在這裡用新模型取代舊模型。";
 "viewWorkAppPlace" = "這台電腦無法為 %1$@ 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。";
 "viewWorkBackgroundOff" = "這台電腦無法為 %1$@ 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。";
 "viewWorkFolded" = "這裡不接新工作";

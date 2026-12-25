@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "الإزالة من %1$@ فقط";
 "settingsLevelsTurnOff" = "إلغاء التثبيت";
 "settingsLevelsTurnOffLabel" = "إلغاء تثبيت %1$@";
+"settingsLevelsUseInPlaceOf" = "استخدمه بدل %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "تعذّر استخدام %1$@ بدل %2$@. حاول مرة أخرى.";
+"settingsLevelsUseInPlaceOfLabel" = "استخدام %1$@ بدل %2$@";
+"settingsLevelsUseInPlaceOfNote" = "يتولى %1$@ من %3$@، الذي يتركها. تنتقل خيارات الاستدلال المحفوظة إلى حيث يقدّمها %2$@.";
 "settingsLevelsUsedAt" = "يتولى %1$@.";
 "settingsLevelsUsedNone" = "غير مستخدم. لا يُختار أبدًا من تلقاء نفسه.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "تم التحقق الآن بصفته Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "فشل التحقق. سيُعاد تلقائيًا لاحقًا.";
 "settingsSubscriptionsModelCheckMissing" = "لم يتم التحقق: %1$@ غير مثبّت على هذا الكمبيوتر.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ يتولى الآن %1$@ بدل %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "جديد: %1$@ - لا يُستخدم حتى تمنحه مستوى.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "جديد: %2$@ - يتولى %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "لا توجد نماذج جديدة.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "إرسال إلى %1$@";
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
+"viewUseInPlaceOfUpdateThere" = "حدّث Infinitary على %1$@ قبل استخدام نموذج جديد بدل نموذج أقدم هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "لا عمل جديد هنا";

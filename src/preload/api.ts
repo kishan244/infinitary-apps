@@ -759,6 +759,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:models:slots:set", () =>
           invoke("inf:models:slots:set", key, slot, on),
         ),
+      useInPlaceOf: (key, olderKey) =>
+        readableRequest("inf:models:use-in-place-of", () =>
+          invoke("inf:models:use-in-place-of", key, olderKey),
+        ),
       setSpeed: (key, speed) =>
         readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
       setReasoning: (key, slot, level) =>

@@ -46,6 +46,7 @@
   "viewReturnPasteSend": "Enviar para {mac}",
   "viewSecretsUpdateThere": "Atualize o Infinitary em {mac} para gerenciar Segredos daqui.",
   "viewSignInAnotherUpdateThere": "Atualize o Infinitary em {mac} para trocar daqui a conta do Google de outro computador.",
+  "viewUseInPlaceOfUpdateThere": "Atualize o Infinitary em {mac} antes de usar aqui um modelo novo no lugar de um mais antigo.",
   "viewWorkAppPlace": "Este computador não pode fazer trabalho para {home}: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.",
   "viewWorkBackgroundOff": "Este computador não pode fazer trabalho para {home}: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.",
   "viewWorkFolded": "Sem trabalho novo aqui",

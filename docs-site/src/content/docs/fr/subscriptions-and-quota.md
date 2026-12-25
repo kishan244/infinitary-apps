@@ -191,6 +191,11 @@ Pour un compte Claude, elle indique la version de Claude Code qui a répondu.
 Pour tout compte, elle nomme chaque modèle nouveau sur le tableau des modèles et où il se trouve, ou indique qu’il n’y a aucun nouveau modèle.
 Un compte connecté sur un autre de vos ordinateurs qui exécute du travail propose la même option sous le nom de cet ordinateur, et la vérification se fait sur cet ordinateur.
 Si l’Infinitary de cet ordinateur est plus ancien, l’option vous demande d’abord de mettre Infinitary à jour là-bas.
+Quand un nouveau modèle a une version plus ancienne de la même famille dans un ou plusieurs niveaux, le tableau des modèles propose **Utiliser à la place de** avec le nom de cette version, comme **Utiliser à la place de Claude Opus 5.5**, près du nouveau modèle, dans son panneau et sur la ligne de vérification du compte.
+Un clic met le nouveau modèle dans chacun de ces niveaux et retire l’ancien.
+Le raisonnement enregistré de chaque niveau suit là où le nouveau modèle le propose.
+Rien ne bouge avant votre clic, et vous pouvez aussi le demander à votre second.
+Le modèle propre à votre second garde son propre sélecteur.
 
 ## Vitesse de l’équipage {#crew-speed}
 

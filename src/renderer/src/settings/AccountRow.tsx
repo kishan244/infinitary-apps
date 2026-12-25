@@ -23,7 +23,7 @@ import {
 } from "./AllowanceReaderSheet";
 import { groupRowView } from "./accountRows";
 import { BudgetLine, BudgetSheet, budgetItem, useBudgetSheet } from "./BudgetSheet";
-import type { ModelCheckLine } from "./modelChecks";
+import { type ModelCheckLine, useInPlaceOfFromCheck } from "./modelChecks";
 import { OneActiveStop } from "./OneActiveStop";
 import { type OneActiveSeat, oneActiveCaption, railUnder, saysNotActive } from "./oneActiveGroup";
 import { CREDITS_SITE, CREW_PREFERRED_MARK, SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
@@ -686,6 +686,21 @@ export function AccountRow({
               {modelCheck.details?.map((detail) => (
                 <div key={detail} className="fm-subs-model-check-detail">
                   {detail}
+                </div>
+              ))}
+              {modelCheck.offers?.map((offer) => (
+                <div key={offer.olderKey + offer.key} className="fm-subs-model-check-detail">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={m.settingsLevelsUseInPlaceOfLabel({
+                      model: offer.model,
+                      older: offer.older,
+                    })}
+                    onClick={() => void useInPlaceOfFromCheck(account.id, offer)}
+                  >
+                    {m.settingsLevelsUseInPlaceOf({ older: offer.older })}
+                  </Button>
                 </div>
               ))}
             </>

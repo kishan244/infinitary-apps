@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "%1$@에서만 빼기";
 "settingsLevelsTurnOff" = "고정 해제";
 "settingsLevelsTurnOffLabel" = "%1$@ 고정 해제";
+"settingsLevelsUseInPlaceOf" = "%1$@ 대신 사용";
+"settingsLevelsUseInPlaceOfFailed" = "%1$@을(를) %2$@ 대신 사용하지 못했습니다. 다시 시도하세요.";
+"settingsLevelsUseInPlaceOfLabel" = "%1$@을(를) %2$@ 대신 사용";
+"settingsLevelsUseInPlaceOfNote" = "%3$@에서 %1$@을 넘겨받고, %3$@은(는) 그 수준에서 빠집니다. 저장된 추론 선택은 %2$@이(가) 지원하는 곳으로 옮겨집니다.";
 "settingsLevelsUsedAt" = "%1$@을 담당합니다.";
 "settingsLevelsUsedNone" = "사용 안 함. 저절로 선택되는 일은 없어요.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8386,6 +8390,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "방금 Claude Code %1$@(으)로 확인함";
 "settingsSubscriptionsModelCheckFailed" = "확인에 실패했습니다. 나중에 자동으로 다시 확인합니다.";
 "settingsSubscriptionsModelCheckMissing" = "확인하지 못함: 이 컴퓨터에 %1$@이(가) 설치되어 있지 않습니다.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@이(가) 이제 %3$@ 대신 %1$@을 담당합니다.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "새 모델: %1$@ - 수준을 정해 주기 전까지는 사용되지 않아요.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "새 모델: %2$@ - %1$@을 담당합니다.";
 "settingsSubscriptionsModelCheckNoNew" = "새 모델이 없습니다.";
@@ -9715,6 +9720,7 @@
 "viewReturnPasteSend" = "%1$@(으)로 보내기";
 "viewSecretsUpdateThere" = "여기서 비밀 정보를 관리하려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewSignInAnotherUpdateThere" = "여기서 다른 컴퓨터의 Google 계정을 바꾸려면 %1$@의 Infinitary를 업데이트하세요.";
+"viewUseInPlaceOfUpdateThere" = "여기서 새 모델을 이전 모델 대신 사용하려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewWorkAppPlace" = "이 컴퓨터는 %1$@의 작업을 실행할 수 없어요. Infinitary가 디스크 이미지나 다운로드 폴더에서 열려 있어요. 응용 프로그램 폴더로 옮기고 거기서 연 다음 다시 시도하세요.";
 "viewWorkBackgroundOff" = "이 컴퓨터는 %1$@의 작업을 실행할 수 없어요. Infinitary가 백그라운드에서 실행되도록 허용되지 않았어요. Mac에서는 시스템 설정 › 일반 › 로그인 항목에서 켠 다음 다시 시도하세요.";
 "viewWorkFolded" = "여기서는 새 작업을 받지 않음";

@@ -1128,6 +1128,7 @@ export type PanelChangeSetting =
   | "crew-slots"
   | "crew-slots-reset"
   | "crew-speed"
+  | "crew-use-in-place-of"
   | "custom-connection-file"
   | "decision-model"
   | "decision-use-off"

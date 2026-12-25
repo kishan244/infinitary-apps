@@ -7650,6 +7650,10 @@ settingsLevelsRemoveAllNone
 settingsLevelsRemoveFromLevelOnly	level	
 settingsLevelsTurnOff		
 settingsLevelsTurnOffLabel	model	
+settingsLevelsUseInPlaceOf	older	
+settingsLevelsUseInPlaceOfFailed	model,older	
+settingsLevelsUseInPlaceOfLabel	model,older	
+settingsLevelsUseInPlaceOfNote	levels,model,older	
 settingsLevelsUsedAt	levels	
 settingsLevelsUsedNone		
 settingsLiveVoiceAbout	moves,price	
@@ -8684,6 +8688,7 @@ settingsSubscriptionsModelCheckDoneAsked	version
 settingsSubscriptionsModelCheckDoneClaude	version	
 settingsSubscriptionsModelCheckFailed		
 settingsSubscriptionsModelCheckMissing	provider	
+settingsSubscriptionsModelCheckMoved	levels,model,older	
 settingsSubscriptionsModelCheckNewNotInUse	model	
 settingsSubscriptionsModelCheckNewUsedAt	levels,model	
 settingsSubscriptionsModelCheckNoNew		
@@ -10069,6 +10074,7 @@ viewReturnPasteRefused
 viewReturnPasteSend	mac	
 viewSecretsUpdateThere	mac	
 viewSignInAnotherUpdateThere	mac	
+viewUseInPlaceOfUpdateThere	mac	
 viewWorkAppPlace	home	
 viewWorkBackgroundOff	home	
 viewWorkFolded		

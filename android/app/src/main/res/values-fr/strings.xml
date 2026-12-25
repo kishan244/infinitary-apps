@@ -8770,6 +8770,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Retirer seulement de %1$s</string>
     <string name="settingsLevelsTurnOff">Désépingler</string>
     <string name="settingsLevelsTurnOffLabel">Désépingler %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Utiliser à la place de %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">Impossible d\'utiliser %1$s à la place de %2$s. Réessayez.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Utiliser %1$s à la place de %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Prend en charge %1$s à la place de %3$s, qui les quitte. Le raisonnement enregistré suit là où %2$s le propose.</string>
     <string name="settingsLevelsUsedAt">Prend en charge %1$s.</string>
     <string name="settingsLevelsUsedNone">Inutilisé. Il n’est jamais choisi de lui-même.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9892,6 +9896,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Vérifié à l’instant en tant que Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">La vérification a échoué. Elle sera relancée automatiquement plus tard.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Non vérifié : %1$s n’est pas installé sur cet ordinateur.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s prend désormais en charge %1$s à la place de %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Nouveau : %1$s – inutilisé tant que vous ne lui donnez pas de niveau.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Nouveau : %2$s – prend en charge %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">Aucun nouveau modèle.</string>
@@ -11501,6 +11506,7 @@
     <string name="viewReturnPasteSend">Envoyer à %1$s</string>
     <string name="viewSecretsUpdateThere">Mettez Infinitary à jour sur %1$s pour gérer Secrets d’ici.</string>
     <string name="viewSignInAnotherUpdateThere">Mettez Infinitary à jour sur %1$s pour changer d’ici le compte Google d’un autre ordinateur.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Mettez Infinitary à jour sur %1$s avant d\'utiliser ici un nouveau modèle à la place d\'un plus ancien.</string>
     <string name="viewWorkAppPlace">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.</string>
     <string name="viewWorkBackgroundOff">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.</string>
     <string name="viewWorkFolded">Pas de nouveau travail ici</string>

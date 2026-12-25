@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { Button, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
+import { focusWithRing } from "../design/focus";
 import { useRestLabelWith } from "../design/core/restLabel";
 import {
   alwaysUseBanner,
@@ -26,6 +27,7 @@ import {
 import { MODELS_WORDS, removeFromLevelOnly } from "./modelsWords";
 import { ReasoningControl } from "./ReasoningControl";
 import { SpeedControl } from "./SpeedControl";
+import { UseInPlaceOf } from "./UseInPlaceOf";
 import "./models.css";
 
 /**
@@ -195,6 +197,7 @@ export function ModelLevels({
   onSetSlotMembership,
   onSetReasoning,
   onSetSpeed,
+  onUseInPlaceOf,
 }: {
   models: SlotModelView[];
   byName: SlotModelView[];
@@ -206,6 +209,8 @@ export function ModelLevels({
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
+  /** Moves a new model into the levels an older version of its family leaves. */
+  onUseInPlaceOf?: (key: string, olderKey: string) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [addingTo, setAddingTo] = useState<Slot | null>(null);
@@ -238,6 +243,30 @@ export function ModelLevels({
       )
       ?.focus();
   }, [selectedKey]);
+  // "Use in place of" takes its button away with the offer, so focus goes to
+  // the model's pill, where the person's place on the board stays.
+  const refocus = useRef<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the board redraws after a move
+  useEffect(() => {
+    const key = refocus.current;
+    if (!key) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.isConnected) return;
+    const name = document.querySelector<HTMLElement>(
+      `[data-models-board] [data-model-row="${CSS.escape(key)}"] > .fm-models-chip-name`,
+    );
+    if (!name) return;
+    refocus.current = null;
+    focusWithRing(name);
+  }, [models]);
+  const useInPlaceOf = onUseInPlaceOf
+    ? async (key: string, olderKey: string) => {
+        refocus.current = key;
+        const saved = await onUseInPlaceOf(key, olderKey);
+        if (!saved) refocus.current = null;
+        return saved;
+      }
+    : undefined;
   const dragged = drag ? models.find((model) => offeringKey(model) === drag.key) : undefined;
   const inLevel = (slot: Slot) => models.filter((model) => model.slots.includes(slot));
   const notInUse = models.filter((model) => model.slots.length === 0);
@@ -526,6 +555,7 @@ export function ModelLevels({
             <div key={offeringKey(model)} className="fm-models-reasoning-row">
               {pill(model, slot)}
               <ReasoningControl model={model} slot={slot} onSave={onSetReasoning} />
+              <UseInPlaceOf model={model} onUse={useInPlaceOf} layout="pill" />
             </div>
           ))}
           {rows.length === 0 && !plan && (
@@ -652,6 +682,7 @@ export function ModelLevels({
           })}
         </fieldset>
         <SpeedControl model={model} onSave={onSetSpeed} />
+        <UseInPlaceOf model={model} onUse={useInPlaceOf} layout="panel" />
         <div className="fm-models-panel-row">
           <div>
             <span>
@@ -735,7 +766,16 @@ export function ModelLevels({
               <span className="fm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
             </div>
             <div className="fm-models-chips">
-              {notInUse.map((model) => pill(model, "off"))}
+              {notInUse.map((model) =>
+                model.replaces?.length ? (
+                  <div key={offeringKey(model)} className="fm-models-reasoning-row">
+                    {pill(model, "off")}
+                    <UseInPlaceOf model={model} onUse={useInPlaceOf} layout="pill" />
+                  </div>
+                ) : (
+                  pill(model, "off")
+                ),
+              )}
               {notInUse.length === 0 && !offPlan && (
                 <span className="fm-models-hint">
                   {/* Unlisted models are in no level either, so never claim all are placed. */}

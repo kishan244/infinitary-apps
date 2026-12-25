@@ -14,6 +14,7 @@ import {
   checkModels,
   computerModelCheck,
   offersModelCheck,
+  useInPlaceOfFromCheck,
   useModelChecks,
 } from "./modelChecks";
 
@@ -244,5 +245,89 @@ describe("the line a check leaves under its row", () => {
       outcome: "refused",
       text: "The check failed. It tries again on its own later.",
     });
+  });
+});
+
+// Intent: issue 1367 ("Option to automatically follow the latest model version per
+// tier"): the account's check line carries the same one-click move the Models board has,
+// and says which levels moved or why nothing did.
+describe("Use in place of on the check line", () => {
+  const check = vi.fn<(accountId: string) => Promise<ModelCheck>>();
+  const useInPlaceOf = vi.fn<(key: string, olderKey: string) => Promise<unknown>>();
+  const claudeCheck: ModelCheck = {
+    outcome: "checked",
+    list: {
+      client: "claude-code",
+      clientVersion: "2.1.358",
+      newModels: [
+        {
+          id: "claude-opus-5-6",
+          name: "Claude Opus 5.6",
+          slots: [],
+          replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high", "medium"] }],
+        },
+        { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", slots: ["low"] },
+      ],
+    },
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    useModelChecks.setState({ lines: {} });
+    check.mockReset().mockResolvedValue(claudeCheck);
+    useInPlaceOf.mockReset().mockResolvedValue({});
+    vi.stubGlobal("window", { infinitary: { models: { check, useInPlaceOf } } });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  const line = () => {
+    const found = useModelChecks.getState().lines[CLAUDE.id];
+    if (found?.state !== "done") throw new Error("the check line is not done");
+    return found;
+  };
+
+  it("offers each older version a new model could take the levels of, and nothing for a model with none", async () => {
+    await checkModels(CLAUDE);
+    expect(line().offers).toEqual([
+      {
+        key: "anthropic-claude/claude-opus-5-6",
+        olderKey: "anthropic-claude/claude-opus-5-5",
+        model: "Claude Opus 5.6",
+        older: "Claude Opus 5.5",
+        levels: "hard and normal tasks",
+      },
+    ]);
+  });
+
+  it("sends the pair, then says which levels moved and takes the offer off the line", async () => {
+    await checkModels(CLAUDE);
+    const offer = line().offers?.[0];
+    if (!offer) throw new Error("no offer");
+    await useInPlaceOfFromCheck(CLAUDE.id, offer);
+    expect(useInPlaceOf).toHaveBeenCalledWith(
+      "anthropic-claude/claude-opus-5-6",
+      "anthropic-claude/claude-opus-5-5",
+    );
+    expect(line().offers).toBeUndefined();
+    expect(line().details).toContain(
+      "Claude Opus 5.6 now takes hard and normal tasks from Claude Opus 5.5.",
+    );
+    // The line still goes a minute after the move, not a minute after the check.
+    vi.advanceTimersByTime(CHECK_LINE_SHOWN_MS);
+    expect(useModelChecks.getState().lines[CLAUDE.id]).toBeUndefined();
+  });
+
+  it("says why when the board refused the pair, in the refusal's own words", async () => {
+    await checkModels(CLAUDE);
+    const offer = line().offers?.[0];
+    if (!offer) throw new Error("no offer");
+    useInPlaceOf.mockRejectedValueOnce(new Error("Reopen Settings to try again."));
+    await useInPlaceOfFromCheck(CLAUDE.id, offer);
+    expect(line().details).toContain("Reopen Settings to try again.");
+    expect(line().offers).toBeUndefined();
   });
 });

@@ -191,6 +191,11 @@ En una cuenta de Claude, dice la versión de Claude Code que respondió.
 En cualquier cuenta, nombra cada modelo nuevo en el tablero de modelos y dónde está, o dice que no hay modelos nuevos.
 Una cuenta con sesión iniciada en otra de tus computadoras que ejecuta trabajo ofrece la misma opción bajo el nombre de esa computadora, y la comprobación se hace en esa computadora.
 Si el Infinitary de esa computadora es más antiguo, la opción dice que primero actualices Infinitary allí.
+Cuando un modelo nuevo tiene una versión anterior de la misma familia en uno o más niveles, el tablero de modelos ofrece **Usar en lugar de** con el nombre de esa versión, como **Usar en lugar de Claude Opus 5.5**, junto al modelo nuevo, en su panel y en la línea de revisión de la cuenta.
+Un clic pone el modelo nuevo en cada uno de esos niveles y quita el anterior.
+La opción de razonamiento guardada de cada nivel se mueve con él donde el modelo nuevo la ofrece.
+Nada se mueve hasta que haces clic, y también puedes pedírselo a tu primer oficial.
+El modelo propio de tu primer oficial conserva su propio selector.
 
 ## Velocidad de la tripulación {#crew-speed}
 

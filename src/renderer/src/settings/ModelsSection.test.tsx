@@ -704,3 +704,83 @@ describe("ModelsSection - a decisions error with the group not drawn", () => {
     ]);
   });
 });
+
+// Intent: issue 1367 ("Option to automatically follow the latest model version per
+// tier"): a new model whose older version sits in a level shows "Use in place of" with the
+// older model's name, beside its pill and in its panel; a model with nothing to take over
+// shows none.
+describe("ModelsSection - Use in place of", () => {
+  const board: ModelSlotsView = {
+    models: [
+      {
+        provider: "anthropic-claude",
+        providerLabel: "Claude",
+        id: "claude-opus-5-6",
+        label: "Claude Opus 5.6",
+        slots: [],
+        isNew: true,
+        replaces: [{ id: "claude-opus-5-5", label: "Claude Opus 5.5", slots: ["high", "medium"] }],
+      },
+      {
+        provider: "anthropic-claude",
+        providerLabel: "Claude",
+        id: "claude-opus-5-5",
+        label: "Claude Opus 5.5",
+        slots: ["high", "medium"],
+      },
+      {
+        provider: "anthropic-claude",
+        providerLabel: "Claude",
+        id: "claude-haiku-5-5",
+        label: "Claude Haiku 5.5",
+        slots: ["low"],
+      },
+    ],
+    byName: [],
+    usingDefaults: false,
+  };
+
+  const renderWith = (slots: ModelSlotsView) =>
+    renderToStaticMarkup(
+      <ModelsSection
+        saving={false}
+        slots={slots}
+        routing={ROUTING}
+        decisions={DECISIONS}
+        open
+        onToggle={() => {}}
+        accountsKey=""
+        focusAccountId={null}
+        onFocused={() => {}}
+        onSaveRouting={() => {}}
+        onSetSlotMembership={() => Promise.resolve(true)}
+        onUseInPlaceOf={() => Promise.resolve(true)}
+        onResetSlots={() => {}}
+        onSetDecisions={() => {}}
+        onSetDecisionKey={() => Promise.resolve(true)}
+        onRemoveDecisionKey={() => {}}
+        onSetDecisionUse={() => {}}
+      />,
+    );
+
+  it("names the older model on one button beside the new model's pill in Not in use", () => {
+    const html = renderWith(board);
+    const buttons =
+      html.match(/<button[^>]*data-use-in-place-of="[^"]*"[^>]*>[^<]*<\/button>/g) ?? [];
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toContain('data-use-in-place-of="anthropic-claude/claude-opus-5-5"');
+    expect(buttons[0]).toContain('aria-label="Use Claude Opus 5.6 in place of Claude Opus 5.5"');
+    expect(buttons[0]).toContain(">Use in place of Claude Opus 5.5<");
+    expect(html.indexOf("data-use-in-place-of")).toBeGreaterThan(
+      html.indexOf('data-slot-group="off"'),
+    );
+  });
+
+  it("shows none on a model with no older version in a level", () => {
+    const html = renderWith({
+      ...board,
+      models: board.models.map(({ replaces: _replaces, ...row }) => row),
+    });
+    expect(html).not.toContain("data-use-in-place-of");
+  });
+});

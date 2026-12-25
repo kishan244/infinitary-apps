@@ -40,6 +40,24 @@ export function compareVersions(a: readonly number[], b: readonly number[]): num
   return 0;
 }
 
+/**
+ * Whether `olderId` is an earlier generation of `newerId`'s own line: the same
+ * id around the version and a lower version, so claude-opus-5-5 is older than
+ * claude-opus-5-6 while claude-sonnet-5-5 and gpt-6-luna are no generation of
+ * either. An id with no version has no generations. The caller pairs ids of
+ * one provider, since the same id on two providers is two offerings.
+ */
+export function isOlderGeneration(newerId: string, olderId: string): boolean {
+  const newer = modelLine(newerId);
+  const older = modelLine(olderId);
+  return (
+    newer.version.length > 0 &&
+    older.version.length > 0 &&
+    newer.line === older.line &&
+    compareVersions(newer.version, older.version) > 0
+  );
+}
+
 /** The newest served generation of one family, as the id that gets the row. */
 export type FamilyHead = {
   /** The family's name - the line for `every`, or the id an `ids` table names. */

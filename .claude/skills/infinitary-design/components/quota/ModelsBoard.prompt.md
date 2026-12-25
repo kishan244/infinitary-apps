@@ -39,6 +39,12 @@ Where a control sits says how far it reaches (captain's pick from the three-way 
   Muted text beside the menu gives the provider's own cost line and says that the first mate and Decisions stay Standard.
   A refused save keeps the previous choice, shows an inline explanation, and returns keyboard focus to the menu.
   Existing level controls do not need a scope label; the panel is their scope.
+- **"Use in place of {older model}" moves a new model into an older version's levels.**
+  A model with the `new` mark whose family has an older version in a level carries a ghost small `Button` of that name beside its pill in each level and in Not in use, a secondary one in a row of its own in the model panel, under the speed menu, with a muted line saying which levels it takes and that the older version leaves them, and a ghost one under the account's check line.
+  One click puts the new model in every level the older one sits in and takes the older one out, each level's saved reasoning choice moving where the new model offers it; nothing moves without the click, and the model's `new` mark ends with the move.
+  A model that replaces two older versions carries one button each; a pair that went stale is refused and the board shows what stands.
+  The button takes the offer away, so focus goes to the model's pill.
+  Pins, a task's own model and the first mate's own model never change.
 - **A pinned model** puts one banner above the lanes, with the first two pins named in order and a ghost "Unpin" for the first.
   The copy says Infinitary tries them unless you name a model for the task.
 - The Models disclosure explains automatic choice even while closed.

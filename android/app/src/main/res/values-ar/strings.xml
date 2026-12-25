@@ -9607,6 +9607,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">الإزالة من %1$s فقط</string>
     <string name="settingsLevelsTurnOff">إلغاء التثبيت</string>
     <string name="settingsLevelsTurnOffLabel">إلغاء تثبيت %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">استخدمه بدل %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">تعذّر استخدام %1$s بدل %2$s. حاول مرة أخرى.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">استخدام %1$s بدل %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">يتولى %1$s من %3$s، الذي يتركها. تنتقل خيارات الاستدلال المحفوظة إلى حيث يقدّمها %2$s.</string>
     <string name="settingsLevelsUsedAt">يتولى %1$s.</string>
     <string name="settingsLevelsUsedNone">غير مستخدم. لا يُختار أبدًا من تلقاء نفسه.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -10795,6 +10799,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">تم التحقق الآن بصفته Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">فشل التحقق. سيُعاد تلقائيًا لاحقًا.</string>
     <string name="settingsSubscriptionsModelCheckMissing">لم يتم التحقق: %1$s غير مثبّت على هذا الكمبيوتر.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s يتولى الآن %1$s بدل %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">جديد: %1$s - لا يُستخدم حتى تمنحه مستوى.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">جديد: %2$s - يتولى %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">لا توجد نماذج جديدة.</string>
@@ -12572,6 +12577,7 @@
     <string name="viewReturnPasteSend">إرسال إلى %1$s</string>
     <string name="viewSecretsUpdateThere">حدّث Infinitary على %1$s لإدارة الأسرار من هنا.</string>
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
+    <string name="viewUseInPlaceOfUpdateThere">حدّث Infinitary على %1$s قبل استخدام نموذج جديد بدل نموذج أقدم هنا.</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">لا عمل جديد هنا</string>

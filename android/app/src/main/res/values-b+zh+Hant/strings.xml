@@ -8212,6 +8212,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">只從 %1$s 移除</string>
     <string name="settingsLevelsTurnOff">取消釘選</string>
     <string name="settingsLevelsTurnOffLabel">取消釘選 %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">取代 %1$s 使用</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">無法用 %1$s 取代 %2$s。請再試一次。</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">用 %1$s 取代 %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">接手 %3$s 的%1$s，%3$s 隨即退出。已儲存的推理選擇會轉到 %2$s 支援的等級。</string>
     <string name="settingsLevelsUsedAt">處理%1$s。</string>
     <string name="settingsLevelsUsedNone">未使用。它不會單獨被選中。</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9290,6 +9294,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">剛剛以 Claude Code %1$s 檢查</string>
     <string name="settingsSubscriptionsModelCheckFailed">檢查失敗。稍後會自動重試。</string>
     <string name="settingsSubscriptionsModelCheckMissing">未檢查：這台電腦上未安裝 %1$s。</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s 現在取代 %3$s 處理%1$s。</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">新加入：%1$s - 在你為它指定等級之前不會使用。</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">新加入：%2$s - 處理%1$s。</string>
     <string name="settingsSubscriptionsModelCheckNoNew">沒有新模型。</string>
@@ -10787,6 +10792,7 @@
     <string name="viewReturnPasteSend">傳送到 %1$s</string>
     <string name="viewSecretsUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡管理機密。</string>
     <string name="viewSignInAnotherUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。</string>
+    <string name="viewUseInPlaceOfUpdateThere">請先更新 %1$s 上的 Infinitary，才能在這裡用新模型取代舊模型。</string>
     <string name="viewWorkAppPlace">這台電腦無法為 %1$s 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。</string>
     <string name="viewWorkBackgroundOff">這台電腦無法為 %1$s 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。</string>
     <string name="viewWorkFolded">這裡不接新工作</string>

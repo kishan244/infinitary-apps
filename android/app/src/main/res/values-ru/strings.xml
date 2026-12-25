@@ -9049,6 +9049,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Убрать только отсюда (%1$s)</string>
     <string name="settingsLevelsTurnOff">Открепить</string>
     <string name="settingsLevelsTurnOffLabel">Открепить %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Использовать вместо %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">Не удалось использовать модель %1$s вместо %2$s. Попробуйте ещё раз.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Использовать модель %1$s вместо %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Берёт %1$s у модели %3$s, которая их оставляет. Сохранённые настройки рассуждений переходят туда, где их предлагает %2$s.</string>
     <string name="settingsLevelsUsedAt">Берёт %1$s.</string>
     <string name="settingsLevelsUsedNone">Не используется. Сама никогда не выбирается.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -10193,6 +10197,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Проверено только что как Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Проверка не удалась. Позже она повторится сама.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Не проверено: провайдер %1$s не установлен на этом компьютере.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">Модель %2$s теперь берёт %1$s вместо %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Новая: %1$s — не используется, пока вы не дадите ей уровень.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Новая: %2$s — берёт %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">Новых моделей нет.</string>
@@ -11858,6 +11863,7 @@
     <string name="viewReturnPasteSend">Отправить на компьютер %1$s</string>
     <string name="viewSecretsUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы управлять Секретами отсюда.</string>
     <string name="viewSignInAnotherUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы отсюда менять аккаунт Google другого компьютера.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы использовать здесь новую модель вместо старой.</string>
     <string name="viewWorkAppPlace">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.</string>
     <string name="viewWorkBackgroundOff">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.</string>
     <string name="viewWorkFolded">Новая работа здесь не принимается</string>

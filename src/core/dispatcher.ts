@@ -1280,6 +1280,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.slots.view();
     },
 
+    "inf:models:use-in-place-of": (key, olderKey) => {
+      services.slots.useInPlaceOf(key, olderKey);
+      emit("inf:models:changed", { ok: true });
+      return services.slots.view();
+    },
+
     "inf:models:speed:set": (key, speed) => {
       services.slots.setSpeed(key, speed);
       emit("inf:models:changed", { ok: true });

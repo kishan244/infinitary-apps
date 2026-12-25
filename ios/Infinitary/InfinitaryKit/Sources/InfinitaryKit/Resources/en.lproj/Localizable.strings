@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Remove from %1$@ only";
 "settingsLevelsTurnOff" = "Unpin";
 "settingsLevelsTurnOffLabel" = "Unpin %1$@";
+"settingsLevelsUseInPlaceOf" = "Use in place of %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Could not use %1$@ in place of %2$@. Try again.";
+"settingsLevelsUseInPlaceOfLabel" = "Use %1$@ in place of %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Takes %1$@ from %3$@, which leaves them. Saved reasoning choices move where %2$@ offers them.";
 "settingsLevelsUsedAt" = "Takes %1$@.";
 "settingsLevelsUsedNone" = "Not in use. It is never picked on its own.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Checked just now as Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "The check failed. It tries again on its own later.";
 "settingsSubscriptionsModelCheckMissing" = "Not checked: %1$@ isn't installed on this computer.";
+"settingsSubscriptionsModelCheckMoved" = "%2$@ now takes %1$@ from %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "New: %1$@ - not in use until you give it a level.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "New: %2$@ - it takes %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "No new models.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Send to %1$@";
 "viewSecretsUpdateThere" = "Update Infinitary on %1$@ to manage Secrets from here.";
 "viewSignInAnotherUpdateThere" = "Update Infinitary on %1$@ to switch another computer's Google account from here.";
+"viewUseInPlaceOfUpdateThere" = "Update Infinitary on %1$@ before using a new model in place of an older one here.";
 "viewWorkAppPlace" = "This computer cannot run work for %1$@: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.";
 "viewWorkBackgroundOff" = "This computer cannot run work for %1$@: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.";
 "viewWorkFolded" = "No new work here";

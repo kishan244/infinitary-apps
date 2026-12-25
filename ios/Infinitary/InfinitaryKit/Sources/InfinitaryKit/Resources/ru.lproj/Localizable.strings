@@ -7372,6 +7372,10 @@
 "settingsLevelsRemoveFromLevelOnly" = "Убрать только отсюда (%1$@)";
 "settingsLevelsTurnOff" = "Открепить";
 "settingsLevelsTurnOffLabel" = "Открепить %1$@";
+"settingsLevelsUseInPlaceOf" = "Использовать вместо %1$@";
+"settingsLevelsUseInPlaceOfFailed" = "Не удалось использовать модель %1$@ вместо %2$@. Попробуйте ещё раз.";
+"settingsLevelsUseInPlaceOfLabel" = "Использовать модель %1$@ вместо %2$@";
+"settingsLevelsUseInPlaceOfNote" = "Берёт %1$@ у модели %3$@, которая их оставляет. Сохранённые настройки рассуждений переходят туда, где их предлагает %2$@.";
 "settingsLevelsUsedAt" = "Берёт %1$@.";
 "settingsLevelsUsedNone" = "Не используется. Сама никогда не выбирается.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
@@ -8384,6 +8388,7 @@
 "settingsSubscriptionsModelCheckDoneClaude" = "Проверено только что как Claude Code %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Проверка не удалась. Позже она повторится сама.";
 "settingsSubscriptionsModelCheckMissing" = "Не проверено: провайдер %1$@ не установлен на этом компьютере.";
+"settingsSubscriptionsModelCheckMoved" = "Модель %2$@ теперь берёт %1$@ вместо %3$@.";
 "settingsSubscriptionsModelCheckNewNotInUse" = "Новая: %1$@ — не используется, пока вы не дадите ей уровень.";
 "settingsSubscriptionsModelCheckNewUsedAt" = "Новая: %2$@ — берёт %1$@.";
 "settingsSubscriptionsModelCheckNoNew" = "Новых моделей нет.";
@@ -9713,6 +9718,7 @@
 "viewReturnPasteSend" = "Отправить на компьютер %1$@";
 "viewSecretsUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы управлять Секретами отсюда.";
 "viewSignInAnotherUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы отсюда менять аккаунт Google другого компьютера.";
+"viewUseInPlaceOfUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы использовать здесь новую модель вместо старой.";
 "viewWorkAppPlace" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.";
 "viewWorkBackgroundOff" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.";
 "viewWorkFolded" = "Новая работа здесь не принимается";

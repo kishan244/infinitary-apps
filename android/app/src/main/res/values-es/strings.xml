@@ -8770,6 +8770,10 @@
     <string name="settingsLevelsRemoveFromLevelOnly">Quitar solo de %1$s</string>
     <string name="settingsLevelsTurnOff">Desfijar</string>
     <string name="settingsLevelsTurnOffLabel">Desfijar %1$s</string>
+    <string name="settingsLevelsUseInPlaceOf">Usar en lugar de %1$s</string>
+    <string name="settingsLevelsUseInPlaceOfFailed">No se pudo usar %1$s en lugar de %2$s. Inténtalo de nuevo.</string>
+    <string name="settingsLevelsUseInPlaceOfLabel">Usar %1$s en lugar de %2$s</string>
+    <string name="settingsLevelsUseInPlaceOfNote">Realiza %1$s en lugar de %3$s, que las deja. Los niveles de razonamiento guardados pasan donde %2$s los ofrece.</string>
     <string name="settingsLevelsUsedAt">Realiza %1$s.</string>
     <string name="settingsLevelsUsedNone">Sin usar. Nunca se elige por sí solo.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
@@ -9892,6 +9896,7 @@
     <string name="settingsSubscriptionsModelCheckDoneClaude">Comprobado ahora mismo como Claude Code %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">La comprobación falló. Se repetirá sola más tarde.</string>
     <string name="settingsSubscriptionsModelCheckMissing">No comprobado: %1$s no está instalado en este ordenador.</string>
+    <string name="settingsSubscriptionsModelCheckMoved">%2$s ahora realiza %1$s en lugar de %3$s.</string>
     <string name="settingsSubscriptionsModelCheckNewNotInUse">Nuevo: %1$s: no se usa hasta que le asignes un nivel.</string>
     <string name="settingsSubscriptionsModelCheckNewUsedAt">Nuevo: %2$s: realiza %1$s.</string>
     <string name="settingsSubscriptionsModelCheckNoNew">No hay modelos nuevos.</string>
@@ -11501,6 +11506,7 @@
     <string name="viewReturnPasteSend">Enviar a %1$s</string>
     <string name="viewSecretsUpdateThere">Actualiza Infinitary en %1$s para gestionar Secretos desde aquí.</string>
     <string name="viewSignInAnotherUpdateThere">Actualiza Infinitary en %1$s para cambiar desde aquí la cuenta de Google de otra computadora.</string>
+    <string name="viewUseInPlaceOfUpdateThere">Actualiza Infinitary en %1$s antes de usar aquí un modelo nuevo en lugar de uno anterior.</string>
     <string name="viewWorkAppPlace">Esta computadora no puede hacer trabajo para %1$s: Infinitary se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo a Aplicaciones, ábrelo desde allí y vuelve a intentarlo.</string>
     <string name="viewWorkBackgroundOff">Esta computadora no puede hacer trabajo para %1$s: Infinitary no tiene permiso para funcionar en segundo plano. En una Mac, actívalo en Configuración del Sistema › General › Ítems de inicio y vuelve a intentarlo.</string>
     <string name="viewWorkFolded">Sin trabajo nuevo aquí</string>

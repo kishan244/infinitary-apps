@@ -169,6 +169,8 @@ Every checked answer also says what the read found (`ModelCheck.list`, INF-12506
 The new models are read after the read is in the lists: the check awaits the model news (`reconcileModelNews`), which marks each arrival, and only then asks the board for its marks (`ModelSlots.newModels`), so the answer never names less than the board shows once it redraws.
 A mark lasts as long as the board's ("The news"), so a model that arrived from an earlier read is still named until its levels change or its week ends.
 An older home's answer carries no new models and names Codex alone, and the row then leaves the new-models line out.
+A new model that can take an older version's levels also shows a **Use in place of** button under the line,
+which sends the same request as the board's ("Use in place of") and then says which levels moved.
 
 A Grok check names no offered model: xAI's list holds every model a key may use, image and video models included, so a model it names that Pi's chat catalog lacks is not one Infinitary is missing.
 
@@ -281,6 +283,45 @@ OpenAI's Codex rate card prices cached input at a twentieth of fresh input and c
   - The first read only records a baseline.
   - An empty answer is never a read.
   - A kept model keeps its slots, so it resumes if it returns.
+
+## Use in place of
+
+A model with the `new` mark whose family has an older version in a level shows **Use in place of {older model}** (issue 1367, "Option to automatically follow the latest model version per tier").
+One click puts the new model in every level the older one sits in and takes the older one out.
+Nothing moves without that click; the arrival's feed line, the `new` mark and the starters stay as they are.
+
+- **Who owns it:**
+  `ModelSlots.view()` is the one reader:
+  a new row carries `replaces`,
+  each older version of the same provider that sits in at least one level (`isOlderGeneration`,
+  `src/shared/modelListing.ts`,
+  the same `modelLine` and `compareVersions` the `newerId` routing rule uses,
+  so a variant with the same version,
+  such as `gpt-6.1-sol` beside `gpt-6-sol`'s older sibling,
+  never counts and a different family never does).
+  `ModelSlots.useInPlaceOf` is the one writer, over `inf:models:use-in-place-of`: it refuses a pair the view does not offer with nothing written, so a click on a board that went stale does nothing.
+- **What moves:** the new model takes the union of its own levels and the older one's, and the older one's assignments are removed.
+  Each moved level's saved reasoning choice moves with it where the new model offers that choice,
+  under the cap each level's reasoning has ("Reasoning in each level");
+  Persistent moves only where the new model offers it.
+  The older model keeps its saved reasoning, so putting it back by hand restores its choices.
+  The `new` mark ends, as for any change to the model's levels.
+  Pins, a task's own model, starters and seeding never change.
+- **Where it shows:**
+  beside the new model's pill in each level and in Not in use,
+  in the panel its name opens,
+  and on the account's check line ("Checking one account now"),
+  whose `newModels` carry `replaces` too.
+  An older home's answer carries none, so its row offers nothing, and a window controlling a home without the `model-use-in-place-of` change says that home needs an update.
+- **Every provider:** the offer follows each provider's own listing, so a Claude, Codex, Grok or Pi model and a model another computer serves (`place`) are offered alike.
+- **The first mate:** `crew-use-in-place-of` (`src/shared/modelMoveActions.ts`) is the asked catalog line for the same request.
+  The board's click and the first mate's act write the same feed line, "Claude Opus 5.6 used in place of Claude Opus 5.5 for hard and normal tasks".
+  The first mate's own model keeps its own picker.
+- **Tests:**
+  `modelSlots.test.ts` owns the offer and the move on real model lists,
+  `core.settingsParity.test.ts` the first mate's act and feed line,
+  `modelChecks.test.ts` the check line,
+  and `tests/e2e/model-lists.spec.ts` the click by keys.
 
 ## The checks
 

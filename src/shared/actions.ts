@@ -55,6 +55,7 @@ import {
   servedUntil,
 } from "./knowledge";
 import { liveVoiceStyleLines } from "./liveVoiceStyleActions";
+import { modelMoveLines } from "./modelMoveActions";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
 import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
@@ -1546,6 +1547,7 @@ const actionLines = {
   ...summaryPointLines,
   ...crewActionsLines,
   ...liveVoiceStyleLines,
+  ...modelMoveLines,
   ...keptFilesLines,
   ...settingsActs,
 } as const satisfies Record<string, ActionLine>;

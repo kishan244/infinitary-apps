@@ -191,6 +191,11 @@ Em uma conta do Claude, ela diz a versão do Claude Code que respondeu.
 Em qualquer conta, ela nomeia cada modelo novo no quadro de modelos e onde ele está, ou diz que não há modelos novos.
 Uma conta conectada em outro computador seu que executa trabalho oferece a mesma opção sob o nome desse computador, e a verificação acontece nesse computador.
 Se o Infinitary desse computador for mais antigo, a opção diz para você atualizar o Infinitary lá primeiro.
+Quando um modelo novo tem uma versão mais antiga da mesma família em um ou mais níveis, o quadro de modelos oferece **Usar no lugar de** com o nome dessa versão, como **Usar no lugar de Claude Opus 5.5**, junto ao modelo novo, no painel dele e na linha de verificação da conta.
+Um clique coloca o modelo novo em cada um desses níveis e tira o mais antigo.
+A escolha de raciocínio salva de cada nível se move junto onde o modelo novo a oferece.
+Nada se move até você clicar, e você também pode pedir ao seu imediato que faça isso.
+O modelo do próprio imediato mantém o seu próprio seletor.
 
 ## Velocidade da tripulação {#crew-speed}
 

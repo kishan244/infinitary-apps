@@ -134,6 +134,19 @@ export const modelChannels = {
     request: z.tuple([z.string(), slotSchema, z.boolean()]),
     response: modelSlotsViewSchema,
   },
+  /**
+   * Use a new model in place of an older generation of its line: the new
+   * model takes each level the older one sits in and the older one leaves
+   * them (docs/model-lists.md, "Use in place of"). key, then the older
+   * model's key; refused when the board no longer offers that pair.
+   */
+  "inf:models:use-in-place-of": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(400), z.string().min(1).max(400)]),
+    response: modelSlotsViewSchema,
+  },
   "inf:models:speed:set": {
     effect: "change",
     surface: "core",
