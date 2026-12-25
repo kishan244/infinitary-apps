@@ -2050,7 +2050,10 @@ The fallback table beside the existing selector unions these files into its resu
 | `src/core/devices/` | `devices.spec.ts`, `devices-links.spec.ts`, `devices-command.spec.ts`, `devices-address.spec.ts`, `devices-ssh.spec.ts` |
 | `src/core/routing/placementEngine.ts`, `src/main/host/resourceMemory.ts`, or `automaticPlacement.ts`, `placementFacts.ts`, `resourceSampler.ts`, `computerResources.ts` or `computerResourceFeed.ts` in `src/core/placed/` | `automatic-placement.spec.ts` |
 
-Rows marked `request` also run on a task branch's request; these name journeys that broke in the swept batch through a flow no import, hook or word rule reaches, or that would lose their request when their file was split:
+Rows marked `request` also run on a task branch's request;
+these name journeys that broke in the swept batch through a flow no import,
+hook or word rule reaches,
+or that would lose their request when their file was split:
 
 | Changed path | Requested files under `tests/e2e/` |
 | --- | --- |
