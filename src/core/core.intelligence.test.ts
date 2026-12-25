@@ -7,6 +7,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { type Core, startCore } from "./index";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
+import { seedTask } from "./tasks/seedTask";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -287,7 +288,14 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change) throw new Error("Missing catalog tools");
     const offered = async () =>
       (await core.dispatch("inf:models:slots", [])).models.find((row) => row.id === "grok-4.7");
-    // The first mate's own model and a pin both name the older model: neither is a level.
+    // The first mate's own model, a pin and an unstarted task's own model all name the older model: none is a level.
+    seedTask(core.services.tasks, {
+      id: "older-model-task",
+      title: "Check the older model stays",
+      status: "queued",
+      startPolicy: "on-request",
+      shape: { override_model_id: "xai/grok-4.6" },
+    });
     const modelBefore = core.services.settings.getFirstmateModel();
     const seatBefore = core.services.settings.getFirstmateAccount();
     const routingBefore = await core.dispatch("inf:settings:routing:get", []);
@@ -298,6 +306,7 @@ describe("the core, driven with no Electron in the process", () => {
     const apart = async () => ({
       firstmate: core.services.settings.getFirstmateModel(),
       routing: await core.dispatch("inf:settings:routing:get", []),
+      taskModel: core.services.tasks.get("older-model-task")?.shape?.override_model_id,
     });
     const apartBefore = await apart();
     arrive(["high", "medium"]);
@@ -341,6 +350,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(operations()).toHaveLength(linesBefore.length + 2);
     expect(await apart()).toEqual(apartBefore);
     expect(apartBefore.firstmate).toEqual({ provider: "xai", id: "grok-4.6" });
+    expect(apartBefore.taskModel).toBe("xai/grok-4.6");
     core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
     await core.dispatch("inf:settings:routing:set", [routingBefore]);
   });

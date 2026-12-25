@@ -301,6 +301,7 @@ Nothing moves without that click; the arrival's feed line, the `new` mark and th
   `ModelSlots.useInPlaceOf` is the one writer, over `inf:models:use-in-place-of`: it refuses a pair the view does not offer with nothing written, so a click on a board that went stale does nothing.
 - **What moves:** the new model takes the union of its own levels and the older one's, and the older one's assignments are removed.
   Each moved level's saved reasoning choice moves with it where the new model offers that choice,
+  except where the new model already has its own saved choice for that level, which stays,
   under the cap each level's reasoning has ("Reasoning in each level");
   Persistent moves only where the new model offers it.
   The older model keeps its saved reasoning, so putting it back by hand restores its choices.

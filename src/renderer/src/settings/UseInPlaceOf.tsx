@@ -94,10 +94,19 @@ export function focusModelPill(key: string, ring: boolean): void {
   else name.focus();
 }
 
+/** The account row's ⋯ button, which stays put while its check line and the board redraw. */
+function accountMenuButton(accountId: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(
+    `[data-account-row="${CSS.escape(accountId)}"] .fm-subs-menu [aria-haspopup="menu"]`,
+  );
+}
+
 /**
  * One offer on an account's check line. The press takes the button away with
- * the offer, so a key press hands focus on to the model's pill on the board,
- * where the model now sits; the button waits while its request is out.
+ * the offer, and the model's pill on the board may not be redrawn yet (another
+ * computer's levels come by a second read) or may be folded away, so a key
+ * press hands focus to the account row's menu button, which does not move;
+ * the button waits while its request is out.
  */
 export function CheckLineOffer({
   accountId,
@@ -116,17 +125,16 @@ export function CheckLineOffer({
       aria-label={m.settingsLevelsUseInPlaceOfLabel({ model: offer.model, older: offer.older })}
       onClick={async (event) => {
         const byKey = event.detail === 0;
+        const pressed = event.currentTarget;
         setMoving(true);
         await moveFromCheck(accountId, offer);
         setMoving(false);
         if (!byKey) return;
-        // The board redraws once the line has, so the pill is looked up after both.
-        requestAnimationFrame(() => {
-          const active = document.activeElement;
-          if (!active || active === document.body || !active.isConnected) {
-            focusModelPill(offer.key, true);
-          }
-        });
+        const active = document.activeElement;
+        if (!active || active === document.body || active === pressed || !active.isConnected) {
+          const menu = accountMenuButton(accountId);
+          if (menu) focusWithRing(menu);
+        }
       }}
     >
       {m.settingsLevelsUseInPlaceOf({ older: offer.older })}
