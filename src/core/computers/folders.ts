@@ -6,7 +6,10 @@ import {
 } from "@shared/files";
 import { contractChange } from "../connection/contractChanges";
 import type { FileReach } from "../files/fileReach";
+import type { FileRouter } from "../files/fileRouter";
 import type { FilePiece } from "../files/pieces";
+import type { ProjectSetups } from "../workspace/projectSetups";
+import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { ComputerPort } from "./computers";
 
 /**
@@ -94,4 +97,33 @@ export function folderComputersOf(
       );
     return { id, name: listed.name, folders: computer.folders };
   };
+}
+
+/** Lets a folder on a computer that runs work be added as a project, by the person or by a proposal. */
+export function bindProjectFolders(
+  port: Pick<ComputerPort, "at">,
+  {
+    files,
+    repos,
+    projectSetups,
+    homeName,
+  }: {
+    files: Pick<FileRouter, "computers" | "fetchCopy">;
+    repos: Pick<RepoRegistry, "bindFolders">;
+    projectSetups: Pick<ProjectSetups, "bindFolders">;
+    homeName: () => string;
+  },
+): void {
+  const at = folderComputersOf(port, () => files.computers());
+  repos.bindFolders(at, (...args) => files.fetchCopy(...args));
+  projectSetups.bindFolders({
+    at,
+    reachable: () =>
+      files
+        .computers()
+        .filter(
+          (computer) => computer.inReach && port.at(computer.id).supports(FOLDER_BUNDLE_CHANGE),
+        ),
+    homeName,
+  });
 }

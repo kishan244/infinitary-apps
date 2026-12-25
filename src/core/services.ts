@@ -20,7 +20,7 @@ import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./clau
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { lateSavedResetCalls, type SavedResets } from "./codex/savedResets";
 import type { Computer, SignInsNow } from "./computers/computers";
-import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
+import { bindProjectFolders } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
@@ -1416,10 +1416,6 @@ export async function createServices(
     broadcast: broadcastEvent,
   });
   // The freeze recorder, in alpha builds only (docs/freeze-recorder.md).
-  let taskWriteCount = 0;
-  tasks.onChange((change) => {
-    if (!change.republish && !change.presentation) taskWriteCount += 1;
-  });
   const freezeRecorder = startHomeFreezeRecorder({
     host,
     paths,
@@ -1427,7 +1423,7 @@ export async function createServices(
     steps: passSteps,
     projects: () => repos.list(),
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
-    taskWrites: () => taskWriteCount,
+    tasks,
   });
   holdSeat = (accountId) => firstmate.holdSeatFor(accountId);
   if (!options.paused) {
@@ -1438,18 +1434,11 @@ export async function createServices(
   const asks = startHomeAsks({
     tasks,
     taskProtocol,
-    ending: supervisor.askEnding,
-    tags: supervisor.inPlaceWork.tagWaits.reader,
+    supervisor,
     repos,
-    homeBuild: () => {
-      const identity = readSelfSourceIdentity(sourceLocation);
-      return {
-        version: identity.version ?? host.app.version,
-        commit: identity.commit,
-        ...(starter ? { build: starterBuild(starter) } : {}),
-      };
-    },
-    devices: () => devices.list(),
+    sourceLocation,
+    starter,
+    devices,
     work: workDevices,
     ticker,
     broadcast: broadcastEvent,
@@ -1492,19 +1481,7 @@ export async function createServices(
     ownFiles: () => files.own,
   });
   // A folder on a computer that runs work, added as a project (docs/fleet.md, "A folder on another computer").
-  const folderComputers = folderComputersOf(computerPort, () => files.computers());
-  repos.bindFolders(folderComputers, (...args) => files.fetchCopy(...args));
-  projectSetups.bindFolders({
-    at: folderComputers,
-    reachable: () =>
-      files
-        .computers()
-        .filter(
-          (computer) =>
-            computer.inReach && computerPort.at(computer.id).supports(FOLDER_BUNDLE_CHANGE),
-        ),
-    homeName,
-  });
+  bindProjectFolders(computerPort, { files, repos, projectSetups, homeName });
   if (!options.paused) ticker.start();
   // R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn.
   tellJobEnd = (end) =>
