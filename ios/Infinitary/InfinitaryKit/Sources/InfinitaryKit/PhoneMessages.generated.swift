@@ -717,6 +717,7 @@ public enum PhoneMessages {
     public static func `cardBodyFrameTitle`(`title`: String) -> String { PhoneWords.format("cardBodyFrameTitle", [`title`]) }
     public static func `cardBodyRetry`() -> String { PhoneWords.format("cardBodyRetry", []) }
     public static func `cardBodyStopped`() -> String { PhoneWords.format("cardBodyStopped", []) }
+    public static func `cardBodyUnread`() -> String { PhoneWords.format("cardBodyUnread", []) }
     public static func `cardBrowserActualSize`() -> String { PhoneWords.format("cardBrowserActualSize", []) }
     public static func `cardBrowserAddress`() -> String { PhoneWords.format("cardBrowserAddress", []) }
     public static func `cardBrowserAddressFailed`() -> String { PhoneWords.format("cardBrowserAddressFailed", []) }
@@ -3689,7 +3690,6 @@ public enum PhoneMessages {
     public static func `phoneCardWebNoDataFile`() -> String { PhoneWords.format("phoneCardWebNoDataFile", []) }
     public static func `phoneCardWebNotReady`() -> String { PhoneWords.format("phoneCardWebNotReady", []) }
     public static func `phoneCardWebStopped`() -> String { PhoneWords.format("phoneCardWebStopped", []) }
-    public static func `phoneCardWebTooLarge`() -> String { PhoneWords.format("phoneCardWebTooLarge", []) }
     public static func `phoneCardsAddPhotos`() -> String { PhoneWords.format("phoneCardsAddPhotos", []) }
     public static func `phoneCardsAnswerRequiredFirst`() -> String { PhoneWords.format("phoneCardsAnswerRequiredFirst", []) }
     public static func `phoneCardsApprovalAsks`(`confirmation`: String) -> String { PhoneWords.format("phoneCardsApprovalAsks", [`confirmation`]) }
@@ -10166,6 +10166,7 @@ extension PhoneWords {
         "cardBodyFrameTitle": ["title"],
         "cardBodyRetry": [],
         "cardBodyStopped": [],
+        "cardBodyUnread": [],
         "cardBrowserActualSize": [],
         "cardBrowserAddress": [],
         "cardBrowserAddressFailed": [],
@@ -13138,7 +13139,6 @@ extension PhoneWords {
         "phoneCardWebNoDataFile": [],
         "phoneCardWebNotReady": [],
         "phoneCardWebStopped": [],
-        "phoneCardWebTooLarge": [],
         "phoneCardsAddPhotos": [],
         "phoneCardsAnswerRequiredFirst": [],
         "phoneCardsApprovalAsks": ["confirmation"],

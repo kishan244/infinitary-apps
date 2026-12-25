@@ -711,6 +711,7 @@ cardBodyFailed
 cardBodyFrameTitle	title	
 cardBodyRetry		
 cardBodyStopped		
+cardBodyUnread		
 cardBrowserActualSize		
 cardBrowserAddress		
 cardBrowserAddressFailed		
@@ -3683,7 +3684,6 @@ phoneCardWebNoAnswer
 phoneCardWebNoDataFile		
 phoneCardWebNotReady		
 phoneCardWebStopped		
-phoneCardWebTooLarge		
 phoneCardsAddPhotos		
 phoneCardsAnswerRequiredFirst		
 phoneCardsApprovalAsks	confirmation	

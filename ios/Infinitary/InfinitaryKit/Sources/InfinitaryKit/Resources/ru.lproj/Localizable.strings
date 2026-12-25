@@ -676,6 +676,7 @@
 "cardBodyFrameTitle" = "Содержимое карточки «%1$@»";
 "cardBodyRetry" = "Повторить";
 "cardBodyStopped" = "Эта карточка перестала отвечать.";
+"cardBodyUnread" = "Не удалось загрузить код этой карточки.";
 "cardBrowserActualSize" = "Реальный размер";
 "cardBrowserAddress" = "Адрес";
 "cardBrowserAddressFailed" = "Не удалось открыть этот адрес. Попробуйте снова.";
@@ -3547,7 +3548,6 @@
 "phoneCardWebNoDataFile" = "В этой карточке нет такого файла данных.";
 "phoneCardWebNotReady" = "Карточка ещё не готова. Ваш выбор не отправлен.";
 "phoneCardWebStopped" = "Карточка перестала отвечать.";
-"phoneCardWebTooLarge" = "Карточка слишком большая.";
 "phoneCardsAddPhotos" = "Добавить фото";
 "phoneCardsAnswerRequiredFirst" = "Сначала ответьте на все обязательные вопросы.";
 "phoneCardsApprovalAsks" = "Каждое нажатие «Разрешить» здесь запрашивает %1$@.";

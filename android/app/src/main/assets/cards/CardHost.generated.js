@@ -27292,6 +27292,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This card stopped responding.`;
   }
+  function cardBodyUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تحميل شيفرة هذه البطاقة.`;
+      case "cs":
+        return `Kód této karty se nepodařilo načíst.`;
+      case "de":
+        return `Der Code dieser Karte konnte nicht geladen werden.`;
+      case "es":
+        return `No se pudo cargar el código de esta tarjeta.`;
+      case "fr":
+        return `Impossible de charger le code de cette carte.`;
+      case "ja":
+        return `このカードのコードを読み込めませんでした。`;
+      case "ko":
+        return `이 카드의 코드를 불러오지 못했어요.`;
+      case "pl":
+        return `Nie udało się wczytać kodu tej karty.`;
+      case "pt-BR":
+        return `Não foi possível carregar o código deste cartão.`;
+      case "ru":
+        return `Не удалось загрузить код этой карточки.`;
+      case "vi":
+        return `Không thể tải mã của thẻ này.`;
+      case "zh-Hans":
+        return `无法加载这张卡片的代码。`;
+      case "zh-Hant":
+        return `無法載入這張卡片的程式碼。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð'š çöðé çöûļð ñöţ ƀé ļöáðéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card's code could not be loaded.‬`;
+    }
+    return `This card's code could not be loaded.`;
+  }
   function cardBrowserActualSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -317062,6 +317097,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBodyFrameTitle,
     cardBodyRetry,
     cardBodyStopped,
+    cardBodyUnread,
     cardBrowserActualSize,
     cardBrowserAddress,
     cardBrowserAddressFailed,
@@ -325118,6 +325154,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBodyFrameTitle": ["title"],
     "cardBodyRetry": [],
     "cardBodyStopped": [],
+    "cardBodyUnread": [],
     "cardBrowserActualSize": [],
     "cardBrowserAddress": [],
     "cardBrowserAddressFailed": [],
@@ -360362,7 +360399,6 @@ svg { ${pinned} }
   function phoneThemeRule(base, theme) {
     return theme && typeof theme === "object" ? themeRule(theme) : frameThemeRule(base, theme);
   }
-  const NATIVE_HASH_MAX = 65536;
   const library = (name) => readCardLibraryPieces(async (offset) => decodedPiece(await native({ type: "library", name, offset })));
   async function libraryTexts(names) {
     const texts = /* @__PURE__ */ new Map();
@@ -360372,11 +360408,6 @@ svg { ${pinned} }
       texts.set(name, new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes2));
     }
     return texts;
-  }
-  async function pins(scripts) {
-    const short = scripts.filter((text) => text.length <= NATIVE_HASH_MAX);
-    const hashes = await native({ type: "hash", scripts: short });
-    return [...hashes, ...scripts.filter((text) => text.length > NATIVE_HASH_MAX).map(sha256Pin)];
   }
   let mounts = 0;
   const OFFER = "phone";
@@ -360658,58 +360689,60 @@ svg { ${pinned} }
       });
     }
   }
+  async function draw(given, mount) {
+    setCurrentLanguage(given.language ?? "en");
+    const app = appBodyOf(given.body);
+    const worded = app === void 0 ? wordSaidBody(given.body) : { body: app, at: () => 0 };
+    const value = worded.body === given.body ? given : { ...given, body: worded.body, ...given.marks ? { marks: given.marks.map(worded.at) } : {} };
+    input = value;
+    previewRevision = void 0;
+    if (!value.votes) voteInput = void 0;
+    scale = textScale(value.textScale);
+    subscriptions.drop();
+    declaration = declared(value);
+    const split = value.card && takesTaskFacts(value.card) ? splitSettleFacts(value.body) : void 0;
+    const marks = (value.marks ?? []).map((mark) => split && mark > split.at ? mark - split.facts.length : mark);
+    linked = value.keys?.length ? taskKeysIn(value.body).filter((key) => value.keys.includes(key)) : [];
+    void native({ type: "mounted", facts: split?.facts ?? null }).catch(() => {
+    });
+    const shown = split?.body ?? value.body;
+    const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
+    const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
+    const toRendered = (start) => split && start > split.at ? start - split.facts.length : start;
+    notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
+    pointing = false;
+    selectionAsked = false;
+    const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
+    const code = await libraryTexts(cardLibraryNames(markup).code);
+    if (mount !== mounts) return;
+    const body = guardFrameScripts(markup, code);
+    const hashes = body.scripts.map(sha256Pin);
+    const document2 = buildFrameDocument({
+      csp: `${frameCsp(value.votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes, void 0, body.webAssembly)}; base-uri 'none'; form-action 'none'`,
+      theme: value.theme,
+      style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`,
+      html: body.html,
+      ...value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}
+    });
+    frame = window.document.createElement("iframe");
+    frame.title = "Card body";
+    frame.setAttribute("sandbox", FRAME_SANDBOX);
+    frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
+    if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
+    else frame.setAttribute("scrolling", "no");
+    frame.srcdoc = document2;
+    window.document.body.replaceChildren(frame);
+  }
   window.phoneCard = {
     async mount(given) {
-      setCurrentLanguage(given.language ?? "en");
-      const app = appBodyOf(given.body);
-      const worded = app === void 0 ? wordSaidBody(given.body) : { body: app, at: () => 0 };
-      const value = worded.body === given.body ? given : { ...given, body: worded.body, ...given.marks ? { marks: given.marks.map(worded.at) } : {} };
-      input = value;
-      previewRevision = void 0;
-      if (!value.votes) voteInput = void 0;
-      scale = textScale(value.textScale);
-      subscriptions.drop();
-      declaration = declared(value);
-      const split = value.card && takesTaskFacts(value.card) ? splitSettleFacts(value.body) : void 0;
-      const marks = (value.marks ?? []).map((mark) => split && mark > split.at ? mark - split.facts.length : mark);
-      linked = value.keys?.length ? taskKeysIn(value.body).filter((key) => value.keys.includes(key)) : [];
-      void native({ type: "mounted", facts: split?.facts ?? null }).catch(() => {
-      });
-      const shown = split?.body ?? value.body;
-      const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
-      const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
-      const toRendered = (start) => split && start > split.at ? start - split.facts.length : start;
-      notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
-      pointing = false;
-      selectionAsked = false;
-      const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
       const mount = ++mounts;
-      let code;
       try {
-        code = await libraryTexts(cardLibraryNames(markup).code);
+        await draw(given, mount);
       } catch (error2) {
         if (mount === mounts) void native({ type: "unread" }).catch(() => {
         });
         throw error2;
       }
-      const body = guardFrameScripts(markup, code);
-      const hashes = await pins(body.scripts);
-      if (mount !== mounts) return;
-      const document2 = buildFrameDocument({
-        csp: `${frameCsp(value.votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes, void 0, body.webAssembly)}; base-uri 'none'; form-action 'none'`,
-        theme: value.theme,
-        style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`,
-        html: body.html,
-        ...value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}
-      });
-      frame = window.document.createElement("iframe");
-      frame.title = "Card body";
-      frame.setAttribute("sandbox", FRAME_SANDBOX);
-      frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
-      if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
-      else frame.setAttribute("scrolling", "no");
-      frame.srcdoc = document2;
-      window.document.body.replaceChildren(frame);
     },
     collect() {
       if (!documentID) return Promise.reject(fail("This card is still drawing. Try again once it is ready."));
