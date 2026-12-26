@@ -9,7 +9,7 @@
       "picture": {
         "dark": "use-in-place-of-dark.webp",
         "light": "use-in-place-of-light.webp",
-        "alt": "Settings, Intelligence, Models: the new model Claude Opus 5.6 in the Not in use lane with the button Use in place of Claude Opus 5.5 beside it"
+        "alt": "Settings, Intelligence, Models: Claude Opus 5.6 and Claude Sonnet 5.6 in the Not in use lane, each with a Use in place of button naming its 5.5 version"
       },
       "docsSite": ["subscriptions-and-quota"],
       "provenance": { "origin": "change" }
