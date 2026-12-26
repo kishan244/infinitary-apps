@@ -466,9 +466,9 @@ test("Check for new models reads an account's list now, from its row's menu or c
 });
 
 // Issue 1367 ("Option to automatically follow the latest model version per tier"): a
-// new Opus 5.7 beside an Opus 5.5 that sits in a level offers "Use in place of Claude Opus
-// 5.5" on the board and on the account's check line; one press from the keyboard moves the
-// level and leaves one feed line, and nothing moved before the press.
+// listed Opus 5.6, with no new mark, beside an Opus 5.5 that sits in a level offers
+// "Use in place of Claude Opus 5.5" on the board and on the account's check line; one press
+// from the keyboard moves the level and leaves one feed line, and nothing moved before the press.
 test("a newer model takes the level of its older version in one press, from the keyboard", async () => {
   test.setTimeout(2 * 60_000);
   const userDataDir = scratchDir("infinitary-e2e-");

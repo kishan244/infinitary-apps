@@ -575,7 +575,7 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
 - The models board: a model chosen with the keyboard (Enter or Space on its pill) opens its levels with focus on the first level, the keyboard's way to do what a drag does; Escape there closes the levels alone and goes back to the model's pill: the one it came from, or, once a level change took the model out of that lane, its first pill from the top.
   Levels the pointer opened leave focus on the pill, and Escape there closes them alone too; Escape during a drag cancels the drag alone, and Settings stays open in every case.
   The Models section disables its controls while a change saves, and Chromium then blurs the focused one; once the save ends, focus comes back to the control pressed, a level, Try first or any other, ringed when a key pressed it, unless focus moved meanwhile, so the next Escape still closes the levels (`useFocusThroughSave`).
-  Use in place of, beside a new model's pill, in its panel and on the account's check line, is a Tab stop of its own that Enter or Space presses, chosen now and then, so it has no command.
+  Use in place of, beside a newer model's pill, in its panel and on the account's check line, is a Tab stop of its own that Enter or Space presses, chosen now and then, so it has no command.
   The move takes the button with it.
   On the board,
   focus goes to the model's pill,

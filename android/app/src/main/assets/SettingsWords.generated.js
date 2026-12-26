@@ -29052,6 +29052,19 @@ ${events}` : prompt;
         slots: array(slotSchema).max(4)
       })
     ).max(200).optional(),
+    inPlaceOf: array(
+      object({
+        id: string().max(200),
+        name: string().max(200).optional(),
+        replaces: array(
+          object({
+            id: string().max(200),
+            name: string().max(200).optional(),
+            slots: array(slotSchema).min(1).max(4)
+          })
+        ).max(20)
+      })
+    ).max(200).optional(),
     catalogAt: number().optional(),
     cannotRun: array(object({ id: string().max(200), name: string().max(200).optional() })).max(200).optional(),
     failsWithChatGpt: array(object({ id: string().max(200), name: string().max(200).optional() })).max(200).optional()

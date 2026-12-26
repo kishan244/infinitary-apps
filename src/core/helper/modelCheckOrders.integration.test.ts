@@ -176,9 +176,9 @@ async function world(options: { changes?: readonly string[] } = {}) {
       copies: { copiesOn: () => ({}) as never },
       policies: { of: () => undefined } as never,
       orders: {} as never,
-      newModels: async (providerId) => {
+      boardFindings: async (providerId) => {
         modelNews();
-        return slots.newModels(providerId);
+        return { newModels: slots.newModels(providerId), inPlaceOf: slots.inPlaceOf(providerId) };
       },
       now: Date.now,
     },

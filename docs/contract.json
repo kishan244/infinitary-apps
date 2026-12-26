@@ -231501,6 +231501,62 @@
                     ]
                   }
                 },
+                "inPlaceOf": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "replaces": {
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "name": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "slots": {
+                              "minItems": 1,
+                              "maxItems": 4,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "premium",
+                                  "high",
+                                  "medium",
+                                  "low"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "slots"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "replaces"
+                    ]
+                  }
+                },
                 "catalogAt": {
                   "type": "number"
                 },

@@ -166,10 +166,15 @@ Every checked answer also says what the read found (`ModelCheck.list`, INF-12506
 - for a Codex account, each model its list offers that the catalog does not define, by its name; a row whose `visibility` is not `list`, such as an internal review model, is never named (`ServedModel.hidden`);
 - apart from those, each offered model Pi's Codex catalog leaves out on purpose because it always fails for a ChatGPT account (`CODEX_CHATGPT_UNSUPPORTED` in `src/core/models/piAccountLists.ts`, the two models named under "Where "served" comes from"), said as never running with a ChatGPT account, since no newer catalog brings it.
 
-The new models are read after the read is in the lists: the check awaits the model news (`reconcileModelNews`), which marks each arrival, and only then asks the board for its marks (`ModelSlots.newModels`), so the answer never names less than the board shows once it redraws.
+The new models are read after the read is in the lists:
+the check awaits the model news (`reconcileModelNews`),
+which marks each arrival,
+and only then asks the board for its marks and the older versions each model can take over from (`ModelSlots.newModels`,
+`ModelSlots.inPlaceOf`),
+so the answer never names less than the board shows once it redraws.
 A mark lasts as long as the board's ("The news"), so a model that arrived from an earlier read is still named until its levels change or its week ends.
 An older home's answer carries no new models and names Codex alone, and the row then leaves the new-models line out.
-A new model that can take an older version's levels also shows a **Use in place of** button under the line,
+A model that can take an older version's levels also shows a **Use {model} in place of {older model}** button under the line,
 which sends the same request as the board's ("Use in place of") and then says which levels moved.
 
 A Grok check names no offered model: xAI's list holds every model a key may use, image and video models included, so a model it names that Pi's chat catalog lacks is not one Infinitary is missing.
@@ -190,7 +195,7 @@ That computer keeps no Models board,
 so its answer names no new models;
 the home reads that computer's rows again,
 which carry the list the check read,
-and adds the models its own board now marks new from them (`withNewModels`),
+and adds what its own board now finds in them (`withBoardFindings`),
 so the row says what a home row's says.
 A computer in reach whose app lists no `model-check-on-computers` change is never sent the order:
 its rows show the item dim with "Update Infinitary on {computer} before checking for new models here.",
@@ -287,7 +292,7 @@ OpenAI's Codex rate card prices cached input at a twentieth of fresh input and c
 ## Use in place of
 
 A listed model whose family has an older version in a level shows **Use in place of {older model}** (issue 1367, "Option to automatically follow the latest model version per tier").
-One click puts the new model in every level the older one sits in and takes the older one out.
+One click puts the newer model in every level the older one sits in and takes the older one out.
 The `new` mark is not needed, so a model that the app's own shipped list named before the account was read is offered too.
 Nothing moves without that click; the arrival's feed line, the `new` mark and the starters stay as they are.
 
@@ -298,7 +303,8 @@ Nothing moves without that click; the arrival's feed line, the `new` mark and th
   `src/shared/modelListing.ts`,
   the same `modelLine` and `compareVersions` the `newerId` routing rule uses,
   so a model of another line, such as `gpt-6-luna` beside `gpt-6-sol`,
-  and a model with the same version never count).
+  and a model with the same version never count,
+  and a size such as the `120b` of `gpt-oss-120b` is no version, so both sides must name the same one).
   `ModelSlots.useInPlaceOf` is the one writer, over `inf:models:use-in-place-of`: it refuses a pair the view does not offer with nothing written, so a click on a board that went stale does nothing.
 - **What moves:** the newer model takes the union of its own levels and the older one's, and the older one's assignments are removed.
   Each moved level's saved reasoning choice moves with it where the new model offers that choice,

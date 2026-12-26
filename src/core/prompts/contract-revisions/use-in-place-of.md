@@ -1,4 +1,4 @@
-# The first mate can move a new model into an older version's levels when asked
+# The first mate can move a newer model into an older version's levels when asked
 
 The Models board offers "Use in place of" on each model whose older version of the same family holds a level; one click puts the newer model in those levels and takes the older one out.
 The first mate does the same on the person's ask, through the settings act, and the board's click and the act write one feed line between them.

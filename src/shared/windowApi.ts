@@ -1225,7 +1225,7 @@ export type FirstmateApi = {
     slots: () => Promise<ModelSlotsView>;
     /** Adds or removes one slot from an offering's membership; returns the refreshed view. */
     setSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<ModelSlotsView>;
-    /** Puts a new model in each level an older version of it sits in and takes that one out. */
+    /** Puts a newer model in each level an older version of it sits in and takes that one out. */
     takeOverFrom: (key: string, olderKey: string) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
     setReasoning: (

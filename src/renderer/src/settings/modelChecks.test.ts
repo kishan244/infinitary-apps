@@ -13,8 +13,8 @@ import {
   CHECK_LINE_SHOWN_MS,
   checkModels,
   computerModelCheck,
-  offersModelCheck,
   moveFromCheck,
+  offersModelCheck,
   useModelChecks,
 } from "./modelChecks";
 
@@ -274,6 +274,11 @@ describe("Use in place of on the check line", () => {
           name: "Claude Opus 5.6",
           replaces: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", slots: ["high", "medium"] }],
         },
+        {
+          id: "claude-sonnet-5-6",
+          name: "Claude Sonnet 5.6",
+          replaces: [{ id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", slots: ["medium"] }],
+        },
       ],
     },
   };
@@ -291,8 +296,8 @@ describe("Use in place of on the check line", () => {
     vi.unstubAllGlobals();
   });
 
-  const line = () => {
-    const found = useModelChecks.getState().lines[CLAUDE.id];
+  const line = (key = CLAUDE.id) => {
+    const found = useModelChecks.getState().lines[key];
     if (found?.state !== "done") throw new Error("the check line is not done");
     return found;
   };
@@ -307,7 +312,30 @@ describe("Use in place of on the check line", () => {
         older: "Claude Opus 5.5",
         levels: "hard and normal tasks",
       },
+      {
+        key: "anthropic-claude/claude-sonnet-5-6",
+        olderKey: "anthropic-claude/claude-sonnet-5-5",
+        model: "Claude Sonnet 5.6",
+        older: "Claude Sonnet 5.5",
+        levels: "normal tasks",
+      },
     ]);
+  });
+
+  // The approved plan: the move works "for models served on another computer".
+  it("moves from the line of a row on a computer that runs work", async () => {
+    await checkModels(CLAUDE, "studio");
+    const key = `${CLAUDE.id}@studio`;
+    const offer = line(key).offers?.[0];
+    if (!offer) throw new Error("no offer");
+    await moveFromCheck(offer);
+    expect(takeOverFrom).toHaveBeenCalledWith(
+      "anthropic-claude/claude-opus-5-6",
+      "anthropic-claude/claude-opus-5-5",
+    );
+    expect(line(key).details).toContain(
+      "Claude Opus 5.6 now takes hard and normal tasks from Claude Opus 5.5.",
+    );
   });
 
   it("sends the pair, then says which levels moved and takes the offer off the line", async () => {
@@ -316,12 +344,12 @@ describe("Use in place of on the check line", () => {
     if (!offer) throw new Error("no offer");
     // The check's own timer has a second left when the person presses.
     vi.advanceTimersByTime(CHECK_LINE_SHOWN_MS - 1000);
-    await moveFromCheck(CLAUDE.id, offer);
+    await moveFromCheck(offer);
     expect(takeOverFrom).toHaveBeenCalledWith(
       "anthropic-claude/claude-opus-5-6",
       "anthropic-claude/claude-opus-5-5",
     );
-    expect(line().offers).toBeUndefined();
+    expect(line().offers?.map((left) => left.model)).toEqual(["Claude Sonnet 5.6"]);
     expect(line().details).toContain(
       "Claude Opus 5.6 now takes hard and normal tasks from Claude Opus 5.5.",
     );
@@ -336,7 +364,7 @@ describe("Use in place of on the check line", () => {
     await checkModels(CLAUDE);
     const offer = line().offers?.[0];
     if (!offer) throw new Error("no offer");
-    await Promise.all([moveFromCheck(CLAUDE.id, offer), moveFromCheck(CLAUDE.id, offer)]);
+    await Promise.all([moveFromCheck(offer), moveFromCheck(offer)]);
     expect(takeOverFrom).toHaveBeenCalledTimes(1);
     expect(line().details?.filter((detail) => detail.includes("now takes"))).toHaveLength(1);
   });
@@ -346,8 +374,8 @@ describe("Use in place of on the check line", () => {
     const offer = line().offers?.[0];
     if (!offer) throw new Error("no offer");
     takeOverFrom.mockRejectedValueOnce(new Error("Reopen Settings to try again."));
-    await moveFromCheck(CLAUDE.id, offer);
+    await moveFromCheck(offer);
     expect(line().details).toContain("Reopen Settings to try again.");
-    expect(line().offers).toBeUndefined();
+    expect(line().offers?.map((left) => left.model)).toEqual(["Claude Sonnet 5.6"]);
   });
 });

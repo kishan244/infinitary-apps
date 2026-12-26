@@ -25,7 +25,7 @@ export type ModelCheckLine =
       outcome: ModelCheckOutcome | "refused";
       text: string;
       details?: readonly string[];
-      /** New models the account's check found that can take over an older version's levels. */
+      /** Models the account's check found that can take over an older version's levels. */
       offers?: readonly ModelCheckOffer[];
     };
 
@@ -81,9 +81,13 @@ const moving = new WeakSet<ModelCheckOffer>();
  * the line either way: a refused pair is stale, and the board shows what
  * stands. Never rejects.
  */
-export async function moveFromCheck(accountId: string, offer: ModelCheckOffer): Promise<void> {
-  const before = useModelChecks.getState().lines[accountId];
-  if (before?.state !== "done" || !before.offers?.includes(offer)) return;
+export async function moveFromCheck(offer: ModelCheckOffer): Promise<void> {
+  // Found by the offer itself: a row on a computer that runs work keys its line
+  // by account and computer, not by account alone.
+  const key = Object.entries(useModelChecks.getState().lines).find(
+    ([, line]) => line.state === "done" && line.offers?.includes(offer),
+  )?.[0];
+  if (key === undefined) return;
   // A second press while the first is asking would send the pair again and
   // tell both that the levels moved and that nothing was left to move.
   if (moving.has(offer)) return;
@@ -104,11 +108,11 @@ export async function moveFromCheck(accountId: string, offer: ModelCheckOffer): 
   } finally {
     moving.delete(offer);
   }
-  const current = useModelChecks.getState().lines[accountId];
+  const current = useModelChecks.getState().lines[key];
   if (current?.state !== "done") return;
   const offers = current.offers?.filter((other) => other !== offer);
   const { offers: _spent, ...kept } = current;
-  showDone(accountId, {
+  showDone(key, {
     ...kept,
     details: [...(current.details ?? []), told],
     ...(offers?.length ? { offers } : {}),

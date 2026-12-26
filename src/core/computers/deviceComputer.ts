@@ -4,7 +4,7 @@ import type { ModelCheckList } from "@shared/modelCheck";
 import type { ComputerSignIns } from "@shared/signIns";
 import { listsChange } from "../connection/contractChanges";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
-import { withNewModels } from "../models/accountStore";
+import { type BoardFindings, withBoardFindings } from "../models/accountStore";
 import type { PlacedCopies } from "../placed/placedCopies";
 import type { WorkDevices } from "../placed/workDevices";
 import type { SaidPolicies } from "../policy/computerPolicies";
@@ -24,12 +24,8 @@ export type DeviceComputerOptions = {
   policies: Pick<SaidPolicies, "of">;
   /** Sends it one order over the link: its folders' file orders. */
   orders: Pick<WorkDevices, "ask">;
-  /**
-   * The models of a provider the home's Models board marks new once the
-   * model news has taken every computer's lists in (`ModelSlots.newModels`):
-   * a computer keeps no board, so a check there is told them here.
-   */
-  newModels?: (providerId: string) => Promise<ModelCheckList["newModels"]>;
+  /** What the home's board finds, told to a check there: a computer keeps no board. */
+  boardFindings?: BoardFindings;
   now: () => number;
 };
 
@@ -97,7 +93,7 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
         const providerId = signIns
           .lastSaid(deviceId)
           ?.accounts.find((account) => account.id === accountId)?.providerId;
-        return withNewModels(check, providerId, options.newModels);
+        return withBoardFindings(check, providerId, options.boardFindings);
       },
       add: (providerId, type, addOptions) =>
         signIns.start(

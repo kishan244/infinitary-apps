@@ -135,7 +135,7 @@ export const modelChannels = {
     response: modelSlotsViewSchema,
   },
   /**
-   * Use a new model in place of an older generation of its line: the new
+   * Use a newer model in place of an older generation of its line: the new
    * model takes each level the older one sits in and the older one leaves
    * them (docs/model-lists.md, "Use in place of"). key, then the older
    * model's key; refused when the board no longer offers that pair.

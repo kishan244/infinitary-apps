@@ -40,16 +40,23 @@ export function compareVersions(a: readonly number[], b: readonly number[]): num
   return 0;
 }
 
+/** A size in a model id, such as the 120b of gpt-oss-120b. */
+const MODEL_SIZE = /[-_]?(?<![\d.])\d+(?:\.\d+)?b(?![a-z\d])/gi;
+
 /**
  * Whether `olderId` is an earlier generation of `newerId`'s own line: the same
  * id around the version and a lower version, so claude-opus-5-5 is older than
  * claude-opus-5-6 while claude-sonnet-5-5 and gpt-6-luna are no generation of
- * either. An id with no version has no generations. The caller pairs ids of
- * one provider, since the same id on two providers is two offerings.
+ * either. A size is no version: the two must name the same one, and it is left
+ * out of the comparison. An id with no version has no generations. The caller
+ * pairs ids of one provider, since the same id on two providers is two
+ * offerings.
  */
 export function isOlderGeneration(newerId: string, olderId: string): boolean {
-  const newer = modelLine(newerId);
-  const older = modelLine(olderId);
+  const sizes = (id: string): string => (id.match(MODEL_SIZE) ?? []).join().replace(/_/g, "-");
+  if (sizes(newerId).toLowerCase() !== sizes(olderId).toLowerCase()) return false;
+  const newer = modelLine(newerId.replace(MODEL_SIZE, ""));
+  const older = modelLine(olderId.replace(MODEL_SIZE, ""));
   return (
     newer.version.length > 0 &&
     older.version.length > 0 &&

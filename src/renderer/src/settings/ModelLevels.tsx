@@ -208,7 +208,7 @@ export function ModelLevels({
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
-  /** Moves a new model into the levels an older version of its family leaves. */
+  /** Moves a newer model into the levels an older version of its family leaves. */
   onUseInPlaceOf?: (key: string, olderKey: string) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);

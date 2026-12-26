@@ -441,15 +441,15 @@ export class ModelSlots {
   }
 
   /**
-   * Puts a new model in every level an older generation of its line sits in
+   * Puts a newer model in every level an older generation of its line sits in
    * and takes the older one out, in one write: the person's one press of Use
    * in place of. Each level's saved reasoning choice, Persistent included,
-   * moves where the new model offers it, so the model's own cap still decides
+   * moves where the newer model offers it, so the model's own cap still decides
    * what runs; the older model keeps its saved choices, as removing a model
    * does, in case it is placed again. Only a pair the view offers can be
    * moved, so a stale press is refused with nothing written. Pins, starters, seeding, the first mate's
    * model and a task's own model are other records and stay as they were.
-   * A reasoning choice the new model already has for a level stays.
+   * A reasoning choice the newer model already has for a level stays.
    */
   useInPlaceOf(key: string, olderKey: string): void {
     const view = this.view();

@@ -1,6 +1,7 @@
 import {
   catalogDigest,
   familyHeads,
+  isOlderGeneration,
   listedIds,
   staleDefaults,
   vanishedFamilies,
@@ -85,6 +86,24 @@ describe("the rows a catalog gets", () => {
 
   it("lists everything of a provider the table does not name - the user's models.json", () => {
     expect([...listedIds("local-lab", ["a-1", "a-2"])].sort()).toEqual(["a-1", "a-2"]);
+  });
+});
+
+// Issue 1367 ("Option to automatically follow the latest model version per tier"): a
+// newer version may take an older one's level; a bigger size of a model is not one.
+describe("which model is a newer version of another", () => {
+  it("never takes a bigger size for a newer version, and still pairs versions of one size", () => {
+    expect(isOlderGeneration("openai.gpt-oss-120b-1:0", "openai.gpt-oss-20b-1:0")).toBe(false);
+    expect(
+      isOlderGeneration("mistral.ministral-3-14b-instruct", "mistral.ministral-3-8b-instruct"),
+    ).toBe(false);
+    expect(isOlderGeneration("qwen3-32b", "qwen3-8b")).toBe(false);
+    expect(
+      isOlderGeneration("meta.llama3-3-70b-instruct-v1:0", "meta.llama3-1-8b-instruct-v1:0"),
+    ).toBe(false);
+    expect(
+      isOlderGeneration("meta.llama3-3-70b-instruct-v1:0", "meta.llama3-1-70b-instruct-v1:0"),
+    ).toBe(true);
   });
 });
 

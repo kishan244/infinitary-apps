@@ -75,12 +75,10 @@ export type AccountStoreOptions = Omit<
     read: (accountId: string) => Promise<ModelCheck>,
   ) => Promise<ModelCheck>;
   /**
-   * After a check's read, once the board's lists and news have taken it in:
-   * each model of the provider that carries the board's "new" mark, with its
-   * levels (`ModelSlots.newModels`, `ModelSlots.inPlaceOf`). Absent where no board is kept, such as
-   * a computer that runs work.
+   * After a check's read, once the board's lists and news have taken it in.
+   * Absent where no board is kept, such as a computer that runs work.
    */
-  boardFindings?: (providerId: string) => Promise<Pick<ModelCheckList, "newModels" | "inPlaceOf">>;
+  boardFindings?: BoardFindings;
   /** A failed read, once per account until its reason changes. */
   log?: (line: string) => void;
   /** A successful read, once per account until what it served changes. */
@@ -146,20 +144,29 @@ export type AccountStore = {
 };
 
 /**
- * A checked answer with the models the board marks new for its account's
- * provider (`AccountStoreOptions.newModels`), on whichever computer the
- * account is: a computer that runs work keeps no board, so the home adds
- * them to its answer. Any other answer, or one with no board or provider
- * to ask, is left as it is.
+ * What the Models board finds for a provider once the model news has taken
+ * every computer's lists in: the models it marks new, with their levels
+ * (`ModelSlots.newModels`), and the ones that can take an older version's
+ * level (`ModelSlots.inPlaceOf`).
  */
-export async function withNewModels(
+export type BoardFindings = (
+  providerId: string,
+) => Promise<Pick<ModelCheckList, "newModels" | "inPlaceOf">>;
+
+/**
+ * A checked answer with what the board finds for its account's provider, on
+ * whichever computer the account is: a computer that runs work keeps no
+ * board, so the home adds it to its answer. Any other answer, or one with no
+ * board or provider to ask, is left as it is.
+ */
+export async function withBoardFindings(
   check: ModelCheck,
   providerId: string | undefined,
-  newModels: ((providerId: string) => Promise<ModelCheckList["newModels"]>) | undefined,
+  boardFindings: BoardFindings | undefined,
 ): Promise<ModelCheck> {
-  if (check.outcome !== "checked" || !newModels || !providerId) return check;
-  const found = await newModels(providerId).catch(() => undefined);
-  return found ? { ...check, list: { ...check.list, newModels: found } } : check;
+  if (check.outcome !== "checked" || !boardFindings || !providerId) return check;
+  const found = await boardFindings(providerId).catch(() => undefined);
+  return found ? { ...check, list: { ...check.list, ...found } } : check;
 }
 
 export function createAccountStore(
@@ -382,7 +389,7 @@ export function createAccountStore(
   const checkAccount = async (accountId: string): Promise<ModelCheck> => {
     const check = await (routeCheck ? routeCheck(accountId, readCheck) : readCheck(accountId));
     const providerId = vault.list().find((entry) => entry.id === accountId)?.providerId;
-    return withNewModels(check, providerId, newModels);
+    return withBoardFindings(check, providerId, boardFindings);
   };
   const readStale = async (gapMs: number): Promise<void> => {
     const at = now();

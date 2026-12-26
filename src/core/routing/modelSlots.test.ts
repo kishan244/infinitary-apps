@@ -1250,8 +1250,6 @@ describe("ModelSlots - use in place of", () => {
     slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", false);
     slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "medium", false);
     expect(row(slots, "claude-opus-5-6")?.replaces).toBeUndefined();
-    slots.setSlotMembership("anthropic-claude/claude-opus-5-6", "low", true);
-    slots.setSlotMembership("anthropic-claude/claude-opus-5-5", "high", true);
   });
 
   // The approved rule: every newer version, marked new or not. An install that first
@@ -1272,7 +1270,7 @@ describe("ModelSlots - use in place of", () => {
     ]);
   });
 
-  it("puts the new model in each of those levels and takes the older one out", () => {
+  it("puts the newer model in each of those levels and takes the older one out", () => {
     const { slots, open } = claudeArrival();
     slots.useInPlaceOf("anthropic-claude/claude-opus-5-6", "anthropic-claude/claude-opus-5-5");
     for (const board of [slots, open()]) {

@@ -7,7 +7,7 @@ import { levelList } from "./levelDrops";
 import { type ModelCheckOffer, moveFromCheck } from "./modelChecks";
 
 /**
- * "Use in place of": a new model's one click that puts it in every level an
+ * "Use in place of": a newer model's one click that puts it in every level an
  * older version of its family sits in and takes the older one out. One
  * button per older version the model replaces (docs/model-lists.md, "Use in
  * place of"). The board's write path shows a refusal, so a refused click
@@ -126,7 +126,7 @@ export function CheckLineOffer({
         const byKey = event.detail === 0;
         const pressed = event.currentTarget;
         setMoving(true);
-        await moveFromCheck(accountId, offer);
+        await moveFromCheck(offer);
         setMoving(false);
         if (!byKey) return;
         const active = document.activeElement;
