@@ -65,10 +65,10 @@ function setLine(key: string, line: ModelCheckLine | undefined): void {
 }
 
 /** Shows a finished line and takes it away once it has stood CHECK_LINE_SHOWN_MS. */
-function showDone(accountId: string, done: ModelCheckLine): void {
-  setLine(accountId, done);
+function showDone(key: string, done: ModelCheckLine): void {
+  setLine(key, done);
   setTimeout(() => {
-    if (useModelChecks.getState().lines[accountId] === done) setLine(accountId, undefined);
+    if (useModelChecks.getState().lines[key] === done) setLine(key, undefined);
   }, CHECK_LINE_SHOWN_MS);
 }
 

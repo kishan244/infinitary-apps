@@ -188,12 +188,13 @@ async function world(options: { changes?: readonly string[] } = {}) {
     (there.lastSaid(MINI.id)?.served ?? [])
       .filter((row) => row.accountId === account.id)
       .flatMap((row) => row.models.map((model) => model.id));
-  return { accountId: account.id, configDir, client, sent, computer, rowIds, reach };
+  return { accountId: account.id, configDir, client, sent, computer, rowIds, reach, slots };
 }
 
 describe("Check for new models on a computer that runs work", () => {
   it("checks its Claude row while a session there uses the account, and lists the model its client gained", async () => {
     const w = await world();
+    w.slots.setSlotMembership("anthropic-claude/claude-sonnet-5-6", "medium", true);
     expect(w.rowIds()).not.toContain("claude-sonnet-5-7");
     w.client.rows = [SONNET_5_7, ...CURRENT];
     const release = await acquireSessionLease(w.configDir);
@@ -207,6 +208,10 @@ describe("Check for new models on a computer that runs work", () => {
     expect(check.list?.client).toBe("claude-code");
     expect(check.list?.clientVersion).toBe(CLAUDE_HAIKU_CATALOG_VERSION);
     expect(check.list?.newModels?.map((model) => model.id)).toEqual(["claude-sonnet-5-7"]);
+    // #1367: a check offers the newer version in place of the one that sits in a level.
+    expect(check.list?.inPlaceOf).toMatchObject([
+      { id: "claude-sonnet-5-7", replaces: [{ id: "claude-sonnet-5-6", slots: ["medium"] }] },
+    ]);
   });
 
   it("says to update Infinitary there on a computer whose app predates the check, and sends it nothing", async () => {
